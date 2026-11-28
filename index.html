@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://www.moltenstar.space/">
   <meta property="og:title" content="MoltenGram • Telegram в стиле Material 3 Expressive">
   <meta property="og:description" content="Свободный Android-клиент Telegram в стиле Material Design 3. 0% трекеров.">
-  <meta property="og:image" content="https://www.moltenstar.space/icons/Icon-512.png">
+  <meta property="og:image" content="https://www.moltenstar.space/icons/Icon-512.png?v=3">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -100,12 +100,12 @@
   }
   </script>
 
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="/icons/Icon-192.png">
-  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icons/Icon-192.png?v=3">
+  <link rel="manifest" href="/manifest.json?v=3">
 
   <!-- Google Fonts & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1823,7 +1823,7 @@
       </div>
     </section>
 
-    <!-- Material 3 Multi-browse Carousel (All 21 icons from icons/appicons/) -->
+    <!-- Material 3 Multi-browse Carousel (All 20 icons from icons/appicons/) -->
     <section id="m3-appicons-carousel-section" class="reveal delay-2 w-full" aria-label="Иконки приложения MoltenGram">
       <div id="m3CarouselViewport" class="m3-carousel-viewport">
         <div id="m3CarouselTrack" class="m3-carousel-track"></div>
@@ -3085,7 +3085,7 @@
     }
 
     // -------------------------------------------------------------
-    // 1b. Material 3 Multi-browse Carousel (All 21 icons from icons/appicons/)
+    // 1b. Material 3 Multi-browse Carousel (All 20 icons from icons/appicons/)
     // -------------------------------------------------------------
     (function initAppIconsM3Carousel() {
       const viewport = document.getElementById('m3CarouselViewport');
@@ -3099,58 +3099,55 @@
       const ICONS_DIR = 'icons/appicons';
       const RAW_GITHUB_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${ICONS_DIR}/`;
       const CONTENTS_API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${ICONS_DIR}`;
-      const CACHE_KEY = 'mg_appicons_list_v6';
+      const CACHE_KEY = 'mg_appicons_list_v7';
       const APP_REPO_ICONS_API = 'https://api.github.com/repos/MoltenSt4r/MoltenGram/contents/TMessagesProj/src/main/res/mipmap-xxxhdpi?ref=main';
       const APP_REPO_RAW_BASE = 'https://raw.githubusercontent.com/MoltenSt4r/MoltenGram/main/TMessagesProj/src/main/res/mipmap-xxxhdpi/';
       const IMAGE_EXT_REGEX = /\.(png|jpe?g|webp|gif|svg)$/i;
 
       const TITLE_OVERRIDES = {
-        'mainicon.png': 'MoltenGram',
-        'coralicon.png': 'Coral',
-        'magmaicon.png': 'Magma',
-        'burnicon.png': 'Burn',
-        'nothingosicon.png': 'Nothing OS',
-        'googleicon.png': 'Google',
-        'exteraicon.png': 'exteraGram',
-        'anotherchance.png': 'Another Chance',
-        'coffeicon.png': 'Coffee',
-        'coffeeicon.png': 'Coffee',
-        'cinemaicon.png': 'Cinema',
-        'candyicon.jpg': 'Candy',
-        'beericon.png': 'Beer',
-        'glicericon2.png': 'Glicer',
-        'onixicon.png': 'Onix',
-        'protonicon.png': 'Proton',
-        'sadicon.png': 'Sad',
-        'shizoicon.png': 'Shizo',
-        'staricon.png': 'Star',
-        'stilllifeicon.jpg': 'Still Life',
-        'sunriceicon.png': 'Sunrise',
-        'toxicicon.png': 'Toxic'
+        'main.png': 'MoltenGram',
+        'coral.png': 'Coral',
+        'magma.png': 'Magma',
+        'burning.png': 'Burning',
+        'nothing.png': 'Nothing OS',
+        'google.png': 'Google',
+        'proton.png': 'Proton',
+        'toxic.png': 'Toxic',
+        'sunshine.png': 'Sunshine',
+        'still_life.png': 'Still Life',
+        'another_chance.png': 'Another Chance',
+        'coffee_break.png': 'Coffee Break',
+        'glacier.png': 'Glacier',
+        'schizophrenia.png': 'Schizophrenia',
+        'childhood.png': 'Childhood',
+        'damaged_file.png': 'Damaged File',
+        'dreams.png': 'Dreams',
+        'fruitiger_aero_glassy.png': 'Fruitiger Aero Glassy',
+        'fruitiger_aero_solid.png': 'Fruitiger Aero Solid',
+        'fruitiger_aqua.png': 'Fruitiger Aqua'
       };
 
       const ALL_REPO_ICONS = [
-        { file: 'mainicon.png' },
-        { file: 'coralicon.png' },
-        { file: 'magmaicon.png' },
-        { file: 'burnicon.png' },
-        { file: 'staricon.png' },
-        { file: 'nothingOsicon.png' },
-        { file: 'googleicon.png' },
-        { file: 'exteraicon.png' },
-        { file: 'protonicon.png' },
-        { file: 'onixicon.png' },
-        { file: 'toxicicon.png' },
-        { file: 'sunriceicon.png' },
-        { file: 'stilllifeicon.jpg' },
-        { file: 'anotherchance.png' },
-        { file: 'cinemaicon.png' },
-        { file: 'coffeicon.png' },
-        { file: 'candyicon.jpg' },
-        { file: 'beericon.png' },
-        { file: 'glicericon2.png' },
-        { file: 'shizoicon.png' },
-        { file: 'sadicon.png' }
+        { file: 'main.png' },
+        { file: 'coral.png' },
+        { file: 'magma.png' },
+        { file: 'burning.png' },
+        { file: 'nothing.png' },
+        { file: 'google.png' },
+        { file: 'proton.png' },
+        { file: 'toxic.png' },
+        { file: 'sunshine.png' },
+        { file: 'still_life.png' },
+        { file: 'another_chance.png' },
+        { file: 'coffee_break.png' },
+        { file: 'glacier.png' },
+        { file: 'schizophrenia.png' },
+        { file: 'childhood.png' },
+        { file: 'damaged_file.png' },
+        { file: 'dreams.png' },
+        { file: 'fruitiger_aero_glassy.png' },
+        { file: 'fruitiger_aero_solid.png' },
+        { file: 'fruitiger_aqua.png' }
       ];
 
       const ORDER_INDEX = new Map(
@@ -3248,7 +3245,7 @@
 
           const img = document.createElement('img');
           img.className = 'm3-carousel-image';
-          img.src = item.preferRaw ? item.rawUrl : `${ICONS_DIR}/${encodeURIComponent(item.file)}`;
+          img.src = item.preferRaw ? item.rawUrl : `${ICONS_DIR}/${encodeURIComponent(item.file)}?v=3`;
           img.alt = item.title;
           img.draggable = false;
           img.loading = i < 6 ? 'eager' : 'lazy';
