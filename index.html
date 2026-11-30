@@ -1709,12 +1709,49 @@
     /* -------------------------------------------------------------
        8. AltSquad Membership Route (/AltSquadMembership)
           Pure Material 3 Expressive: Tonal Gray Surfaces (#20242d), Zero Borders,
-          White-Silver Gradient Expressive Accents & Heavy Google Sans
+          Authentic MD3 Filled Text Fields, White-Silver Gradient Accents & AltSquad Toast
        ------------------------------------------------------------- */
+    html[data-route="membership"],
+    html[data-route="membership"][data-theme="dark"],
+    html[data-route="membership"][data-theme="light"],
+    html[data-route="membership"][data-channel="release"][data-theme="dark"],
+    html[data-route="membership"][data-channel="release"][data-theme="light"],
+    html[data-route="membership"][data-channel="beta"][data-theme="dark"],
+    html[data-route="membership"][data-channel="beta"][data-theme="light"],
+    html[data-route="membership"][data-channel="canary"][data-theme="dark"],
+    html[data-route="membership"][data-channel="canary"][data-theme="light"] {
+      --bg: #20242d;
+      --surface-container-lowest: #181b22;
+      --surface-container-low: #262b36;
+      --surface-container: #2b313d;
+      --surface-container-high: #303644;
+      --surface-container-highest: #363d4d;
+      --primary: #ecedf2;
+      --on-primary: #181b22;
+      --primary-container: #363d4d;
+      --on-primary-container: #ffffff;
+      --text: #ecedf2;
+      --text-sub: #b4bccb;
+      --text-muted: #8c95a6;
+    }
+
     html[data-route="membership"] body {
       background-color: #20242d !important;
       color: #ecedf2 !important;
       font-family: 'Google Sans', 'Inter Cyrillic', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    html[data-route="membership"] .m3-toast {
+      background: linear-gradient(180deg, #ffffff 0%, #e3e6ee 100%) !important;
+      color: #181b22 !important;
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    html[data-route="membership"] .m3-toast .material-symbols-rounded {
+      color: #181b22 !important;
     }
 
     html[data-route="membership"] #nimbusWallpaperCanvas,
@@ -1835,35 +1872,96 @@
       display: inline-flex;
     }
 
-    .as-input,
-    .as-textarea {
+    /* Authentic Material Design 3 Outlined Text Fields (Notched Floating Label) */
+    .as-md3-field {
+      position: relative;
+      background: transparent;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px #6a7284;
+      transition: box-shadow 0.18s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .as-md3-field:hover {
+      box-shadow: inset 0 0 0 1px #9aa3b5;
+    }
+
+    .as-md3-field:focus-within {
+      box-shadow: inset 0 0 0 2px #ecedf2;
+    }
+
+    .as-md3-field.is-invalid {
+      box-shadow: inset 0 0 0 1.5px #f2b8b5;
+    }
+
+    .as-md3-field.is-invalid:focus-within {
+      box-shadow: inset 0 0 0 2px #f2b8b5;
+    }
+
+    .as-md3-field.is-invalid .as-md3-label {
+      color: #f2b8b5 !important;
+    }
+
+    .as-md3-input,
+    .as-md3-textarea {
       width: 100%;
-      background-color: #1c2028;
+      background: transparent;
       border: none;
-      border-radius: 20px;
-      padding: 15px 18px;
-      color: #f4f5f8;
-      font-size: 15px;
-      font-weight: 500;
       outline: none;
-      transition: background-color 0.2s ease, border-radius 0.28s var(--spring-smooth);
+      color: #f5f6fa;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      padding: 16px 16px;
+      caret-color: #ecedf2;
+      display: block;
     }
 
-    .as-input::placeholder,
-    .as-textarea::placeholder {
-      color: #7d8597;
-      font-weight: 400;
+    .as-md3-textarea {
+      resize: none;
+      overflow-y: hidden;
+      min-height: 112px;
+      padding: 16px 16px;
     }
 
-    .as-input:focus,
-    .as-textarea:focus {
-      background-color: #171a22;
-      border-radius: 16px;
+    .as-md3-label {
+      position: absolute;
+      left: 16px;
+      top: 17px;
+      max-width: calc(100% - 32px);
+      color: #9ea6b8;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background-color: transparent;
+      padding: 0;
+      transition: top 0.18s cubic-bezier(0.2, 0, 0, 1),
+                  left 0.18s cubic-bezier(0.2, 0, 0, 1),
+                  font-size 0.18s cubic-bezier(0.2, 0, 0, 1),
+                  color 0.18s ease,
+                  padding 0.18s ease,
+                  background-color 0.18s ease;
     }
 
-    .as-input.as-invalid,
-    .as-textarea.as-invalid {
-      background-color: #2f2026;
+    .as-md3-input:focus + .as-md3-label,
+    .as-md3-input:not(:placeholder-shown) + .as-md3-label,
+    .as-md3-textarea:focus + .as-md3-label,
+    .as-md3-textarea:not(:placeholder-shown) + .as-md3-label {
+      top: -8px;
+      left: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 0 6px;
+      background-color: #262b36;
+      color: #c5ccd9;
+    }
+
+    .as-md3-input:focus + .as-md3-label,
+    .as-md3-textarea:focus + .as-md3-label {
+      color: #ecedf2;
     }
 
     .as-btn-primary {
@@ -2367,7 +2465,7 @@
           <img src="/icons/altsqdlogo_nobg.png"
                onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo_nobg.png'"
                alt="AltSquad"
-               class="w-8 h-8 object-contain">
+               class="w-10 h-10 object-contain">
           <span class="as-font-heavy text-lg as-text-gradient">AltSquad</span>
         </a>
         <a href="/" onclick="closeMembershipRoute(event)" class="as-back-btn">
@@ -2377,9 +2475,9 @@
       </div>
     </header>
 
-    <div class="flex-1 w-full max-w-xl mx-auto px-5 pt-6 pb-14">
+    <div class="flex-1 w-full max-w-xl mx-auto px-5 pt-4 pb-14">
       <section class="text-center mb-8">
-        <div class="w-20 h-20 mx-auto mb-5 rounded-[24px] overflow-hidden bg-[#262b36]">
+        <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-5 rounded-[34px] overflow-hidden bg-[#20242d]">
           <img src="/icons/altsqdlogo.png"
                onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png'"
                alt="AltSquad {.\}"
@@ -2449,45 +2547,41 @@
             </button>
           </div>
 
-          <div id="asCustomRoleWrap" class="hidden mt-3">
-            <input type="text"
-                   id="asCustomRoleInput"
-                   class="as-input"
-                   placeholder="Укажи своё направление">
+          <div id="asCustomRoleWrap" class="hidden mt-3.5">
+            <div class="as-md3-field">
+              <input type="text" id="asCustomRoleInput" class="as-md3-input" placeholder=" " autocomplete="off">
+              <label for="asCustomRoleInput" class="as-md3-label">Своё направление</label>
+            </div>
           </div>
-          <p id="asRolesError" class="hidden mt-2.5 text-xs font-semibold text-[#fca5a5]">Выбери хотя бы одно направление</p>
+          <p id="asRolesError" class="hidden mt-2.5 text-xs font-semibold text-[#f2b8b5]">Выбери хотя бы одно направление</p>
         </section>
 
         <!-- Contact -->
-        <section class="as-surface p-5 sm:p-6 space-y-3">
+        <section class="as-surface p-5 sm:p-6 space-y-3.5">
           <h2 class="as-font-heavy text-base text-[#ecedf2]">Связь</h2>
           <div>
-            <input type="text"
-                   id="asContactInput"
-                   class="as-input"
-                   placeholder="Telegram (@username) или почта"
-                   autocomplete="off"
-                   required>
-            <p id="asContactError" class="hidden mt-2 text-xs font-semibold text-[#fca5a5]">Укажи Telegram или почту</p>
+            <div class="as-md3-field" id="asContactField">
+              <input type="text" id="asContactInput" class="as-md3-input" placeholder=" " autocomplete="off" required>
+              <label for="asContactInput" class="as-md3-label">Telegram (@username) или почта</label>
+            </div>
+            <p id="asContactError" class="hidden mt-1.5 px-4 text-xs font-medium text-[#f2b8b5]">Укажи Telegram или почту</p>
           </div>
           <div>
-            <input type="text"
-                   id="asLinksInput"
-                   class="as-input"
-                   placeholder="GitHub или портфолио (необязательно)"
-                   autocomplete="off">
+            <div class="as-md3-field">
+              <input type="text" id="asLinksInput" class="as-md3-input" placeholder=" " autocomplete="off">
+              <label for="asLinksInput" class="as-md3-label">GitHub или портфолио (необязательно)</label>
+            </div>
           </div>
         </section>
 
         <!-- About -->
         <section class="as-surface p-5 sm:p-6">
-          <h2 class="as-font-heavy text-base text-[#ecedf2] mb-3">О себе</h2>
-          <textarea id="asAboutInput"
-                    rows="4"
-                    class="as-textarea resize-y"
-                    placeholder="Опыт, стек и чем хочешь помочь в проекте"
-                    required></textarea>
-          <p id="asAboutError" class="hidden mt-2 text-xs font-semibold text-[#fca5a5]">Напиши пару строк о себе</p>
+          <h2 class="as-font-heavy text-base text-[#ecedf2] mb-3.5">О себе</h2>
+          <div class="as-md3-field" id="asAboutField">
+            <textarea id="asAboutInput" rows="4" class="as-md3-textarea" placeholder=" " required></textarea>
+            <label for="asAboutInput" class="as-md3-label">Опыт, стек и чем хочешь помочь</label>
+          </div>
+          <p id="asAboutError" class="hidden mt-1.5 px-4 text-xs font-medium text-[#f2b8b5]">Напиши пару строк о себе</p>
         </section>
 
         <!-- Submit -->
@@ -6590,12 +6684,22 @@
         });
       }
 
+      const contactField = document.getElementById('asContactField');
+      const aboutField = document.getElementById('asAboutField');
+
       [customRoleInput, contactInput, linksInput, aboutInput].forEach(el => {
         if (!el) return;
         el.addEventListener('input', () => {
-          el.classList.remove('as-invalid');
-          if (el === contactInput && contactError) contactError.classList.add('hidden');
-          if (el === aboutInput && aboutError) aboutError.classList.add('hidden');
+          if (el === contactInput) {
+            if (contactField) contactField.classList.remove('is-invalid');
+            if (contactError) contactError.classList.add('hidden');
+          }
+          if (el === aboutInput) {
+            if (aboutField) aboutField.classList.remove('is-invalid');
+            if (aboutError) aboutError.classList.add('hidden');
+            el.style.height = 'auto';
+            el.style.height = Math.max(118, el.scrollHeight) + 'px';
+          }
         });
       });
 
@@ -6606,12 +6710,12 @@
           ok = false;
         }
         if (!(contactInput?.value || '').trim()) {
-          if (contactInput) contactInput.classList.add('as-invalid');
+          if (contactField) contactField.classList.add('is-invalid');
           if (contactError) contactError.classList.remove('hidden');
           ok = false;
         }
         if (!(aboutInput?.value || '').trim()) {
-          if (aboutInput) aboutInput.classList.add('as-invalid');
+          if (aboutField) aboutField.classList.add('is-invalid');
           if (aboutError) aboutError.classList.remove('hidden');
           ok = false;
         }
