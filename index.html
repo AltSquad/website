@@ -1708,7 +1708,8 @@
 
     /* -------------------------------------------------------------
        8. AltSquad Membership Route (/AltSquadMembership)
-          Material 3 Expressive: Charcoal Gray (#20242d) + White-Silver Gradient
+          Pure Material 3 Expressive: Tonal Gray Surfaces (#20242d), Zero Borders,
+          White-Silver Gradient Expressive Accents & Heavy Google Sans
        ------------------------------------------------------------- */
     html[data-route="membership"] body {
       background-color: #20242d !important;
@@ -1732,9 +1733,6 @@
       position: relative;
       z-index: 60;
       background-color: #20242d;
-      background-image:
-        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(236, 237, 242, 0.11) 0%, rgba(211, 215, 224, 0.03) 45%, transparent 72%),
-        radial-gradient(circle at 85% 92%, rgba(211, 215, 224, 0.05) 0%, transparent 45%);
       color: #ecedf2;
       font-family: 'Google Sans', 'Inter Cyrillic', 'Inter', system-ui, -apple-system, sans-serif;
     }
@@ -1751,87 +1749,66 @@
     }
 
     .as-text-gradient {
-      background: linear-gradient(180deg, #ffffff 0%, #ecedf2 48%, #c7cdd9 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #ecedf2 50%, #cdd2dc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .as-white-grad {
-      background: linear-gradient(180deg, #ffffff 0%, #ecedf2 46%, #d3d7e0 100%);
-      color: #181b22;
-    }
-
-    .as-card {
-      background: linear-gradient(180deg, #282d38 0%, #242933 100%);
-      border: 1px solid rgba(236, 237, 242, 0.08);
-      border-radius: 30px;
-      box-shadow: 0 18px 44px rgba(10, 12, 17, 0.34);
-    }
-
-    .as-logo-stage {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .as-logo-cookie {
-      position: absolute;
-      inset: -12px;
-      width: calc(100% + 24px);
-      height: calc(100% + 24px);
-      color: rgba(236, 237, 242, 0.07);
-      animation: rotateCookie 32s linear infinite;
-      pointer-events: none;
-    }
-
-    .as-logo-box {
-      position: relative;
-      z-index: 2;
-      width: 88px;
-      height: 88px;
+    .as-surface {
+      background-color: #262b36;
+      border: none;
       border-radius: 28px;
-      overflow: hidden;
-      background-color: #20242d;
-      border: 1.5px solid rgba(236, 237, 242, 0.16);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      transition: transform 0.45s var(--spring-expressive), border-radius 0.35s var(--spring-smooth);
     }
 
-    .as-logo-stage:hover .as-logo-box {
-      transform: scale(1.06);
-      border-radius: 34px;
+    .as-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 20px;
+      background-color: #2b313d;
+      color: #d3d7e0;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      transition: background-color 0.2s ease, border-radius 0.3s var(--spring-smooth), transform 0.25s var(--spring-expressive);
+    }
+
+    .as-back-btn:hover {
+      background-color: #343b4a;
+      color: #ffffff;
+      border-radius: 14px;
+    }
+
+    .as-back-btn:active {
+      transform: scale(0.95);
     }
 
     .as-role-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 9999px;
-      background: #2c313d;
-      border: 1px solid rgba(236, 237, 242, 0.09);
-      color: #d3d7e0;
-      font-size: 13.5px;
-      font-weight: 700;
+      gap: 7px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 21px;
+      background-color: #303644;
+      color: #d8dce6;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.35s var(--spring-expressive),
-                  border-radius 0.3s var(--spring-smooth),
-                  background 0.22s ease,
-                  color 0.22s ease,
-                  border-color 0.22s ease,
-                  box-shadow 0.22s ease;
+      transition: transform 0.3s var(--spring-expressive),
+                  border-radius 0.28s var(--spring-smooth),
+                  background-color 0.18s ease,
+                  color 0.18s ease;
     }
 
     .as-role-chip:hover {
-      background: #343b49;
+      background-color: #394050;
       color: #ffffff;
-      transform: translateY(-1px);
     }
 
     .as-role-chip:active {
@@ -1841,14 +1818,13 @@
     .as-role-chip.selected {
       background: linear-gradient(180deg, #ffffff 0%, #ecedf2 46%, #d3d7e0 100%);
       color: #181b22;
-      border-color: rgba(255, 255, 255, 0.7);
-      border-radius: 16px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      font-weight: 700;
+      border-radius: 14px;
     }
 
     .as-role-chip .as-chip-check {
       display: none;
-      font-size: 16px;
+      font-size: 17px;
     }
 
     .as-role-chip.selected .as-chip-icon {
@@ -1859,77 +1835,47 @@
       display: inline-flex;
     }
 
-    .as-time-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 9999px;
-      background: #2b303c;
-      border: 1px solid rgba(236, 237, 242, 0.08);
-      color: #b7becb;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.3s var(--spring-expressive), border-radius 0.25s var(--spring-smooth), background 0.2s ease, color 0.2s ease;
-    }
-
-    .as-time-chip:hover {
-      background: #343b49;
-      color: #ecedf2;
-    }
-
-    .as-time-chip.selected {
-      background: linear-gradient(180deg, #ffffff 0%, #d8dce4 100%);
-      color: #181b22;
-      border-radius: 14px;
-      font-weight: 700;
-    }
-
     .as-input,
     .as-textarea {
       width: 100%;
-      background: #1a1e26;
-      border: 1.5px solid rgba(236, 237, 242, 0.10);
+      background-color: #1c2028;
+      border: none;
       border-radius: 20px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       color: #f4f5f8;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 500;
       outline: none;
-      transition: border-color 0.22s ease, background-color 0.22s ease, border-radius 0.3s var(--spring-smooth), box-shadow 0.22s ease;
+      transition: background-color 0.2s ease, border-radius 0.28s var(--spring-smooth);
     }
 
     .as-input::placeholder,
     .as-textarea::placeholder {
-      color: #7c8496;
+      color: #7d8597;
       font-weight: 400;
     }
 
     .as-input:focus,
     .as-textarea:focus {
-      background: #171a22;
-      border-color: #d3d7e0;
+      background-color: #171a22;
       border-radius: 16px;
-      box-shadow: 0 0 0 4px rgba(236, 237, 242, 0.08);
     }
 
     .as-input.as-invalid,
     .as-textarea.as-invalid {
-      border-color: #f87171;
-      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14);
+      background-color: #2f2026;
     }
 
     .as-btn-primary {
-      position: relative;
-      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      height: 58px;
-      padding: 0 28px;
-      border-radius: 29px;
+      min-height: 56px;
+      height: 56px;
+      padding: 0 26px;
+      border-radius: 28px;
+      border: none;
       background: linear-gradient(180deg, #ffffff 0%, #ecedf2 46%, #d3d7e0 100%);
       color: #181b22;
       font-family: 'Google Sans', 'Inter Cyrillic', 'Inter', system-ui, sans-serif;
@@ -1937,18 +1883,16 @@
       font-size: 15.5px;
       letter-spacing: -0.015em;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-      transition: transform 0.4s var(--spring-expressive), border-radius 0.32s var(--spring-smooth), filter 0.2s ease;
+      transition: transform 0.35s var(--spring-expressive), border-radius 0.3s var(--spring-smooth), opacity 0.2s ease;
     }
 
     .as-btn-primary:hover {
-      transform: scale(1.02) translateY(-2px);
       border-radius: 18px;
-      filter: brightness(1.04);
+      transform: translateY(-1px);
     }
 
     .as-btn-primary:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
       border-radius: 16px;
     }
 
@@ -1957,33 +1901,26 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 58px;
+      min-height: 56px;
+      height: 56px;
       padding: 0 22px;
-      border-radius: 29px;
-      background: #2f3542;
-      border: 1px solid rgba(236, 237, 242, 0.10);
+      border-radius: 28px;
+      border: none;
+      background-color: #2d3340;
       color: #ecedf2;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 15px;
       cursor: pointer;
-      transition: transform 0.35s var(--spring-expressive), border-radius 0.3s var(--spring-smooth), background 0.2s ease;
+      transition: transform 0.35s var(--spring-expressive), border-radius 0.3s var(--spring-smooth), background-color 0.2s ease;
     }
 
     .as-btn-tonal:hover {
-      background: #394050;
+      background-color: #373e4e;
       border-radius: 18px;
-      transform: translateY(-1px);
     }
 
     .as-btn-tonal:active {
-      transform: scale(0.96);
-    }
-
-    .as-preview-box {
-      background: #181b22;
-      border: 1px solid rgba(236, 237, 242, 0.08);
-      border-radius: 22px;
-      padding: 16px 18px;
+      transform: scale(0.97);
     }
   </style>
 </head>
@@ -2424,111 +2361,89 @@
 
   <!-- AltSquad Membership Application View (/AltSquadMembership) -->
   <div id="altsquadMembershipView" aria-label="Заявка на вступление в AltSquad">
-    <header class="w-full px-5 py-4 sticky top-0 z-30" style="background: rgba(32, 36, 45, 0.84); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(236, 237, 242, 0.07);">
-      <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
-        <a href="/AltSquadMembership" onclick="event.preventDefault()" class="flex items-center gap-2.5 group">
+    <header class="w-full px-5 py-4 sticky top-0 z-30" style="background-color: #20242d;">
+      <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+        <a href="/AltSquadMembership" onclick="event.preventDefault()" class="flex items-center gap-2.5">
           <img src="/icons/altsqdlogo_nobg.png"
                onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo_nobg.png'"
-               alt="AltSquad Logo"
-               class="w-9 h-9 object-contain">
+               alt="AltSquad"
+               class="w-8 h-8 object-contain">
           <span class="as-font-heavy text-lg as-text-gradient">AltSquad</span>
         </a>
-        <a href="/"
-           onclick="closeMembershipRoute(event)"
-           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-[#d3d7e0] hover:text-white transition-all"
-           style="background: #2c313d; border: 1px solid rgba(236, 237, 242, 0.09);">
-          <span class="material-symbols-rounded text-[16px]">arrow_back</span>
-          <span>На MoltenGram</span>
+        <a href="/" onclick="closeMembershipRoute(event)" class="as-back-btn">
+          <span class="material-symbols-rounded text-[18px]">arrow_back</span>
+          <span>MoltenGram</span>
         </a>
       </div>
     </header>
 
-    <div class="flex-1 w-full max-w-2xl mx-auto px-5 pt-10 pb-14">
-      <!-- Hero -->
-      <section class="text-center mb-9">
-        <div class="as-logo-stage mb-6">
-          <svg id="asCookieSvg" class="as-logo-cookie" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path id="asCookiePath" fill="currentColor"></path>
-          </svg>
-          <div class="as-logo-box">
-            <img src="/icons/altsqdlogo.png"
-                 onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png'"
-                 alt="AltSquad {.\}"
-                 class="w-full h-full object-cover">
-          </div>
+    <div class="flex-1 w-full max-w-xl mx-auto px-5 pt-6 pb-14">
+      <section class="text-center mb-8">
+        <div class="w-20 h-20 mx-auto mb-5 rounded-[24px] overflow-hidden bg-[#262b36]">
+          <img src="/icons/altsqdlogo.png"
+               onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png'"
+               alt="AltSquad {.\}"
+               class="w-full h-full object-cover">
         </div>
-
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mb-4"
-             style="background: #2b303c; border: 1px solid rgba(236, 237, 242, 0.10); color: #d3d7e0;">
-          <span class="w-2 h-2 rounded-full as-white-grad"></span>
-          <span>AltSquad Membership</span>
-          <span class="opacity-40">•</span>
-          <span>MoltenGram</span>
-        </div>
-
-        <h1 class="as-font-heavy text-4xl sm:text-5xl leading-[1.06] mb-3.5 as-text-gradient">
-          Вступай в AltSquad
+        <h1 class="as-font-heavy text-3xl sm:text-5xl leading-[1.08] mb-2.5 as-text-gradient">
+          Вступить в AltSquad
         </h1>
-        <p class="text-sm sm:text-base text-[#adb5c4] max-w-lg mx-auto font-medium leading-relaxed">
-          Ищем людей в разработку MoltenGram. Никаких личных данных и анкет на 10 страниц — выбери направление, оставь Telegram или почту, а форма соберёт готовое письмо.
+        <p class="text-sm sm:text-base text-[#9fa7b8] font-medium">
+          Заявка в команду разработки MoltenGram
         </p>
       </section>
 
-      <!-- Application Form Card -->
-      <form id="asMembershipForm" class="as-card p-6 sm:p-8 space-y-7" novalidate>
-        <!-- 1. Roles -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <label class="as-font-heavy text-base text-[#f4f5f8] flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full as-white-grad text-xs inline-flex items-center justify-center font-extrabold">1</span>
-              <span>Направление</span>
-            </label>
-            <span id="asRolesCounter" class="text-xs font-semibold text-[#8c95a6]">Выбери одно или несколько</span>
+      <form id="asMembershipForm" class="space-y-4" novalidate>
+        <!-- Roles -->
+        <section class="as-surface p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <h2 class="as-font-heavy text-base text-[#ecedf2]">Направление</h2>
+            <span id="asRolesCounter" class="text-xs font-medium text-[#8c95a6]">Можно несколько</span>
           </div>
 
-          <div id="asRolesContainer" class="flex flex-wrap gap-2.5">
+          <div id="asRolesContainer" class="flex flex-wrap gap-2">
             <button type="button" class="as-role-chip" data-role="Android-разработчик (Java / Kotlin)">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">android</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>Android (Java / Kotlin)</span>
+              <span>Android</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Desktop-разработчик (C++ / Qt)">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">desktop_windows</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>Desktop (C++ / Qt)</span>
+              <span>Desktop</span>
             </button>
-            <button type="button" class="as-role-chip" data-role="UI/UX-дизайнер (Material 3, графика)">
+            <button type="button" class="as-role-chip" data-role="UI/UX-дизайнер">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">palette</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>UI/UX и графика</span>
+              <span>UI/UX</span>
             </button>
-            <button type="button" class="as-role-chip" data-role="Web-разработчик (сайт, API, каталог)">
+            <button type="button" class="as-role-chip" data-role="Web-разработчик">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">language</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>Web и инфраструктура</span>
+              <span>Web</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Разработчик плагинов (.plugin)">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">extension</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>Плагины (.plugin)</span>
+              <span>Плагины</span>
             </button>
             <button type="button" class="as-role-chip" data-role="QA / Тестировщик">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">bug_report</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>QA / Тестирование</span>
+              <span>QA</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Переводчик / Локализатор">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">translate</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>Локализация и тексты</span>
+              <span>Перевод</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Модератор / Комьюнити">
               <span class="material-symbols-rounded text-[18px] as-chip-icon">forum</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
-              <span>Комьюнити и поддержка</span>
+              <span>Модерация</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Другое">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">auto_awesome</span>
+              <span class="material-symbols-rounded text-[18px] as-chip-icon">add</span>
               <span class="material-symbols-rounded as-chip-check">check</span>
               <span>Другое</span>
             </button>
@@ -2538,99 +2453,54 @@
             <input type="text"
                    id="asCustomRoleInput"
                    class="as-input"
-                   placeholder="Напиши своё направление (например, DevOps, CI/CD, звук, видео...)">
+                   placeholder="Укажи своё направление">
           </div>
-          <p id="asRolesError" class="hidden mt-2 text-xs font-semibold text-red-400">Выбери хотя бы одно направление.</p>
-        </div>
+          <p id="asRolesError" class="hidden mt-2.5 text-xs font-semibold text-[#fca5a5]">Выбери хотя бы одно направление</p>
+        </section>
 
-        <!-- 2. Contact (no personal data) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Contact -->
+        <section class="as-surface p-5 sm:p-6 space-y-3">
+          <h2 class="as-font-heavy text-base text-[#ecedf2]">Связь</h2>
           <div>
-            <label for="asContactInput" class="as-font-heavy text-sm text-[#f4f5f8] flex items-center gap-2 mb-2">
-              <span class="w-6 h-6 rounded-full as-white-grad text-xs inline-flex items-center justify-center font-extrabold">2</span>
-              <span>Telegram или почта *</span>
-            </label>
             <input type="text"
                    id="asContactInput"
                    class="as-input"
-                   placeholder="@username или you@proton.me"
+                   placeholder="Telegram (@username) или почта"
                    autocomplete="off"
                    required>
-            <p class="mt-1.5 text-[11.5px] text-[#8c95a6]">Без ФИО и телефона — только контакт для ответа.</p>
-            <p id="asContactError" class="hidden mt-1 text-xs font-semibold text-red-400">Укажи Telegram или почту для связи.</p>
+            <p id="asContactError" class="hidden mt-2 text-xs font-semibold text-[#fca5a5]">Укажи Telegram или почту</p>
           </div>
-
           <div>
-            <label for="asLinksInput" class="as-font-heavy text-sm text-[#f4f5f8] flex items-center gap-2 mb-2">
-              <span class="material-symbols-rounded text-[18px] text-[#d3d7e0]">code</span>
-              <span>GitHub / портфолио</span>
-            </label>
             <input type="text"
                    id="asLinksInput"
                    class="as-input"
-                   placeholder="github.com/nick или ссылка (опционально)"
+                   placeholder="GitHub или портфолио (необязательно)"
                    autocomplete="off">
-            <p class="mt-1.5 text-[11.5px] text-[#8c95a6]">Если есть репо, Figma или примеры работ.</p>
           </div>
-        </div>
+        </section>
 
-        <!-- 3. About & Experience -->
-        <div>
-          <label for="asAboutInput" class="as-font-heavy text-base text-[#f4f5f8] flex items-center gap-2 mb-2.5">
-            <span class="w-6 h-6 rounded-full as-white-grad text-xs inline-flex items-center justify-center font-extrabold">3</span>
-            <span>Опыт и чем хочешь помочь *</span>
-          </label>
+        <!-- About -->
+        <section class="as-surface p-5 sm:p-6">
+          <h2 class="as-font-heavy text-base text-[#ecedf2] mb-3">О себе</h2>
           <textarea id="asAboutInput"
                     rows="4"
                     class="as-textarea resize-y"
-                    placeholder="Коротко о стеке, опыте или идеях: что именно хочется делать в MoltenGram или AltSquad?"
+                    placeholder="Опыт, стек и чем хочешь помочь в проекте"
                     required></textarea>
-          <p id="asAboutError" class="hidden mt-1.5 text-xs font-semibold text-red-400">Напиши пару строк о том, чем хочешь помочь.</p>
-        </div>
+          <p id="asAboutError" class="hidden mt-2 text-xs font-semibold text-[#fca5a5]">Напиши пару строк о себе</p>
+        </section>
 
-        <!-- 4. Availability -->
-        <div>
-          <div class="as-font-heavy text-sm text-[#d3d7e0] mb-2.5 flex items-center gap-2">
-            <span class="material-symbols-rounded text-[18px]">schedule</span>
-            <span>Сколько времени готов уделять (по желанию)</span>
-          </div>
-          <div id="asTimeContainer" class="flex flex-wrap gap-2">
-            <button type="button" class="as-time-chip" data-time="Пару часов в неделю">Пару часов в неделю</button>
-            <button type="button" class="as-time-chip" data-time="По вечерам / выходным">По вечерам / выходным</button>
-            <button type="button" class="as-time-chip selected" data-time="Когда есть вдохновение">Когда есть вдохновение</button>
-            <button type="button" class="as-time-chip" data-time="Готов активно включаться">Готов активно включаться</button>
-          </div>
-        </div>
-
-        <!-- Live Email Preview -->
-        <div class="as-preview-box">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#d3d7e0]">
-              <span class="material-symbols-rounded text-[16px]">drafts</span>
-              <span>Предпросмотр письма</span>
-            </span>
-            <span class="text-[11px] font-mono text-[#8c95a6]">Кому: altsquad@proton.me</span>
-          </div>
-          <div class="text-xs font-bold text-white mb-2 truncate" id="asPreviewSubject">Тема: [AltSquad] Заявка на вступление</div>
-          <pre id="asPreviewBody" class="text-xs text-[#adb5c4] whitespace-pre-wrap font-mono leading-relaxed m-0"></pre>
-        </div>
-
-        <!-- Actions -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-          <button type="submit" id="asSubmitBtn" class="as-btn-primary flex-1 ripple-btn">
+        <!-- Submit -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button type="submit" id="asSubmitBtn" class="as-btn-primary w-full sm:flex-1">
             <span class="material-symbols-rounded text-[21px]">mail</span>
-            <span>Открыть готовое письмо</span>
+            <span>Открыть письмо</span>
           </button>
-          <button type="button" id="asCopyEmailBtn" class="as-btn-tonal">
+          <button type="button" id="asCopyEmailBtn" class="as-btn-tonal w-full sm:w-auto">
             <span class="material-symbols-rounded text-[19px]">content_copy</span>
-            <span>Скопировать текст</span>
+            <span>Скопировать</span>
           </button>
         </div>
-
-        <p class="text-center text-xs text-[#8c95a6] leading-relaxed">
-          Никакие данные не сохраняются на сервере — кнопка просто откроет ваш почтовый клиент с уже собранным письмом на
-          <a href="mailto:altsquad@proton.me" class="text-[#ecedf2] font-semibold hover:underline">altsquad@proton.me</a>.
-        </p>
       </form>
     </div>
   </div>
@@ -3417,7 +3287,7 @@
       function renderWallpaper(now) {
         requestAnimationFrame(renderWallpaper);
 
-        if (document.hidden) {
+        if (document.hidden || document.documentElement.getAttribute('data-route') === 'membership') {
           lastTick = now;
           return;
         }
@@ -3952,6 +3822,10 @@
       }, { passive: false });
 
       function carouselTick() {
+        if (document.hidden || document.documentElement.getAttribute('data-route') === 'membership') {
+          requestAnimationFrame(carouselTick);
+          return;
+        }
         const maxProgress = Math.max(0, appIcons.length - 1);
         if (!state.isDragging) {
           if (Math.abs(state.velocity) > 0.0008) {
@@ -5083,6 +4957,11 @@
 
       let lastFrameTime = performance.now();
       function physicsLoop(now) {
+        if (document.hidden || document.documentElement.getAttribute('data-route') === 'membership') {
+          lastFrameTime = now;
+          requestAnimationFrame(physicsLoop);
+          return;
+        }
         const rawDt = (now - lastFrameTime) / 1000;
         lastFrameTime = now;
         const dt = Math.min(0.032, Math.max(0.004, rawDt));
@@ -6586,32 +6465,13 @@
       const contactInput = document.getElementById('asContactInput');
       const linksInput = document.getElementById('asLinksInput');
       const aboutInput = document.getElementById('asAboutInput');
-      const timeContainer = document.getElementById('asTimeContainer');
-      const previewSubjectEl = document.getElementById('asPreviewSubject');
-      const previewBodyEl = document.getElementById('asPreviewBody');
       const copyEmailBtn = document.getElementById('asCopyEmailBtn');
 
       const rolesError = document.getElementById('asRolesError');
       const contactError = document.getElementById('asContactError');
       const aboutError = document.getElementById('asAboutError');
 
-      // Generate scallop cookie SVG path for AltSquad logo
-      const asCookiePath = document.getElementById('asCookiePath');
-      if (asCookiePath) {
-        const cx = 100, cy = 100, baseR = 88, amp = 7.5, lobes = 12, steps = 180;
-        let d = '';
-        for (let i = 0; i <= steps; i++) {
-          const theta = (i / steps) * Math.PI * 2;
-          const r = baseR + amp * Math.cos(lobes * theta);
-          const x = (cx + r * Math.cos(theta)).toFixed(2);
-          const y = (cy + r * Math.sin(theta)).toFixed(2);
-          d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
-        }
-        asCookiePath.setAttribute('d', d + ' Z');
-      }
-
       const selectedRoles = new Set();
-      let selectedTime = 'Когда есть вдохновение';
 
       function isMembershipLocation() {
         const path = (window.location.pathname || '').replace(/\/+$/, '').toLowerCase();
@@ -6623,7 +6483,7 @@
         const active = isMembershipLocation();
         if (active) {
           document.documentElement.setAttribute('data-route', 'membership');
-          document.title = 'AltSquad • Заявка на вступление';
+          document.title = 'AltSquad • Вступить в команду';
           if (metaThemeColor) metaThemeColor.setAttribute('content', '#20242d');
           window.scrollTo({ top: 0, behavior: 'auto' });
         } else {
@@ -6690,26 +6550,15 @@
         const lines = [
           'Привет, AltSquad!',
           '',
-          'Хочу присоединиться к разработке MoltenGram.',
-          '',
-          `• Направление: ${rolesText}`,
-          `• Контакт для связи: ${contact}`
+          `Направление: ${rolesText}`,
+          `Контакт: ${contact}`
         ];
         if (links) {
-          lines.push(`• GitHub / портфолио: ${links}`);
+          lines.push(`GitHub / портфолио: ${links}`);
         }
-        if (selectedTime) {
-          lines.push(`• Участие по времени: ${selectedTime}`);
-        }
-        lines.push('', 'О себе и чем хочу помочь:', about);
+        lines.push('', 'О себе:', about);
 
         return { subject, body: lines.join('\n') };
-      }
-
-      function updateEmailPreview() {
-        const { subject, body } = buildMembershipMail();
-        if (previewSubjectEl) previewSubjectEl.textContent = `Тема: ${subject}`;
-        if (previewBodyEl) previewBodyEl.textContent = body;
       }
 
       if (rolesContainer) {
@@ -6733,23 +6582,11 @@
           if (rolesCounter) {
             rolesCounter.textContent = selectedRoles.size > 0
               ? `Выбрано: ${selectedRoles.size}`
-              : 'Выбери одно или несколько';
+              : 'Можно несколько';
           }
           if (selectedRoles.size > 0 && rolesError) {
             rolesError.classList.add('hidden');
           }
-          updateEmailPreview();
-        });
-      }
-
-      if (timeContainer) {
-        timeContainer.addEventListener('click', e => {
-          const chip = e.target.closest('.as-time-chip');
-          if (!chip) return;
-          timeContainer.querySelectorAll('.as-time-chip').forEach(c => c.classList.remove('selected'));
-          chip.classList.add('selected');
-          selectedTime = chip.getAttribute('data-time') || '';
-          updateEmailPreview();
         });
       }
 
@@ -6759,7 +6596,6 @@
           el.classList.remove('as-invalid');
           if (el === contactInput && contactError) contactError.classList.add('hidden');
           if (el === aboutInput && aboutError) aboutError.classList.add('hidden');
-          updateEmailPreview();
         });
       });
 
@@ -6786,13 +6622,11 @@
         form.addEventListener('submit', e => {
           e.preventDefault();
           if (!validateForm()) {
-            showToast('Заполни обязательные поля формы');
+            showToast('Заполни обязательные поля');
             return;
           }
           const { subject, body } = buildMembershipMail();
-          const mailtoUrl = `mailto:${MEMBERSHIP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-          window.location.href = mailtoUrl;
-          showToast('Открываем почтовый клиент с готовым письмом');
+          window.location.href = `mailto:${MEMBERSHIP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
       }
 
@@ -6800,11 +6634,10 @@
         copyEmailBtn.addEventListener('click', () => {
           const { subject, body } = buildMembershipMail();
           const fullText = `Кому: ${MEMBERSHIP_EMAIL}\nТема: ${subject}\n\n${body}`;
-          copyText(fullText, 'Текст письма скопирован в буфер');
+          copyText(fullText, 'Письмо скопировано');
         });
       }
 
-      updateEmailPreview();
       syncMembershipRoute();
     })();
 
