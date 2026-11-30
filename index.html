@@ -39,8 +39,8 @@
     "url": "https://www.moltenstar.space/",
     "downloadUrl": "https://www.moltenstar.space/download",
     "sameAs": [
-      "https://github.com/MoltenSt4r/MoltenGram",
-      "https://github.com/MoltenSt4r/MoltenGram-Desktop",
+      "https://github.com/AltSquad/MoltenGram",
+      "https://github.com/AltSquad/MoltenGram-Desktop",
       "https://t.me/MoltenGram"
     ],
     "featureList": [
@@ -1744,7 +1744,7 @@
           <span class="material-symbols-rounded text-[20px]" id="themeIcon">light_mode</span>
         </button>
 
-        <a href="https://github.com/MoltenSt4r/MoltenGram" target="_blank" rel="noopener" class="m3-icon-btn" title="Исходный код на GitHub">
+        <a href="https://github.com/AltSquad/MoltenGram" target="_blank" rel="noopener" class="m3-icon-btn" title="Исходный код на GitHub">
           <span class="material-symbols-rounded text-[20px]">code</span>
         </a>
       </div>
@@ -1929,18 +1929,34 @@
 
   <!-- Minimal Tonal Footer -->
   <footer class="relative z-10 py-5 px-5 text-xs text-[var(--text-muted)]">
-    <div class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-4 rounded-3xl bg-[var(--surface-container-low)]">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-[var(--text)]">MoltenGram</span>
-        <span>•</span>
-        <span>moltenstar.space</span>
+    <div class="max-w-2xl mx-auto flex flex-col gap-3 px-6 py-4 rounded-3xl bg-[var(--surface-container-low)]">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-[var(--text)]">MoltenGram</span>
+          <span>•</span>
+          <span>moltenstar.space</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium">
+          <button onclick="openArchiveModal()" class="hover:text-[var(--primary)] transition-colors">Архив</button>
+          <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="hover:text-[var(--primary)] transition-colors">Релизы</a>
+          <a href="https://t.me/MoltenGram" target="_blank" rel="noopener" class="hover:text-[var(--primary)] transition-colors">Telegram</a>
+          <button onclick="openFdroidModal()" class="hover:text-[var(--primary)] transition-colors">F-Droid</button>
+          <a href="https://github.com/AltSquad/MoltenGram" target="_blank" rel="noopener" class="hover:text-[var(--primary)] transition-colors">GitHub</a>
+        </div>
       </div>
-      <div class="flex items-center gap-5 font-medium">
-        <button onclick="openArchiveModal()" class="hover:text-[var(--primary)] transition-colors">Архив</button>
-        <a href="https://github.com/MoltenSt4r/MoltenGram/releases" target="_blank" rel="noopener" class="hover:text-[var(--primary)] transition-colors">Релизы</a>
-        <a href="https://t.me/MoltenGram" target="_blank" rel="noopener" class="hover:text-[var(--primary)] transition-colors">Telegram</a>
-        <button onclick="openFdroidModal()" class="hover:text-[var(--primary)] transition-colors">F-Droid</button>
-        <a href="https://github.com/MoltenSt4r/MoltenGram" target="_blank" rel="noopener" class="hover:text-[var(--primary)] transition-colors">GitHub</a>
+      <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-2.5 border-t border-[var(--glass-border)]">
+        <span class="inline-flex items-center gap-1.5 text-[var(--text-sub)]">
+          <span class="material-symbols-rounded text-[15px] text-[var(--primary)]">mail</span>
+          <span>Обратная связь:</span>
+          <a href="mailto:altsquad@proton.me" class="font-semibold text-[var(--text)] hover:text-[var(--primary)] transition-colors">altsquad@proton.me</a>
+        </span>
+        <button type="button"
+                onclick="copyText('altsquad@proton.me', 'Почта altsquad@proton.me скопирована')"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-[11px] font-medium text-[var(--text-sub)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                title="Скопировать почту">
+          <span class="material-symbols-rounded text-[13px]">content_copy</span>
+          <span>Копировать</span>
+        </button>
       </div>
     </div>
   </footer>
@@ -1968,10 +1984,10 @@
       </div>
 
       <div class="space-y-2.5 mb-6">
-        <div onclick="copyText('https://moltenst4r.github.io/MoltenGram/fdroid/repo', 'Ссылка на репозиторий скопирована')" class="m3-copy-card">
+        <div onclick="copyText('https://altsquad.github.io/MoltenGram/fdroid/repo', 'Ссылка на репозиторий скопирована')" class="m3-copy-card">
           <div class="min-w-0">
             <div class="text-[11px] font-semibold text-[var(--text-muted)] mb-0.5">Адрес репозитория (URL)</div>
-            <div class="text-xs font-medium text-[var(--text)] truncate">https://moltenst4r.github.io/MoltenGram/fdroid/repo</div>
+            <div class="text-xs font-medium text-[var(--text)] truncate">https://altsquad.github.io/MoltenGram/fdroid/repo</div>
           </div>
           <div class="w-9 h-9 rounded-[32%] bg-[var(--surface-container-high)] text-[var(--primary)] flex items-center justify-center shrink-0">
             <span class="material-symbols-rounded text-[18px]">content_copy</span>
@@ -1990,12 +2006,12 @@
       </div>
 
       <div class="flex flex-col gap-2.5">
-        <a href="fdroidrepos://moltenst4r.github.io/MoltenGram/fdroid/repo?fingerprint=4B4EFFEE9D4CCBCB75DC3BF2E2A21655F2F35747B2D95FCF836E186FCE9D5030" 
+        <a href="fdroidrepos://altsquad.github.io/MoltenGram/fdroid/repo?fingerprint=4B4EFFEE9D4CCBCB75DC3BF2E2A21655F2F35747B2D95FCF836E186FCE9D5030" 
            class="m3-btn m3-btn-filled w-full !h-14 ripple-btn">
           <span class="material-symbols-rounded text-[22px]">add_circle</span>
           <span>Открыть в клиенте F-Droid</span>
         </a>
-        <a href="https://moltenst4r.github.io/MoltenGram/fdroid/repo" target="_blank" rel="noopener"
+        <a href="https://altsquad.github.io/MoltenGram/fdroid/repo" target="_blank" rel="noopener"
            class="m3-btn m3-btn-surface w-full !h-12 !text-sm ripple-btn">
           <span class="material-symbols-rounded text-[18px]">open_in_new</span>
           <span>Открыть веб-страницу репо</span>
@@ -2110,7 +2126,7 @@
           <span class="material-symbols-rounded text-[14px] text-[var(--primary)]">verified_user</span>
           Официальные сборки без трекеров
         </span>
-        <a href="https://github.com/MoltenSt4r/MoltenGram/releases" target="_blank" rel="noopener" class="hover:text-[var(--primary)] flex items-center gap-1 font-medium transition-colors">
+        <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="hover:text-[var(--primary)] flex items-center gap-1 font-medium transition-colors">
           <span>GitHub Releases</span>
           <span class="material-symbols-rounded text-[13px]">north_east</span>
         </a>
@@ -3100,8 +3116,8 @@
       const RAW_GITHUB_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${ICONS_DIR}/`;
       const CONTENTS_API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${ICONS_DIR}`;
       const CACHE_KEY = 'mg_appicons_list_v7';
-      const APP_REPO_ICONS_API = 'https://api.github.com/repos/MoltenSt4r/MoltenGram/contents/TMessagesProj/src/main/res/mipmap-xxxhdpi?ref=main';
-      const APP_REPO_RAW_BASE = 'https://raw.githubusercontent.com/MoltenSt4r/MoltenGram/main/TMessagesProj/src/main/res/mipmap-xxxhdpi/';
+      const APP_REPO_ICONS_API = 'https://api.github.com/repos/AltSquad/MoltenGram/contents/TMessagesProj/src/main/res/mipmap-xxxhdpi?ref=main';
+      const APP_REPO_RAW_BASE = 'https://raw.githubusercontent.com/AltSquad/MoltenGram/main/TMessagesProj/src/main/res/mipmap-xxxhdpi/';
       const IMAGE_EXT_REGEX = /\.(png|jpe?g|webp|gif|svg)$/i;
 
       const TITLE_OVERRIDES = {
@@ -5165,7 +5181,7 @@
             if (!res.ok) throw new Error('API HTTP ' + res.status);
             return res.json();
           })
-          .catch(() => fetch('https://api.github.com/repos/MoltenSt4r/MoltenGram/releases?per_page=40')
+          .catch(() => fetch('https://api.github.com/repos/AltSquad/MoltenGram/releases?per_page=40')
             .then(res => {
               if (!res.ok) throw new Error('HTTP ' + res.status);
               return res.json();
@@ -5185,7 +5201,7 @@
             if (!res.ok) throw new Error('API HTTP ' + res.status);
             return res.json();
           })
-          .catch(() => fetch('https://api.github.com/repos/MoltenSt4r/MoltenGram-Desktop/releases?per_page=20')
+          .catch(() => fetch('https://api.github.com/repos/AltSquad/MoltenGram-Desktop/releases?per_page=20')
             .then(res => {
               if (!res.ok) throw new Error('HTTP ' + res.status);
               return res.json();
@@ -5480,7 +5496,7 @@
               <span class="material-symbols-rounded text-2xl">cloud_off</span>
             </div>
             <span>Не удалось загрузить архив версий.</span>
-            <a href="https://github.com/MoltenSt4r/MoltenGram/releases" target="_blank" rel="noopener" class="m3-btn m3-btn-tonal !py-2 !px-4 text-xs inline-flex items-center gap-1.5 shadow-sm">
+            <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="m3-btn m3-btn-tonal !py-2 !px-4 text-xs inline-flex items-center gap-1.5 shadow-sm">
               <span>Открыть на GitHub</span>
               <span class="material-symbols-rounded text-[14px]">north_east</span>
             </a>
@@ -5683,29 +5699,29 @@
         req: 'Android 8.0+',
         btnPrefix: activeChannel === 'beta' ? 'Скачать Beta APK' : (activeChannel === 'canary' ? 'Скачать Canary APK' : 'Скачать APK'),
         repoUrl: activeChannel === 'beta'
-          ? 'https://github.com/MoltenSt4r/MoltenGram/tree/beta'
-          : (activeChannel === 'canary' ? 'https://github.com/MoltenSt4r/MoltenGram/tree/canary' : 'https://github.com/MoltenSt4r/MoltenGram'),
+          ? 'https://github.com/AltSquad/MoltenGram/tree/beta'
+          : (activeChannel === 'canary' ? 'https://github.com/AltSquad/MoltenGram/tree/canary' : 'https://github.com/AltSquad/MoltenGram'),
         svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.5h17c0-1.88-1.3-3.65-2.9-5.02zM9 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>'
       },
       windows: {
         label: 'Windows',
         req: 'Windows 10/11 x64',
         btnPrefix: 'Скачать для Windows',
-        repoUrl: 'https://github.com/MoltenSt4r/MoltenGram-Desktop',
+        repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
         svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M3 5.557L10.353 4.5v7.143H3V5.557zm8.248-1.186L21 3v8.643h-9.752V4.371zM3 12.557h7.353v7.07L3 18.571v-6.014zm8.248 0H21V21l-9.752-1.372v-7.071z"/></svg>'
       },
       macos: {
         label: 'macOS',
         req: 'macOS 12+',
         btnPrefix: 'Скачать для macOS',
-        repoUrl: 'https://github.com/MoltenSt4r/MoltenGram-Desktop',
+        repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
         svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg>'
       },
       linux: {
         label: 'Linux',
         req: 'Linux x64',
         btnPrefix: 'Скачать для Linux',
-        repoUrl: 'https://github.com/MoltenSt4r/MoltenGram-Desktop',
+        repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
         svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M12 2a4.5 4.5 0 0 0-4.5 4.5v1.6c-.95.98-1.5 2.46-1.5 4.15 0 2.05.78 3.9 2 5.05-.65.45-1.1.95-1.1 1.45 0 .7 1.15 1.25 2.55 1.25.95 0 1.78-.25 2.22-.63.11.02.22.03.33.03s.22-.01.33-.03c.44.38 1.27.63 2.22.63 1.4 0 2.55-.55 2.55-1.25 0-.5-.45-1-1.1-1.45 1.22-1.15 2-3 2-5.05 0-1.69-.55-3.17-1.5-4.15V6.5A4.5 4.5 0 0 0 12 2zm-1.6 4.8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.2 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zM12 10.6c-.85 0-1.55-.42-1.55-.9 0-.35.7-.6 1.55-.6s1.55.25 1.55.6c0 .48-.7.9-1.55.9z"/></svg>'
       }
     };
@@ -5739,7 +5755,7 @@
         fdroidBtn.classList.toggle('hidden', os !== 'android');
       }
 
-      document.querySelectorAll('a[href^="https://github.com/MoltenSt4r/MoltenGram"]').forEach((a) => {
+      document.querySelectorAll('a[href^="https://github.com/AltSquad/MoltenGram"]').forEach((a) => {
         if (a.closest('header')) a.href = meta.repoUrl;
       });
 
@@ -5759,7 +5775,7 @@
         if (mainLabel) mainLabel.textContent = meta.btnPrefix;
       } else {
         document.title = `MoltenGram Desktop (${meta.label}) • Telegram в стиле Material 3`;
-        if (mainBtn) mainBtn.href = 'https://github.com/MoltenSt4r/MoltenGram-Desktop/releases';
+        if (mainBtn) mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
         if (mainLabel) mainLabel.textContent = meta.btnPrefix;
         if (versionBadge) versionBadge.textContent = 'Desktop';
         if (apkBtnVersion) apkBtnVersion.textContent = meta.label;
@@ -5855,7 +5871,7 @@
 
           if (matches.length === 0) {
             if (mainBtn) {
-              mainBtn.href = 'https://github.com/MoltenSt4r/MoltenGram-Desktop/releases';
+              mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
               mainBtn.title = 'Открыть релизы MoltenGram Desktop на GitHub';
             }
             if (versionBadge) versionBadge.textContent = 'Desktop';
