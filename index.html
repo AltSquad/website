@@ -1677,9 +1677,83 @@
       display: block;
     }
 
+
+    /* Disable native browser pull-to-refresh & long-press link/button copy menus */
+    html, body {
+      overscroll-behavior-y: none;
+    }
+
+    a, button, [role="button"], .m3-btn, .m3-squishy-btn, .m3-icon-btn, .m3-os-pill, .m3-chip, .m3-setting-item, .m3-copy-card, .archive-action-btn, .archive-commit-chip, .as-role-chip, .as-back-btn {
+      -webkit-touch-callout: none !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-user-drag: none;
+    }
+
+    input, textarea {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-touch-callout: default !important;
+    }
+
+    /* MD3 Expressive Pull-to-Refresh (matched to official M3E Loading Indicator spec) */
+    .m3-ptr-container {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      z-index: 90;
+      pointer-events: none;
+      transform: translate3d(-50%, -24px, 0) scale(0.2);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .m3-ptr-container.is-animating {
+      transition: transform 0.42s var(--spring-expressive), opacity 0.22s ease;
+    }
+
+    .m3-ptr-pill {
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s var(--spring-expressive);
+    }
+
+    .m3-ptr-container.is-armed .m3-ptr-pill {
+      transform: scale(1.06);
+    }
+
+    .m3-ptr-shape-svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      overflow: visible;
+      shape-rendering: geometricPrecision;
+      will-change: transform;
+    }
+
+    #top.ptr-animating {
+      transition: transform 0.42s var(--spring-expressive);
+    }
+
   </style>
 </head>
 <body class="selection:bg-[var(--primary-container)] selection:text-[var(--on-primary-container)]">
+
+  <!-- MD3 Expressive Pull-to-Refresh Indicator -->
+  <div id="m3PtrIndicator" class="m3-ptr-container" aria-hidden="true">
+    <div class="m3-ptr-pill">
+      <svg class="m3-ptr-shape-svg" id="m3PtrSvg" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <path id="m3PtrPath" fill="currentColor"></path>
+      </svg>
+    </div>
+  </div>
 
   <!-- MD3 Top App Bar with Concave Wings -->
   <header class="m3-top-dock" id="topAppBar">
@@ -4239,6 +4313,582 @@
       } else {
         window.addEventListener('resize', drawWave, { passive: true });
       }
+    })();
+
+
+    // -------------------------------------------------------------
+    // 10. Block Long-Press Link Copy / Context Menu on Controls
+    // -------------------------------------------------------------
+    (function initTouchProtection() {
+      document.addEventListener('contextmenu', e => {
+        if (e.target && e.target.closest('a, button, [role="button"], .m3-setting-item, .m3-copy-card, .m3-carousel-viewport')) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('dragstart', e => {
+        if (e.target && e.target.closest('a, button, img')) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+    // -------------------------------------------------------------
+    // 11. Material 3 Expressive Pull-to-Refresh (Exact RoundedPolygon + Viscoelastic Spring LoadingIndicator)
+    // -------------------------------------------------------------
+    (function initMd3ExpressivePullToRefresh() {
+      const container = document.getElementById('m3PtrIndicator');
+      const svgEl = document.getElementById('m3PtrSvg');
+      const pathEl = document.getElementById('m3PtrPath');
+      if (!container || !svgEl || !pathEl) return;
+
+      const NUM_SAMPLES = 180;
+      const TWO_PI = Math.PI * 2;
+      const DEG_TO_RAD = Math.PI / 180;
+      const SVG_CENTER = 54;
+      const OUTER_RADIUS = 50.0;
+
+      const NUM_SHAPES = 7;
+      const STAGE_DURATION_MS = 4666.6667 / NUM_SHAPES;
+      const SUB_LOOP_MS = STAGE_DURATION_MS * NUM_SHAPES;
+      const GLOBAL_SPIN_DEG_PER_MS = 360 / SUB_LOOP_MS;
+
+      const STIFFNESS_MS2 = 165 / 1e6;
+      const DAMPING_MS = (2 * 0.52 * Math.sqrt(165)) / 1000;
+
+      function smoothPolarTable(table, passes, normalizePeak) {
+        let src = new Float64Array(table);
+        let dst = new Float64Array(NUM_SAMPLES);
+        for (let p = 0; p < passes; p++) {
+          for (let i = 0; i < NUM_SAMPLES; i++) {
+            const im2 = (i - 2 + NUM_SAMPLES) % NUM_SAMPLES;
+            const im1 = (i - 1 + NUM_SAMPLES) % NUM_SAMPLES;
+            const ip1 = (i + 1) % NUM_SAMPLES;
+            const ip2 = (i + 2) % NUM_SAMPLES;
+            dst[i] = (src[im2] + 4 * src[im1] + 6 * src[i] + 4 * src[ip1] + src[ip2]) / 16;
+          }
+          const tmp = src; src = dst; dst = tmp;
+        }
+        if (normalizePeak) {
+          let maxR = 0;
+          for (let i = 0; i < NUM_SAMPLES; i++) if (src[i] > maxR) maxR = src[i];
+          if (maxR > 1e-6) {
+            const scale = OUTER_RADIUS / maxR;
+            for (let i = 0; i < NUM_SAMPLES; i++) src[i] *= scale;
+          }
+        }
+        return src;
+      }
+
+      function buildRoundedPolygonPrimitives(vertices) {
+        const count = vertices.length;
+        const corners = new Array(count);
+        for (let i = 0; i < count; i++) {
+          const prev = vertices[(i - 1 + count) % count];
+          const curr = vertices[i];
+          const next = vertices[(i + 1) % count];
+          const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+          const len1 = Math.hypot(v1x, v1y);
+          const u1x = v1x / len1, u1y = v1y / len1;
+          const v2x = next.x - curr.x, v2y = next.y - curr.y;
+          const len2 = Math.hypot(v2x, v2y);
+          const u2x = v2x / len2, u2y = v2y / len2;
+          const dot = Math.max(-1, Math.min(1, u1x * u2x + u1y * u2y));
+          const halfAlpha = Math.acos(dot) * 0.5;
+          const tanHalf = Math.tan(halfAlpha);
+          const sinHalf = Math.sin(halfAlpha);
+          const maxOffset = 0.49 * Math.min(len1, len2);
+          let distAlongEdge = tanHalf > 1e-6 ? curr.r / tanHalf : 0;
+          if (distAlongEdge > maxOffset) distAlongEdge = maxOffset;
+          const actualRadius = distAlongEdge * tanHalf;
+          const t1x = curr.x + u1x * distAlongEdge, t1y = curr.y + u1y * distAlongEdge;
+          const t2x = curr.x + u2x * distAlongEdge, t2y = curr.y + u2y * distAlongEdge;
+          let bx = u1x + u2x, by = u1y + u2y;
+          const bLen = Math.hypot(bx, by) || 1;
+          bx /= bLen; by /= bLen;
+          const distToCenter = sinHalf > 1e-6 ? actualRadius / sinHalf : 0;
+          const cx = curr.x + bx * distToCenter, cy = curr.y + by * distToCenter;
+          const a1 = Math.atan2(t1y - cy, t1x - cx);
+          const a2 = Math.atan2(t2y - cy, t2x - cx);
+          const cross = u1x * u2y - u1y * u2x;
+          let da = a2 - a1;
+          if (cross < 0) {
+            while (da <= 0) da += TWO_PI;
+            while (da > Math.PI + 1e-5) da -= TWO_PI;
+          } else {
+            while (da >= 0) da -= TWO_PI;
+            while (da < -Math.PI - 1e-5) da += TWO_PI;
+          }
+          corners[i] = { t1x, t1y, t2x, t2y, cx, cy, radius: actualRadius, a1, da };
+        }
+        const segments = [], arcs = [];
+        for (let i = 0; i < count; i++) {
+          const c = corners[i], nextC = corners[(i + 1) % count];
+          if (c.radius > 1e-5) arcs.push(c);
+          segments.push({ ax: c.t2x, ay: c.t2y, bx: nextC.t1x, by: nextC.t1y });
+        }
+        return { segments, arcs };
+      }
+
+      function isAngleInArc(angle, a1, da) {
+        const eps = 1e-5;
+        if (da >= 0) {
+          let diff = (angle - a1) % TWO_PI;
+          if (diff < -eps) diff += TWO_PI;
+          return diff >= -eps && diff <= da + eps;
+        } else {
+          let diff = (angle - a1) % TWO_PI;
+          if (diff > eps) diff -= TWO_PI;
+          return diff <= eps && diff >= da - eps;
+        }
+      }
+
+      function raycastRoundedPolygon(primitives, theta) {
+        const dx = Math.cos(theta), dy = Math.sin(theta);
+        let minT = Infinity;
+        for (let i = 0; i < primitives.segments.length; i++) {
+          const seg = primitives.segments[i];
+          const ex = seg.bx - seg.ax, ey = seg.by - seg.ay;
+          const denom = dx * ey - dy * ex;
+          if (Math.abs(denom) > 1e-10) {
+            const t = (seg.ax * ey - seg.ay * ex) / denom;
+            const u = (seg.ax * dy - seg.ay * dx) / denom;
+            if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6 && t < minT) minT = t;
+          }
+        }
+        for (let i = 0; i < primitives.arcs.length; i++) {
+          const arc = primitives.arcs[i];
+          const b = arc.cx * dx + arc.cy * dy;
+          const c = arc.cx * arc.cx + arc.cy * arc.cy - arc.radius * arc.radius;
+          const disc = b * b - c;
+          if (disc >= 0) {
+            const sq = Math.sqrt(disc);
+            const t1 = b - sq, t2 = b + sq;
+            if (t1 > 0 && t1 < minT && isAngleInArc(Math.atan2(t1 * dy - arc.cy, t1 * dx - arc.cx), arc.a1, arc.da)) minT = t1;
+            if (t2 > 0 && t2 < minT && isAngleInArc(Math.atan2(t2 * dy - arc.cy, t2 * dx - arc.cx), arc.a1, arc.da)) minT = t2;
+          }
+        }
+        return Number.isFinite(minT) ? minT : 42;
+      }
+
+      function samplePolygonTable(vertices) {
+        const primitives = buildRoundedPolygonPrimitives(vertices);
+        const table = new Float64Array(NUM_SAMPLES);
+        for (let i = 0; i < NUM_SAMPLES; i++) {
+          table[i] = raycastRoundedPolygon(primitives, (i * TWO_PI) / NUM_SAMPLES);
+        }
+        return table;
+      }
+
+      function createStarTable(lobes, innerRatio, outerRound, innerRound, smoothPasses, startInner) {
+        const total = lobes * 2;
+        const verts = [];
+        for (let k = 0; k < total; k++) {
+          const angle = (-90 + k * (360 / total)) * DEG_TO_RAD;
+          const isInner = startInner ? (k % 2 === 0) : (k % 2 !== 0);
+          const r = isInner ? OUTER_RADIUS * innerRatio : OUTER_RADIUS;
+          verts.push({ x: Math.cos(angle) * r, y: Math.sin(angle) * r, r: OUTER_RADIUS * (isInner ? innerRound : outerRound) });
+        }
+        return smoothPolarTable(samplePolygonTable(verts), smoothPasses, true);
+      }
+
+      function createOvalTable() {
+        const rx = OUTER_RADIUS * 0.74, ry = OUTER_RADIUS * 0.99;
+        const table = new Float64Array(NUM_SAMPLES);
+        for (let i = 0; i < NUM_SAMPLES; i++) {
+          const theta = (i * TWO_PI) / NUM_SAMPLES;
+          table[i] = (rx * ry) / Math.hypot(ry * Math.cos(theta), rx * Math.sin(theta));
+        }
+        return table;
+      }
+
+      function createPentagonTable() {
+        const verts = [];
+        for (let k = 0; k < 5; k++) {
+          const angle = (-90 + k * 72) * DEG_TO_RAD;
+          verts.push({ x: Math.cos(angle) * OUTER_RADIUS, y: Math.sin(angle) * OUTER_RADIUS, r: OUTER_RADIUS * 0.34 });
+        }
+        return smoothPolarTable(samplePolygonTable(verts), 2, true);
+      }
+
+      function createPillTable() {
+        const hw = OUTER_RADIUS * 0.96, hh = OUTER_RADIUS * 0.76;
+        return smoothPolarTable(samplePolygonTable([
+          { x: -hw, y: -hh, r: hh }, { x: hw, y: -hh, r: hh },
+          { x: hw, y: hh, r: hh }, { x: -hw, y: hh, r: hh }
+        ]), 2, true);
+      }
+
+      function createCircleTable(r) {
+        const table = new Float64Array(NUM_SAMPLES);
+        table.fill(r);
+        return table;
+      }
+
+      const CIRCLE_TABLE = createCircleTable(OUTER_RADIUS * 0.72);
+
+      // Authentic 7-shape Material 3 Expressive LoadingIndicator sequence (matched to official video)
+      // Order: SoftBurst -> Cookie9Sided -> Pentagon -> Pill -> Oval -> Cookie4Sided -> Sunny
+      const SHAPES = [
+        createStarTable(10, 0.71, 0.16, 0.14, 1, true),   // 0: SoftBurst (reached at full pull)
+        createStarTable(9, 0.80, 0.48, 0.18, 2, false),   // 1: Cookie9Sided
+        createPentagonTable(),                             // 2: Pentagon
+        createPillTable(),                                 // 3: Pill
+        createOvalTable(),                                 // 4: Oval
+        createStarTable(4, 0.69, 0.48, 0.36, 4, false),   // 5: Cookie4Sided
+        createStarTable(8, 0.80, 0.48, 0.18, 2, true)     // 6: Sunny
+      ];
+
+      const COS_TABLE = new Float64Array(NUM_SAMPLES);
+      const SIN_TABLE = new Float64Array(NUM_SAMPLES);
+      for (let i = 0; i < NUM_SAMPLES; i++) {
+        const theta = (i * TWO_PI) / NUM_SAMPLES;
+        COS_TABLE[i] = Math.cos(theta);
+        SIN_TABLE[i] = Math.sin(theta);
+      }
+      const px = new Float64Array(NUM_SAMPLES);
+      const py = new Float64Array(NUM_SAMPLES);
+
+      function samplePolarContinuous(table, indexFloat) {
+        let wrapped = indexFloat % NUM_SAMPLES;
+        if (wrapped < 0) wrapped += NUM_SAMPLES;
+        const i0 = wrapped | 0;
+        const i1 = (i0 + 1) % NUM_SAMPLES;
+        return table[i0] + (table[i1] - table[i0]) * (wrapped - i0);
+      }
+
+      function buildSmoothClosedSvgPath() {
+        const n = NUM_SAMPLES;
+        const parts = new Array(n + 2);
+        parts[0] = `M${px[0].toFixed(2)} ${py[0].toFixed(2)}`;
+        for (let i = 0; i < n; i++) {
+          const iPrev = (i - 1 + n) % n;
+          const iNext = (i + 1) % n;
+          const iNext2 = (i + 2) % n;
+          const p1x = px[i], p1y = py[i], p2x = px[iNext], p2y = py[iNext];
+          const cp1x = p1x + (p2x - px[iPrev]) / 6;
+          const cp1y = p1y + (p2y - py[iPrev]) / 6;
+          const cp2x = p2x - (px[iNext2] - p1x) / 6;
+          const cp2y = p2y - (py[iNext2] - p1y) / 6;
+          parts[i + 1] = `C${cp1x.toFixed(2)} ${cp1y.toFixed(2)},${cp2x.toFixed(2)} ${cp2y.toFixed(2)},${p2x.toFixed(2)} ${p2y.toFixed(2)}`;
+        }
+        parts[n + 1] = 'Z';
+        return parts.join('');
+      }
+
+      // Stateful viscoelastic spring simulation
+      let currentShapeIndex = 0;
+      let fromTable = new Float64Array(SHAPES[0]);
+      let targetTable = SHAPES[0];
+      const currentMorphedTable = new Float64Array(SHAPES[0]);
+      const morphSpring = { value: 1, velocity: 0, target: 1 };
+      const turnSpring = { value: 0, velocity: 0, target: 0 };
+      let simTimeMs = 0;
+      let nextStageTriggerMs = STAGE_DURATION_MS;
+      let lastFrameNowMs = null;
+      let lastPullRotDeg = 0;
+      let windupEnergy = 1;
+
+      // Rubber-band wind-up preview: keeps rotating proportionally to pull distance even past threshold
+      function renderPullPreview(progress, distPx) {
+        const p = Math.max(0, Math.min(1, progress));
+        const eased = p * p * (3 - 2 * p);
+        // Continuous rubber-band wind-up rotation proportional to distance from top
+        const rawDist = typeof distPx === 'number' ? distPx : p * 76;
+        lastPullRotDeg = rawDist * 2.35;
+        windupEnergy = Math.max(0.8, Math.min(1.8, rawDist / 76));
+
+        // Slight elastic stretch past threshold
+        const overPull = Math.max(0, (rawDist - 76) / 60);
+        const tensionScale = 1 + overPull * 0.055;
+        const sampleShift = lastPullRotDeg * (NUM_SAMPLES / 360);
+
+        for (let i = 0; i < NUM_SAMPLES; i++) {
+          const shiftedIdx = i - sampleShift;
+          const rA = CIRCLE_TABLE[i];
+          const rB = samplePolarContinuous(SHAPES[0], shiftedIdx);
+          const r = (rA + (rB - rA) * eased) * tensionScale;
+          px[i] = SVG_CENTER + r * COS_TABLE[i];
+          py[i] = SVG_CENTER + r * SIN_TABLE[i];
+        }
+        pathEl.setAttribute('d', buildSmoothClosedSvgPath());
+      }
+
+      function handoffToSpringLoop() {
+        // Release stored rubber-band tension as initial angular + morph velocity into the first beat!
+        currentShapeIndex = 1; // Cookie9Sided -> Pentagon -> Pill -> Oval -> Cookie4Sided -> Sunny -> SoftBurst
+        fromTable.set(SHAPES[0]);
+        targetTable = SHAPES[1];
+        morphSpring.value = 0;
+        morphSpring.velocity = 0.0046 * windupEnergy;
+        morphSpring.target = 1;
+        turnSpring.value = lastPullRotDeg;
+        turnSpring.velocity = 0.34 * windupEnergy;
+        turnSpring.target = lastPullRotDeg + 115;
+        simTimeMs = 0;
+        nextStageTriggerMs = STAGE_DURATION_MS;
+        lastFrameNowMs = null;
+      }
+
+      function stepSimulation(deltaMs) {
+        let remaining = deltaMs;
+        while (remaining > 1e-6) {
+          const step = remaining > 1 ? 1 : remaining;
+          simTimeMs += step;
+          remaining -= step;
+          if (simTimeMs >= nextStageTriggerMs - 1e-6) {
+            nextStageTriggerMs += STAGE_DURATION_MS;
+            const uSnap = morphSpring.value, oneMinusU = 1 - uSnap;
+            for (let i = 0; i < NUM_SAMPLES; i++) {
+              currentMorphedTable[i] = oneMinusU * fromTable[i] + uSnap * targetTable[i];
+            }
+            fromTable.set(currentMorphedTable);
+            currentShapeIndex = (currentShapeIndex + 1) % NUM_SHAPES;
+            targetTable = SHAPES[currentShapeIndex];
+            morphSpring.value = 0;
+            morphSpring.velocity *= 0.18;
+            turnSpring.target += 90;
+          }
+          const mAcc = STIFFNESS_MS2 * (morphSpring.target - morphSpring.value) - DAMPING_MS * morphSpring.velocity;
+          morphSpring.velocity += mAcc * step;
+          morphSpring.value += morphSpring.velocity * step;
+          const tAcc = STIFFNESS_MS2 * (turnSpring.target - turnSpring.value) - DAMPING_MS * turnSpring.velocity;
+          turnSpring.velocity += tAcc * step;
+          turnSpring.value += turnSpring.velocity * step;
+        }
+      }
+
+      function renderSimulationState() {
+        const u = morphSpring.value, oneMinusU = 1 - u;
+        const speedNorm = Math.min(1, Math.abs(morphSpring.velocity) * 145);
+        const totalRotationDeg = simTimeMs * GLOBAL_SPIN_DEG_PER_MS + turnSpring.value;
+        const sampleShift = totalRotationDeg * (NUM_SAMPLES / 360);
+        const volumeFactor = 1 + 0.02 * speedNorm;
+        for (let i = 0; i < NUM_SAMPLES; i++) {
+          const swirlDeg = 2.6 * speedNorm * Math.sin((i * 2 * TWO_PI) / NUM_SAMPLES);
+          const shiftedIdx = i - sampleShift + swirlDeg;
+          const rPrev = samplePolarContinuous(fromTable, shiftedIdx);
+          const rCurr = samplePolarContinuous(targetTable, shiftedIdx);
+          const r = (oneMinusU * rPrev + u * rCurr) * volumeFactor;
+          px[i] = SVG_CENTER + r * COS_TABLE[i];
+          py[i] = SVG_CENTER + r * SIN_TABLE[i];
+        }
+        pathEl.setAttribute('d', buildSmoothClosedSvgPath());
+      }
+
+      renderPullPreview(0, 0);
+
+      const mainEl = document.getElementById('top');
+      const THRESHOLD = 74;
+      let startY = 0, startX = 0, pulling = false, pullDist = 0, armed = false, refreshing = false;
+      let morphRaf = null;
+      let releaseSpringRaf = null;
+
+      // Live vertical spring state for juicy underdamped M3 Expressive snap-back on release
+      const posSpring = { y: -24, vy: 0, targetY: -24, scale: 0.2, vs: 0, targetScale: 0.2, mainY: 0, vMainY: 0, targetMainY: 0 };
+      const POS_STIFF = 260;
+      const POS_DAMP = 2 * 0.44 * Math.sqrt(POS_STIFF); // noticeably bouncy M3E spatial spring (dampingRatio = 0.44)
+
+      function isModalOpen() {
+        return (
+          document.getElementById('fdroidModal')?.classList.contains('open') ||
+          document.getElementById('archiveModal')?.classList.contains('open')
+        );
+      }
+
+      function stopReleaseSpring() {
+        if (releaseSpringRaf) { cancelAnimationFrame(releaseSpringRaf); releaseSpringRaf = null; }
+      }
+
+      function runReleaseSpring(hideWhenSettled) {
+        stopReleaseSpring();
+        container.classList.remove('is-animating');
+        if (mainEl) mainEl.classList.remove('ptr-animating');
+        let lastT = performance.now();
+
+        function step(now) {
+          const dt = Math.min(0.032, Math.max(0.002, (now - lastT) / 1000));
+          lastT = now;
+
+          // Sub-step 4x for rock-solid spring stability
+          const subDt = dt / 4;
+          for (let k = 0; k < 4; k++) {
+            const ay = POS_STIFF * (posSpring.targetY - posSpring.y) - POS_DAMP * posSpring.vy;
+            posSpring.vy += ay * subDt;
+            posSpring.y += posSpring.vy * subDt;
+
+            const as = POS_STIFF * (posSpring.targetScale - posSpring.scale) - POS_DAMP * posSpring.vs;
+            posSpring.vs += as * subDt;
+            posSpring.scale += posSpring.vs * subDt;
+
+            const am = POS_STIFF * (posSpring.targetMainY - posSpring.mainY) - POS_DAMP * posSpring.vMainY;
+            posSpring.vMainY += am * subDt;
+            posSpring.mainY += posSpring.vMainY * subDt;
+          }
+
+          const clampedScale = Math.max(0.05, posSpring.scale);
+          container.style.transform = `translate3d(-50%, ${posSpring.y.toFixed(2)}px, 0) scale(${clampedScale.toFixed(3)})`;
+          if (hideWhenSettled) {
+            const fade = Math.max(0, Math.min(1, (posSpring.y + 18) / 48));
+            container.style.opacity = fade.toFixed(3);
+          } else {
+            container.style.opacity = '1';
+          }
+          if (mainEl) {
+            mainEl.style.transform = `translate3d(0, ${posSpring.mainY.toFixed(2)}px, 0)`;
+          }
+
+          const settled =
+            Math.abs(posSpring.targetY - posSpring.y) < 0.25 && Math.abs(posSpring.vy) < 1.5 &&
+            Math.abs(posSpring.targetMainY - posSpring.mainY) < 0.25 && Math.abs(posSpring.vMainY) < 1.5;
+
+          if (settled) {
+            releaseSpringRaf = null;
+            if (hideWhenSettled) {
+              container.style.opacity = '0';
+              if (mainEl) mainEl.style.transform = '';
+            }
+          } else {
+            releaseSpringRaf = requestAnimationFrame(step);
+          }
+        }
+        releaseSpringRaf = requestAnimationFrame(step);
+      }
+
+      function startMorphLoop() {
+        if (morphRaf) cancelAnimationFrame(morphRaf);
+        handoffToSpringLoop();
+        function loop(nowMs) {
+          if (!refreshing) return;
+          if (lastFrameNowMs === null) lastFrameNowMs = nowMs;
+          const dt = Math.min(50, Math.max(0, nowMs - lastFrameNowMs));
+          lastFrameNowMs = nowMs;
+          stepSimulation(dt);
+          renderSimulationState();
+          morphRaf = requestAnimationFrame(loop);
+        }
+        morphRaf = requestAnimationFrame(loop);
+      }
+
+      function stopMorphLoop() {
+        if (morphRaf) { cancelAnimationFrame(morphRaf); morphRaf = null; }
+      }
+
+      function resetIndicator() {
+        container.classList.remove('is-armed', 'is-refreshing');
+        posSpring.targetY = -28;
+        posSpring.targetScale = 0.2;
+        posSpring.targetMainY = 0;
+        // Slight upward snap impulse
+        posSpring.vy -= 140;
+        runReleaseSpring(true);
+        armed = false;
+        pullDist = 0;
+      }
+
+      function triggerRefresh() {
+        refreshing = true;
+        container.classList.add('is-refreshing');
+        container.classList.remove('is-armed');
+
+        // Spring-bounce indicator up into resting slot (with overshoot!)
+        posSpring.targetY = 58;
+        posSpring.targetScale = 1.0;
+        posSpring.targetMainY = 52;
+        posSpring.vy -= 180 * Math.min(1.6, windupEnergy);
+        posSpring.vs += 1.6; // juicy scale pop on release
+        runReleaseSpring(false);
+
+        startMorphLoop();
+
+        const isRealHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        const waitMs = isRealHttp ? 2200 : 4700;
+        setTimeout(() => {
+          if (isRealHttp) {
+            try { window.location.reload(); return; } catch (_) {}
+          }
+          sharedReleasesPromise = null;
+          sharedDesktopReleasesPromise = null;
+          archiveLoaded = false;
+          Promise.resolve(resolveLatestBuildForOs(currentOs)).finally(() => {
+            refreshing = false;
+            stopMorphLoop();
+            resetIndicator();
+          });
+        }, waitMs);
+      }
+
+      window.addEventListener('touchstart', e => {
+        if (refreshing || isModalOpen() || e.touches.length !== 1) return;
+        if (window.scrollY > 2) return;
+        if (e.target && e.target.closest('.m3-carousel-viewport, .m3-chips-scroll')) return;
+        stopReleaseSpring();
+        startY = e.touches[0].clientY;
+        startX = e.touches[0].clientX;
+        pulling = true;
+        pullDist = 0;
+        armed = false;
+        posSpring.y = -10;
+        posSpring.vy = 0;
+        posSpring.scale = 0.25;
+        posSpring.vs = 0;
+        posSpring.mainY = 0;
+        posSpring.vMainY = 0;
+        container.classList.remove('is-animating');
+        if (mainEl) mainEl.classList.remove('ptr-animating');
+      }, { passive: true });
+
+      window.addEventListener('touchmove', e => {
+        if (!pulling || refreshing) return;
+        const dy = e.touches[0].clientY - startY;
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        if (dy <= 0 || window.scrollY > 2) {
+          pulling = false;
+          resetIndicator();
+          return;
+        }
+        if (dx > dy && pullDist < 10) {
+          pulling = false;
+          return;
+        }
+        if (e.cancelable) e.preventDefault();
+
+        // Infinite asymptotic rubber-band resistance: NO hard cap, progressively stronger resistance the further you pull!
+        // Logarithmic curve: responsive near top, increasingly taut further down
+        pullDist = 56 * Math.log1p(dy / 42);
+        const progress = Math.min(1, pullDist / THRESHOLD);
+        const yPos = 6 + pullDist * 0.82;
+        const scale = 0.28 + progress * 0.72 + Math.max(0, (pullDist - THRESHOLD) * 0.0018);
+        const mainShift = pullDist * 0.64;
+
+        posSpring.y = yPos;
+        posSpring.scale = scale;
+        posSpring.mainY = mainShift;
+
+        container.style.transform = `translate3d(-50%, ${yPos.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        container.style.opacity = String(Math.min(1, progress * 1.6));
+        if (mainEl) {
+          mainEl.style.transform = `translate3d(0, ${mainShift.toFixed(1)}px, 0)`;
+        }
+        // Rotation also follows the same asymptotic pullDist — winds fast at first, tighter and slower the further you stretch!
+        renderPullPreview(progress, pullDist);
+
+        const nowArmed = pullDist >= THRESHOLD;
+        if (nowArmed !== armed) {
+          armed = nowArmed;
+          container.classList.toggle('is-armed', armed);
+          if (armed && navigator.vibrate) navigator.vibrate(14);
+        }
+      }, { passive: false });
+
+      function onTouchEnd() {
+        if (!pulling || refreshing) return;
+        pulling = false;
+        if (pullDist >= THRESHOLD) triggerRefresh();
+        else resetIndicator();
+      }
+
+      window.addEventListener('touchend', onTouchEnd, { passive: true });
+      window.addEventListener('touchcancel', onTouchEnd, { passive: true });
     })();
 
   </script>
