@@ -370,24 +370,79 @@
     }
 
     /* -------------------------------------------------------------
-       3. Clean MD3 Expressive Top App Bar (Pure Tonal)
+       3. Authentic MD3 Top App Bar with Concave Wings (Clean Tonal)
        ------------------------------------------------------------- */
-    .m3-top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: var(--surface);
-      transition: background-color 0.25s var(--spring-standard);
+    :root {
+      --dock-wing-size: 26px;
     }
 
-    .m3-top-bar.scrolled {
+    .m3-top-dock {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      padding: 12px 14px calc(12px + var(--dock-wing-size)) 14px;
+      margin-bottom: calc(-1 * var(--dock-wing-size));
       background-color: var(--surface-container);
+      -webkit-mask-image:
+        linear-gradient(#000, #000),
+        radial-gradient(circle at 100% 100%, transparent calc(var(--dock-wing-size) - 0.5px), #000 calc(var(--dock-wing-size) + 0.5px)),
+        radial-gradient(circle at 0% 100%, transparent calc(var(--dock-wing-size) - 0.5px), #000 calc(var(--dock-wing-size) + 0.5px));
+      -webkit-mask-size:
+        100% calc(100% - var(--dock-wing-size)),
+        var(--dock-wing-size) var(--dock-wing-size),
+        var(--dock-wing-size) var(--dock-wing-size);
+      -webkit-mask-position:
+        top left,
+        bottom left,
+        bottom right;
+      -webkit-mask-repeat: no-repeat;
+      mask-image:
+        linear-gradient(#000, #000),
+        radial-gradient(circle at 100% 100%, transparent calc(var(--dock-wing-size) - 0.5px), #000 calc(var(--dock-wing-size) + 0.5px)),
+        radial-gradient(circle at 0% 100%, transparent calc(var(--dock-wing-size) - 0.5px), #000 calc(var(--dock-wing-size) + 0.5px));
+      mask-size:
+        100% calc(100% - var(--dock-wing-size)),
+        var(--dock-wing-size) var(--dock-wing-size),
+        var(--dock-wing-size) var(--dock-wing-size);
+      mask-position:
+        top left,
+        bottom left,
+        bottom right;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+      transition: background-color 0.25s ease;
+    }
+
+    .m3-top-dock-inner {
+      pointer-events: auto;
+    }
+
+    .m3-dock-arch-border {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--dock-wing-size);
+      border-top: 1px solid var(--outline-variant);
+      border-top-left-radius: var(--dock-wing-size);
+      border-top-right-radius: var(--dock-wing-size);
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .m3-top-dock.as-top-dock {
+      background-color: #262b36;
+    }
+
+    .m3-top-dock.as-top-dock .m3-dock-arch-border {
+      border-top-color: rgba(236, 237, 242, 0.12);
     }
 
     .m3-icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 9999px;
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
       background-color: var(--surface-container-high);
       color: var(--on-surface);
       display: inline-flex;
@@ -396,42 +451,43 @@
       cursor: pointer;
       border: none;
       text-decoration: none;
-      transition: border-radius 0.3s var(--spring-expressive),
+      flex-shrink: 0;
+      transition: border-radius 0.3s var(--spring-smooth),
                   background-color 0.2s ease,
-                  transform 0.3s var(--spring-expressive);
+                  transform 0.25s var(--spring-smooth);
     }
 
     .m3-icon-btn:hover {
       background-color: var(--surface-container-highest);
-      border-radius: 14px;
-      transform: scale(1.04);
+      border-radius: 13px;
     }
 
     .m3-icon-btn:active {
-      transform: scale(0.92);
-      border-radius: 12px;
+      transform: scale(0.93);
+      border-radius: 11px;
     }
 
     .m3-os-pill {
-      height: 38px;
-      padding: 0 15px;
-      border-radius: 9999px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 18px;
       background-color: var(--secondary-container);
       color: var(--on-secondary-container);
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       border: none;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.28s var(--spring-expressive), transform 0.25s var(--spring-expressive);
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.28s var(--spring-smooth), transform 0.22s ease;
     }
 
     .m3-os-pill:hover {
       background-color: var(--primary-container);
       color: var(--on-primary-container);
-      border-radius: 14px;
+      border-radius: 12px;
     }
 
     .m3-os-pill:active {
@@ -494,8 +550,90 @@
     }
 
     /* -------------------------------------------------------------
-       5. Material 3 Expressive Buttons & Ripple
+       5. Material 3 Expressive Squishy Button Group & Buttons
        ------------------------------------------------------------- */
+    .m3-squishy-group {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+      max-width: 472px;
+      margin: 0 auto;
+    }
+
+    .m3-squishy-btn {
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 0%;
+      min-width: 0;
+      height: 58px;
+      padding: 0 12px;
+      border-radius: 29px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      user-select: none;
+      transition: flex-grow 0.42s cubic-bezier(0.34, 1.32, 0.64, 1),
+                  border-radius 0.36s var(--spring-smooth),
+                  background-color 0.2s ease,
+                  color 0.2s ease;
+    }
+
+    .m3-squishy-btn.is-primary {
+      flex-grow: 2.25;
+      padding: 0 18px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .m3-squishy-btn.is-tonal {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .m3-squishy-btn.is-surface {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .m3-squishy-btn.is-tertiary {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    @media (hover: hover) {
+      .m3-squishy-btn:hover {
+        flex-grow: 1.35;
+        border-radius: 20px;
+      }
+      .m3-squishy-btn.is-primary:hover {
+        flex-grow: 2.65;
+        border-radius: 20px;
+      }
+    }
+
+    .m3-squishy-btn:active {
+      flex-grow: 1.7 !important;
+      border-radius: 14px !important;
+    }
+
+    .m3-squishy-btn.is-primary:active {
+      flex-grow: 3.1 !important;
+      border-radius: 14px !important;
+    }
+
+    .m3-squishy-btn.hidden {
+      display: none !important;
+    }
+
     .m3-btn {
       position: relative;
       overflow: hidden;
@@ -503,29 +641,28 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      height: 56px;
-      padding: 0 26px;
-      border-radius: 9999px;
+      height: 54px;
+      padding: 0 24px;
+      border-radius: 27px;
       font-weight: 700;
-      font-size: 15.5px;
+      font-size: 15px;
       letter-spacing: -0.01em;
       white-space: nowrap;
       border: none;
       cursor: pointer;
       text-decoration: none;
-      transition: border-radius 0.34s var(--spring-expressive),
-                  transform 0.34s var(--spring-expressive),
+      transition: border-radius 0.32s var(--spring-smooth),
+                  transform 0.25s var(--spring-smooth),
                   background-color 0.2s ease,
                   color 0.2s ease;
     }
 
     .m3-btn:hover {
       border-radius: 18px;
-      transform: translateY(-1px);
     }
 
     .m3-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
       border-radius: 14px;
     }
 
@@ -542,11 +679,6 @@
     .m3-btn-tonal:hover {
       background-color: var(--primary-container);
       color: var(--on-primary-container);
-    }
-
-    .m3-btn-tertiary {
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
     }
 
     .m3-btn-surface {
@@ -660,11 +792,11 @@
       align-items: center;
       width: 100%;
       height: 56px;
-      border-radius: 9999px;
+      border-radius: 28px;
       background-color: var(--surface-container-high);
       padding: 0 18px;
       gap: 12px;
-      transition: background-color 0.2s ease, border-radius 0.3s var(--spring-expressive);
+      transition: background-color 0.2s ease, border-radius 0.28s var(--spring-smooth);
     }
 
     .m3-search-bar:focus-within {
@@ -705,7 +837,7 @@
     .m3-chip {
       height: 36px;
       padding: 0 15px;
-      border-radius: 9999px;
+      border-radius: 18px;
       background-color: var(--surface-container);
       color: var(--on-surface-variant);
       font-size: 13px;
@@ -716,7 +848,7 @@
       gap: 6px;
       border: none;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.28s var(--spring-expressive), transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.26s var(--spring-smooth), transform 0.2s ease;
     }
 
     .m3-chip:hover {
@@ -775,7 +907,7 @@
     .m3-setting-action {
       width: 36px;
       height: 36px;
-      border-radius: 9999px;
+      border-radius: 18px;
       background-color: var(--surface-container-high);
       color: var(--on-surface-variant);
       display: inline-flex;
@@ -785,7 +917,7 @@
       border: none;
       text-decoration: none;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.28s var(--spring-expressive), transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.26s var(--spring-smooth), transform 0.2s ease;
     }
 
     .m3-setting-action:hover {
@@ -813,7 +945,7 @@
     }
 
     /* -------------------------------------------------------------
-       8. MD3 Bottom Sheets бебякость не деплоится/ Dialogs with Swipe-to-Dismiss
+       8. MD3 Bottom Sheets / Dialogs with Swipe-to-Dismiss
        ------------------------------------------------------------- */
     .modal-backdrop {
       position: fixed;
@@ -1022,14 +1154,14 @@
     .archive-action-btn {
       width: 36px;
       height: 36px;
-      border-radius: 9999px;
+      border-radius: 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: border-radius 0.25s var(--spring-expressive), background-color 0.15s ease, color 0.15s ease;
+      transition: border-radius 0.25s var(--spring-smooth), background-color 0.15s ease, color 0.15s ease;
     }
 
     .archive-action-btn:hover {
@@ -1134,7 +1266,7 @@
     html[data-route="membership"] .nothing-dots-overlay,
     html[data-route="membership"] #dotMatrixPhysicsCanvas,
     html[data-route="membership"] .m3-top-bar,
-    html[data-route="membership"] .m3-top-dock,
+    html[data-route="membership"] #topAppBar,
     html[data-route="membership"] main,
     html[data-route="membership"] footer {
       display: none !important;
@@ -1401,18 +1533,18 @@
 </head>
 <body class="selection:bg-[var(--primary-container)] selection:text-[var(--on-primary-container)]">
 
-  <!-- Minimalist MD3 Expressive Top App Bar -->
-  <header class="m3-top-bar" id="topAppBar">
-    <div class="max-w-2xl mx-auto px-5 h-16 flex items-center justify-between gap-2">
-      <a href="#top" class="flex items-center gap-2.5 text-[var(--on-surface)] no-underline shrink-0">
-        <span class="relative w-9 h-9 rounded-[12px] overflow-hidden bg-[var(--primary)] text-[var(--on-primary)] flex items-center justify-center shrink-0">
-          <span class="material-symbols-rounded text-[19px]">send</span>
+  <!-- MD3 Top App Bar with Concave Wings -->
+  <header class="m3-top-dock" id="topAppBar">
+    <div class="m3-top-dock-inner relative max-w-2xl mx-auto flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 text-[var(--on-surface)] no-underline shrink-0">
+        <span class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-[11px] overflow-hidden bg-[var(--primary)] text-[var(--on-primary)] flex items-center justify-center shrink-0">
+          <span class="material-symbols-rounded text-[18px]">send</span>
           <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/icons/ic_launcher_moltengram.png"
                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/main.png';}else{this.style.display='none';}"
                alt="MoltenGram"
                class="absolute inset-0 w-full h-full object-cover">
         </span>
-        <span class="font-bold text-base sm:text-lg tracking-tight">MoltenGram</span>
+        <span class="font-bold text-[15px] sm:text-lg tracking-tight">MoltenGram</span>
       </a>
 
       <button id="headerOsBtn"
@@ -1422,7 +1554,7 @@
               title="Определённая платформа (нажмите, чтобы переключить)"
               aria-label="Текущая платформа">
         <span id="headerOsIcon" class="w-4 h-4 inline-flex items-center justify-center shrink-0"></span>
-        <span id="headerOsLabel">Android</span>
+        <span id="headerOsLabel" class="hidden xs:inline sm:inline">Android</span>
       </button>
 
       <div class="flex items-center gap-1.5 shrink-0">
@@ -1437,10 +1569,11 @@
         </a>
       </div>
     </div>
+    <div class="m3-dock-arch-border" aria-hidden="true"></div>
   </header>
 
   <!-- Main Content -->
-  <main id="top" class="flex-1 w-full max-w-2xl mx-auto px-5 pt-10 pb-14 flex flex-col gap-14">
+  <main id="top" class="flex-1 w-full max-w-2xl mx-auto px-5 pt-12 pb-14 flex flex-col gap-14">
 
     <!-- Hero Section -->
     <section class="text-center">
@@ -1456,16 +1589,6 @@
         </div>
       </div>
 
-      <!-- Vibrant Monet Tertiary/Secondary Status Pill -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--tertiary-container)] text-[var(--on-tertiary-container)] text-xs font-bold mb-5">
-        <span class="w-2 h-2 rounded-full bg-[var(--tertiary)]"></span>
-        <span id="versionBadge">v13.2.1</span>
-        <span class="opacity-45">•</span>
-        <span id="osRequirementBadge">Android 8.0+</span>
-        <span class="opacity-45">•</span>
-        <span>0% трекеров</span>
-      </div>
-
       <h1 class="text-4xl sm:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.06] mb-4 text-[var(--on-surface)]">
         Telegram в стиле<br>
         <span class="text-[var(--primary)]">Material 3 Expressive</span>
@@ -1475,31 +1598,32 @@
         Быстрый и открытый клиент на базе NagramX и exDesktop без аналитики.
       </p>
 
-      <!-- Expressive Action Bar -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 flex-wrap">
-        <a id="mainApkBtn" href="https://www.moltenstar.space/download" class="m3-btn m3-btn-filled w-full sm:w-auto ripple-btn">
+      <!-- MD3 Expressive Squishy Button Group -->
+      <div class="m3-squishy-group" role="group" aria-label="Основные действия">
+        <a id="mainApkBtn" href="https://www.moltenstar.space/download" class="m3-squishy-btn is-primary ripple-btn" title="Скачать последнюю сборку">
           <span class="material-symbols-rounded text-[22px]">download</span>
-          <span id="mainApkBtnLabel">Скачать APK</span>
-          <span id="apkBtnVersion" class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--primary-container)] text-[var(--on-primary-container)] font-bold">13.2.1</span>
+          <span id="mainApkBtnLabel">Скачать</span>
+          <span id="apkBtnVersion" class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--primary-container)] text-[var(--on-primary-container)] font-bold">13.2.1</span>
         </a>
 
-        <button type="button" onclick="openArchiveModal()" class="m3-btn m3-btn-tonal w-full sm:w-auto ripple-btn">
-          <span class="material-symbols-rounded text-[21px]">history</span>
-          <span>Архив версий</span>
+        <button type="button" onclick="openArchiveModal()" class="m3-squishy-btn is-tonal ripple-btn" title="Архив версий" aria-label="Архив версий">
+          <span class="material-symbols-rounded text-[22px]">history</span>
+          <span class="hidden sm:inline text-sm">Архив</span>
         </button>
 
-        <button type="button" id="fdroidBtn" onclick="openFdroidModal()" class="m3-btn m3-btn-surface w-full sm:w-auto ripple-btn">
-          <span class="material-symbols-rounded text-[21px]">inventory_2</span>
-          <span>F-Droid</span>
+        <button type="button" id="fdroidBtn" onclick="openFdroidModal()" class="m3-squishy-btn is-surface ripple-btn" title="Репозиторий F-Droid" aria-label="F-Droid">
+          <svg class="w-[22px] h-[22px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.472,10.081H3.528c-0.877,0-1.589,0.711-1.589,1.589v10.59c0,0.877,0.711,1.589,1.589,1.589h16.944 c0.877,0,1.589-0.711,1.589-1.589V11.67C22.061,10.792,21.349,10.081,20.472,10.081z M12,22.525c-3.066,0-5.56-2.494-5.56-5.56 s2.494-5.56,5.56-5.56c3.066,0,5.56,2.494,5.56,5.56S15.066,22.525,12,22.525z M12,12.411c-2.511,0-4.554,2.043-4.554,4.554 S9.489,21.519,12,21.519s4.554-2.043,4.554-4.554S14.511,12.411,12,12.411z M12,20.274c-1.563,0-2.881-1.103-3.221-2.568h1.67 c0.275,0.581,0.859,0.979,1.551,0.979c0.96,0,1.721-0.761,1.721-1.721c0-0.96-0.761-1.721-1.721-1.721 c-0.649,0-1.2,0.352-1.493,0.874H8.805c0.378-1.412,1.669-2.462,3.195-2.462c1.818,0,3.309,1.491,3.309,3.309 C15.309,18.783,13.818,20.274,12,20.274z M23.849,0.396c-0.001,0.001-0.002,0.002-0.002,0.003 c-0.002-0.002-0.004-0.003-0.006-0.005c0.001-0.001,0.002-0.003,0.004-0.004c-0.116-0.137-0.279-0.231-0.519-0.238 c-0.202,0.005-0.391,0.097-0.512,0.259l-1.818,2.353c-0.164-0.058-0.339-0.095-0.523-0.095H3.528c-0.184,0-0.358,0.038-0.523,0.095 L1.187,0.41c-0.121-0.162-0.31-0.253-0.512-0.259c-0.24,0.006-0.403,0.1-0.519,0.238c0.001,0.001,0.002,0.003,0.004,0.004 C0.157,0.395,0.155,0.397,0.153,0.399C0.153,0.398,0.152,0.397,0.151,0.396C0.085,0.474-0.146,0.822,0.139,1.22l1.909,2.471 C1.981,3.867,1.94,4.057,1.94,4.257v3.707c0,0.877,0.711,1.589,1.589,1.589h16.944c0.877,0,1.589-0.711,1.589-1.589V4.257 c0-0.2-0.041-0.39-0.109-0.566l1.909-2.471C24.146,0.822,23.915,0.474,23.849,0.396z M6.904,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787s1.787,0.8,1.787,1.787S7.891,8.228,6.904,8.228z M17.229,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787c0.987,0,1.787,0.8,1.787,1.787S18.216,8.228,17.229,8.228z"/></svg>
         </button>
 
-        <a href="https://t.me/MoltenGram" target="_blank" rel="noopener" class="m3-btn m3-btn-surface w-full sm:w-auto sm:!px-5 ripple-btn" title="Канал в Telegram" aria-label="Канал в Telegram">
-          <span class="material-symbols-rounded text-[21px] text-[var(--primary)]">send</span>
-          <span class="sm:hidden">Канал в Telegram</span>
+        <a href="https://t.me/MoltenGram" target="_blank" rel="noopener" class="m3-squishy-btn is-tertiary ripple-btn" title="Канал MoltenGram в Telegram" aria-label="Канал в Telegram">
+          <svg class="w-[22px] h-[22px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
         </a>
       </div>
 
       <div id="latestDownloadsNote" class="mt-4 hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
+        <span class="material-symbols-rounded text-[16px] text-[var(--primary)]">download_done</span>
+        <span id="latestDownloadsText"></span>
+      </div><!-- class="mt-4 hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
         <span class="material-symbols-rounded text-[16px] text-[var(--primary)]">download_done</span>
         <span id="latestDownloadsText"></span>
       </div>
@@ -1743,12 +1867,12 @@
 
   <!-- AltSquad Membership Application View (/AltSquadMembership) -->
   <div id="altsquadMembershipView" aria-label="Заявка на вступление в AltSquad">
-    <header class="w-full px-5 py-4 sticky top-0 z-30" style="background-color: #20242d;">
-      <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+    <header class="m3-top-dock as-top-dock">
+      <div class="m3-top-dock-inner max-w-xl mx-auto flex items-center justify-between gap-3">
         <a href="#/AltSquadMembership" onclick="event.preventDefault()" class="flex items-center gap-2.5">
           <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo_nobg.png"
                alt="AltSquad"
-               class="w-10 h-10 object-contain">
+               class="w-9 h-9 object-contain">
           <span class="as-font-heavy text-lg as-text-gradient">AltSquad</span>
         </a>
         <a href="#top" onclick="closeMembershipRoute(event)" class="as-back-btn">
@@ -1756,9 +1880,10 @@
           <span>MoltenGram</span>
         </a>
       </div>
+      <div class="m3-dock-arch-border" aria-hidden="true"></div>
     </header>
 
-    <div class="flex-1 w-full max-w-xl mx-auto px-5 pt-4 pb-14">
+    <div class="flex-1 w-full max-w-xl mx-auto px-5 pt-10 pb-14">
       <section class="text-center mb-8">
         <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-5 rounded-[34px] overflow-hidden bg-[#20242d]">
           <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png"
@@ -1916,7 +2041,7 @@
     (function initTopBarScroll() {
       const bar = document.getElementById('topAppBar');
       if (!bar) return;
-      const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 12);
+      const onScroll = () => {};
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     })();
@@ -3004,7 +3129,7 @@
       android: {
         label: 'Android',
         req: 'Android 8.0+',
-        btnPrefix: activeChannel === 'beta' ? 'Скачать Beta APK' : (activeChannel === 'canary' ? 'Скачать Canary APK' : 'Скачать APK'),
+        btnPrefix: 'Скачать',
         repoUrl: activeChannel === 'beta'
           ? 'https://github.com/AltSquad/MoltenGram/tree/beta'
           : (activeChannel === 'canary' ? 'https://github.com/AltSquad/MoltenGram/tree/canary' : 'https://github.com/AltSquad/MoltenGram'),
@@ -3013,21 +3138,21 @@
       windows: {
         label: 'Windows',
         req: 'Windows 10/11 x64',
-        btnPrefix: 'Скачать для Windows',
+        btnPrefix: 'Скачать',
         repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
         svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M3 5.557L10.353 4.5v7.143H3V5.557zm8.248-1.186L21 3v8.643h-9.752V4.371zM3 12.557h7.353v7.07L3 18.571v-6.014zm8.248 0H21V21l-9.752-1.372v-7.071z"/></svg>'
       },
       macos: {
         label: 'macOS',
         req: 'macOS 12+',
-        btnPrefix: 'Скачать для macOS',
+        btnPrefix: 'Скачать',
         repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
         svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg>'
       },
       linux: {
         label: 'Linux',
         req: 'Linux x64',
-        btnPrefix: 'Скачать для Linux',
+        btnPrefix: 'Скачать',
         repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
         svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12 2a4.5 4.5 0 0 0-4.5 4.5v1.6c-.95.98-1.5 2.46-1.5 4.15 0 2.05.78 3.9 2 5.05-.65.45-1.1.95-1.1 1.45 0 .7 1.15 1.25 2.55 1.25.95 0 1.78-.25 2.22-.63.11.02.22.03.33.03s.22-.01.33-.03c.44.38 1.27.63 2.22.63 1.4 0 2.55-.55 2.55-1.25 0-.5-.45-1-1.1-1.45 1.22-1.15 2-3 2-5.05 0-1.69-.55-3.17-1.5-4.15V6.5A4.5 4.5 0 0 0 12 2z"/></svg>'
       }
@@ -3072,23 +3197,19 @@
       const meta = OS_META[os] || OS_META.android;
       document.getElementById('headerOsIcon').innerHTML = meta.svg;
       document.getElementById('headerOsLabel').textContent = meta.label;
-      document.getElementById('osRequirementBadge').textContent = meta.req;
       document.getElementById('mainApkBtnLabel').textContent = meta.btnPrefix;
       document.getElementById('headerGithubLink').href = meta.repoUrl;
       document.getElementById('fdroidBtn').classList.toggle('hidden', os !== 'android');
 
       const mainBtn = document.getElementById('mainApkBtn');
-      const versionBadge = document.getElementById('versionBadge');
       const apkBtnVersion = document.getElementById('apkBtnVersion');
       if (os === 'android') {
         mainBtn.href = activeChannel === 'release'
           ? 'https://www.moltenstar.space/download'
           : `https://www.moltenstar.space/download/${activeChannel}`;
-        versionBadge.textContent = activeChannel === 'release' ? 'v13.2.1' : activeChannel;
         apkBtnVersion.textContent = '13.2.1';
       } else {
         mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
-        versionBadge.textContent = 'Desktop';
         apkBtnVersion.textContent = meta.label;
       }
     }
@@ -3103,7 +3224,6 @@
 
     async function resolveLatestBuildForOs(os) {
       const mainBtn = document.getElementById('mainApkBtn');
-      const versionBadge = document.getElementById('versionBadge');
       const apkBtnVersion = document.getElementById('apkBtnVersion');
       const dlNote = document.getElementById('latestDownloadsNote');
       const dlText = document.getElementById('latestDownloadsText');
@@ -3131,7 +3251,6 @@
           matches.sort((a, b) => (Math.abs(b.ts - a.ts) > 60000 ? b.ts - a.ts : b.priority - a.priority));
           const best = matches[0];
           mainBtn.href = best.url;
-          versionBadge.textContent = best.tag;
           apkBtnVersion.textContent = best.tag.replace(/^v/i, '');
           return;
         }
@@ -3156,7 +3275,6 @@
         apks.sort((a, b) => b.ts - a.ts);
         const latest = apks[0];
         mainBtn.href = latest.url;
-        versionBadge.textContent = latest.tag;
         apkBtnVersion.textContent = latest.tag.replace(/^v/i, '');
         if (latest.downloads > 0) {
           dlText.textContent = `Последний апдейт скачали ${latest.downloads.toLocaleString('ru-RU')} раз`;
