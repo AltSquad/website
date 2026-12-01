@@ -109,7 +109,7 @@
   <!-- Google Sans Flex (Rounded axis ROND=100) & Material Symbols Rounded -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,100&family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,100&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -1625,6 +1625,42 @@
       100% { transform: rotate(0deg) scale(1); }
     }
 
+
+    /* Explicit Section Spacing & Layout Rhythm (independent of CDN) */
+    .mg-main {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 672px;
+      margin: 0 auto;
+      padding: 64px 20px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .mg-hero-sub {
+      margin-bottom: 32px;
+    }
+
+    .mg-downloads-note {
+      margin-top: 20px;
+    }
+
+    .mg-section-head {
+      margin-bottom: 14px;
+    }
+
+    .mg-carousel-dots {
+      margin-top: 14px;
+    }
+
+    .mg-footer {
+      width: 100%;
+      max-width: 672px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+    }
+
   </style>
 </head>
 <body class="selection:bg-[var(--primary-container)] selection:text-[var(--on-primary-container)]">
@@ -1634,7 +1670,7 @@
     <div class="m3-top-dock-inner relative max-w-2xl mx-auto flex items-center justify-between gap-2">
       <a href="#top" class="flex items-center gap-2 text-[var(--on-surface)] no-underline shrink-0">
         <span class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-[11px] overflow-hidden bg-[var(--primary)] text-[var(--on-primary)] flex items-center justify-center shrink-0">
-          <span class="material-symbols-rounded text-[18px]">send</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
           <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/icons/ic_launcher_moltengram.png"
                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/main.png';}else{this.style.display='none';}"
                alt="MoltenGram"
@@ -1655,13 +1691,13 @@
 
       <div class="flex items-center gap-1.5 shrink-0">
         <a href="#settings-catalog" id="headerSearchBtn" class="m3-icon-btn" title="Поиск по настройкам клиента" aria-label="Поиск по настройкам">
-          <span class="material-symbols-rounded text-[20px]">search</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
         </a>
         <button id="themeToggleBtn" type="button" class="m3-icon-btn" title="Тема (Светлая / Тёмная)" aria-label="Сменить тему">
-          <span class="material-symbols-rounded text-[20px]" id="themeIcon">light_mode</span>
+          <svg id="themeIcon" class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path id="themeIconPath" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
         </button>
-        <a id="headerGithubLink" href="https://github.com/AltSquad/MoltenGram" target="_blank" rel="noopener" class="m3-icon-btn" title="Исходный код на GitHub" aria-label="GitHub">
-          <span class="material-symbols-rounded text-[20px]">code</span>
+        <a id="headerGithubLink" href="https://github.com/AltSquad/MoltenGram" target="_blank" rel="noopener" class="m3-icon-btn" title="Открытый исходный код (GitHub)" aria-label="Открытый исходный код на GitHub">
+          <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12c0 4.918 3.226 9.082 7.674 10.487a.6.6 0 0 0 .746-.37l1.86-4.96a.6.6 0 0 0-.348-.768A4.8 4.8 0 0 1 7.2 12c0-2.651 2.149-4.8 4.8-4.8s4.8 2.149 4.8 4.8a4.8 4.8 0 0 1-3.732 4.389.6.6 0 0 0-.348.768l1.86 4.96a.6.6 0 0 0 .746.37C19.774 21.082 23 16.918 23 12c0-6.075-4.925-11-11-11z"/></svg>
         </a>
       </div>
     </div>
@@ -1669,7 +1705,7 @@
   </header>
 
   <!-- Main Content -->
-  <main id="top" class="flex-1 w-full max-w-2xl mx-auto px-5 pt-16 pb-20 flex flex-col gap-20">
+  <main id="top" class="mg-main">
 
     <!-- Hero Section -->
     <section class="text-center">
@@ -1678,7 +1714,7 @@
           <path id="m3CookiePath" fill="currentColor"></path>
         </svg>
         <div class="hero-emblem-icon">
-          <span class="material-symbols-rounded text-[36px]">send</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:36px;height:36px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
           <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/exterams_md3.png"
                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/main.png';}else{this.style.display='none';}"
                alt="MoltenGram Logo">
@@ -1690,18 +1726,18 @@
         <span class="text-[var(--primary)]">Material 3 Expressive</span>
       </h1>
 
-      <p class="reveal delay-2 text-base sm:text-[17px] text-[var(--on-surface-variant)] max-w-md mx-auto mb-10 leading-relaxed">
+      <p class="reveal delay-2 mg-hero-sub text-base sm:text-[17px] text-[var(--on-surface-variant)] max-w-md mx-auto leading-relaxed">
         Быстрый и открытый клиент на базе NagramX и exDesktop без аналитики.
       </p>
 
       <!-- MD3 Expressive Squishy Button Group -->
       <div class="reveal delay-2 m3-squishy-group" role="group" aria-label="Основные действия">
         <a id="mainApkBtn" href="https://www.moltenstar.space/download" class="m3-squishy-btn is-primary ripple-btn" title="Скачать последнюю сборку" aria-label="Скачать">
-          <span class="material-symbols-rounded text-[27px]">download</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:27px;height:27px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z"/></svg>
         </a>
 
         <button type="button" onclick="openArchiveModal()" class="m3-squishy-btn is-tonal ripple-btn" title="Архив версий" aria-label="Архив версий">
-          <span class="material-symbols-rounded text-[26px]">history</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:26px;height:26px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
         </button>
 
         <button type="button" id="fdroidBtn" onclick="openFdroidModal()" class="m3-squishy-btn is-surface ripple-btn" title="Репозиторий F-Droid" aria-label="F-Droid">
@@ -1713,20 +1749,17 @@
         </a>
       </div>
 
-      <div id="latestDownloadsNote" class="reveal delay-3 mt-5 hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
-        <span class="material-symbols-rounded text-[16px] text-[var(--primary)]">download_done</span>
-        <span id="latestDownloadsText"></span>
-      </div><!-- class="mt-4 hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
-        <span class="material-symbols-rounded text-[16px] text-[var(--primary)]">download_done</span>
+      <div id="latestDownloadsNote" class="reveal delay-3 mg-downloads-note hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
+        <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h14v2H5v-2zm4.6-2.7L5 10.7l2-1.9 2.6 2.6L17 4l2 2-9.4 9.3z"/></svg>
         <span id="latestDownloadsText"></span>
       </div>
     </section>
 
     <!-- Material 3 Multi-browse Carousel (App Icons) -->
     <section id="m3-appicons-carousel-section" class="reveal delay-2" aria-label="Иконки приложения MoltenGram">
-      <div class="flex items-center justify-between mb-3 px-1">
+      <div class="mg-section-head flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded text-[20px] text-[var(--primary)]">apps</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
           <h2 class="text-sm font-bold text-[var(--on-surface)] m-0">Иконки приложения</h2>
         </div>
         <span id="activeIconLabel" class="text-xs font-bold text-[var(--primary)]">MoltenGram</span>
@@ -1734,21 +1767,21 @@
       <div id="m3CarouselViewport" class="m3-carousel-viewport">
         <div id="m3CarouselTrack" class="m3-carousel-track"></div>
       </div>
-      <div id="m3CarouselDots" class="flex flex-wrap items-center justify-center gap-1.5 mt-3 px-2"></div>
+      <div id="m3CarouselDots" class="mg-carousel-dots flex flex-wrap items-center justify-center gap-1.5 px-2"></div>
     </section>
 
     <!-- Settings Deep-Link Catalog -->
     <section id="settings-catalog" class="reveal delay-3">
-      <div class="flex items-center justify-between mb-3 px-1">
+      <div class="mg-section-head flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded text-[20px] text-[var(--primary)]">tune</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
           <h2 class="text-sm font-bold text-[var(--on-surface)] m-0">Настройки клиента</h2>
         </div>
         <span id="settingsCounterLabel" class="text-xs font-semibold text-[var(--on-surface-variant)]"></span>
       </div>
 
       <div class="m3-search-bar mb-3">
-        <span class="material-symbols-rounded text-[20px] text-[var(--outline)]">search</span>
+        <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
         <input type="text"
                id="settingsSearchInput"
                class="m3-search-input"
@@ -1759,7 +1792,7 @@
                 type="button"
                 class="hidden w-7 h-7 rounded-full bg-[var(--surface-container)] text-[var(--on-surface-variant)] items-center justify-center border-0 cursor-pointer"
                 aria-label="Очистить поиск">
-          <span class="material-symbols-rounded text-[16px]">close</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
 
@@ -1780,7 +1813,7 @@
       <div id="settingsExpandWrap" class="mt-4 text-center hidden">
         <button type="button" id="settingsExpandBtn" class="m3-chip !h-10 !px-5 !bg-[var(--surface-container-high)] !text-[var(--on-surface)]">
           <span id="settingsExpandText">Показать все настройки</span>
-          <span class="material-symbols-rounded text-[18px]" id="settingsExpandIcon">expand_more</span>
+          <svg id="settingsExpandIcon" class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
         </button>
       </div>
     </section>
@@ -1788,7 +1821,7 @@
   </main>
 
   <!-- Minimalist Tonal Footer -->
-  <footer class="w-full max-w-2xl mx-auto px-5 pb-8 text-xs text-[var(--outline)]">
+  <footer class="mg-footer text-xs text-[var(--outline)]">
     <div class="rounded-[28px] bg-[var(--surface-container-low)] px-5 py-4 flex flex-col gap-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-[var(--on-surface)] font-bold">
@@ -1807,20 +1840,20 @@
 
       <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-3 border-t border-[var(--outline-variant)]/50">
         <span class="inline-flex items-center gap-1.5 text-[var(--on-surface-variant)]">
-          <span class="material-symbols-rounded text-[16px] text-[var(--primary)]">mail</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           <a href="mailto:altsquad@proton.me" class="font-semibold text-[var(--on-surface)] no-underline hover:text-[var(--primary)]">altsquad@proton.me</a>
         </span>
         <div class="flex items-center gap-2 flex-wrap justify-center">
           <button type="button"
                   onclick="copyText('altsquad@proton.me', 'Почта altsquad@proton.me скопирована')"
                   class="m3-chip !h-8 !px-3 !text-[11px]">
-            <span class="material-symbols-rounded text-[14px]">content_copy</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
             <span>Копировать</span>
           </button>
           <a href="#/AltSquadMembership"
              onclick="openMembershipRoute(event)"
              class="m3-chip active !h-8 !px-3.5 !text-[11px] no-underline">
-            <span class="material-symbols-rounded text-[14px]">group_add</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
             <span>Вступить в AltSquad</span>
           </a>
         </div>
@@ -1838,7 +1871,7 @@
       <div class="flex items-center justify-between gap-3 mb-5">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-[16px] bg-[var(--primary-container)] text-[var(--on-primary-container)] flex items-center justify-center shrink-0">
-            <span class="material-symbols-rounded text-[24px]">inventory_2</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:24px;height:24px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/></svg>
           </div>
           <div>
             <h3 id="fdroidTitle" class="font-bold text-lg leading-tight m-0">Репозиторий F-Droid</h3>
@@ -1846,7 +1879,7 @@
           </div>
         </div>
         <button type="button" onclick="closeFdroidModal()" class="m3-icon-btn shrink-0" aria-label="Закрыть">
-          <span class="material-symbols-rounded text-[20px]">close</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
 
@@ -1857,7 +1890,7 @@
             <div class="text-xs font-medium text-[var(--on-surface)] truncate">https://altsquad.github.io/MoltenGram/fdroid/repo</div>
           </div>
           <div class="w-9 h-9 rounded-[12px] bg-[var(--surface-container-high)] text-[var(--primary)] flex items-center justify-center shrink-0">
-            <span class="material-symbols-rounded text-[18px]">content_copy</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
           </div>
         </div>
 
@@ -1867,7 +1900,7 @@
             <code id="fingerprintText" class="block font-mono text-[11px] text-[var(--on-surface-variant)] break-all leading-relaxed">4B4EFFEE9D4CCBCB75DC3BF2E2A21655F2F35747B2D95FCF836E186FCE9D5030</code>
           </div>
           <div class="w-9 h-9 rounded-[12px] bg-[var(--surface-container-high)] text-[var(--primary)] flex items-center justify-center shrink-0">
-            <span class="material-symbols-rounded text-[18px]">key</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
           </div>
         </div>
       </div>
@@ -1875,12 +1908,12 @@
       <div class="flex flex-col gap-2">
         <a href="fdroidrepos://altsquad.github.io/MoltenGram/fdroid/repo?fingerprint=4B4EFFEE9D4CCBCB75DC3BF2E2A21655F2F35747B2D95FCF836E186FCE9D5030"
            class="m3-btn m3-btn-filled w-full !h-13 ripple-btn">
-          <span class="material-symbols-rounded text-[21px]">add_circle</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:21px;height:21px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
           <span>Открыть в клиенте F-Droid</span>
         </a>
         <a href="https://altsquad.github.io/MoltenGram/fdroid/repo" target="_blank" rel="noopener"
            class="m3-btn m3-btn-surface w-full !h-12 !text-sm ripple-btn">
-          <span class="material-symbols-rounded text-[18px]">open_in_new</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
           <span>Открыть веб-страницу репо</span>
         </a>
       </div>
@@ -1897,7 +1930,7 @@
       <div class="flex items-center justify-between gap-3 mb-4 shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-[14px] bg-[var(--primary-container)] text-[var(--on-primary-container)] flex items-center justify-center shrink-0">
-            <span class="material-symbols-rounded text-[22px]">history</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:22px;height:22px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
           </div>
           <div>
             <h3 id="archiveTitle" class="font-bold text-lg leading-tight m-0">Архив версий</h3>
@@ -1905,34 +1938,34 @@
           </div>
         </div>
         <button type="button" onclick="closeArchiveModal()" class="m3-icon-btn shrink-0" aria-label="Закрыть">
-          <span class="material-symbols-rounded text-[20px]">close</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
 
       <div class="archive-tabs-container mb-3 shrink-0" id="archiveTabs">
         <div class="archive-tab-indicator" id="archiveTabIndicator"></div>
         <button type="button" onclick="switchArchiveTab('release')" id="tabRelease" class="archive-tab-btn active">
-          <span class="material-symbols-rounded text-[16px]">verified</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>
           <span>Релизы</span>
           <span id="releaseCount" class="tab-count"></span>
         </button>
         <button type="button" onclick="switchArchiveTab('beta')" id="tabBeta" class="archive-tab-btn">
-          <span class="material-symbols-rounded text-[16px]">science</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>
           <span>Бета</span>
           <span id="betaCount" class="tab-count"></span>
         </button>
         <button type="button" onclick="switchArchiveTab('canary')" id="tabCanary" class="archive-tab-btn">
-          <span class="material-symbols-rounded text-[16px]">bolt</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
           <span>Canary</span>
           <span id="canaryCount" class="tab-count"></span>
         </button>
       </div>
 
       <div class="m3-search-bar !h-11 !px-3.5 !bg-[var(--surface-container-low)] mb-3 shrink-0">
-        <span class="material-symbols-rounded text-[18px] text-[var(--outline)]">search</span>
+        <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
         <input type="text" id="archiveSearchInput" placeholder="Поиск по номеру, коммиту или дате..." class="m3-search-input !text-xs">
         <button type="button" id="archiveSearchClear" onclick="clearArchiveSearch()" class="hidden bg-transparent border-0 text-[var(--outline)] cursor-pointer p-0" aria-label="Очистить">
-          <span class="material-symbols-rounded text-[16px]">close</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
 
@@ -1952,7 +1985,7 @@
         </div>
         <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="text-[var(--on-surface-variant)] no-underline hover:text-[var(--primary)] inline-flex items-center gap-1 font-semibold shrink-0">
           <span>GitHub Releases</span>
-          <span class="material-symbols-rounded text-[14px]">north_east</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/></svg>
         </a>
       </div>
     </div>
@@ -1969,7 +2002,7 @@
           <span class="as-font-heavy text-lg as-text-gradient">AltSquad</span>
         </a>
         <a href="#top" onclick="closeMembershipRoute(event)" class="as-back-btn">
-          <span class="material-symbols-rounded text-[18px]">arrow_back</span>
+          <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           <span>MoltenGram</span>
         </a>
       </div>
@@ -2001,48 +2034,48 @@
 
           <div id="asRolesContainer" class="flex flex-wrap gap-2">
             <button type="button" class="as-role-chip" data-role="Android-разработчик (Java / Kotlin)">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">android</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.5h17c0-1.88-1.3-3.65-2.9-5.02zM9 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>Android</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Desktop-разработчик (C++ / Qt)">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">desktop_windows</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>Desktop</span>
             </button>
             <button type="button" class="as-role-chip" data-role="UI/UX-дизайнер">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">palette</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>UI/UX</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Web-разработчик">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">language</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>Web</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Разработчик плагинов (.plugin)">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">extension</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>Плагины</span>
             </button>
             <button type="button" class="as-role-chip" data-role="QA / Тестировщик">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">bug_report</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5s-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>QA</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Переводчик / Локализатор">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">translate</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>Перевод</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Модератор / Комьюнити">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">forum</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>Модерация</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Другое">
-              <span class="material-symbols-rounded text-[18px] as-chip-icon">add</span>
-              <span class="material-symbols-rounded as-chip-check">check</span>
+              <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
               <span>Другое</span>
             </button>
           </div>
@@ -2087,11 +2120,11 @@
         <!-- Submit -->
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
           <button type="submit" id="asSubmitBtn" class="as-btn-primary w-full sm:flex-1">
-            <span class="material-symbols-rounded text-[21px]">mail</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:21px;height:21px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
             <span>Открыть письмо</span>
           </button>
           <button type="button" id="asCopyEmailBtn" class="as-btn-tonal w-full sm:w-auto">
-            <span class="material-symbols-rounded text-[19px]">content_copy</span>
+            <svg class="inline-block shrink-0 fill-current" style="width:19px;height:19px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
             <span>Скопировать</span>
           </button>
         </div>
@@ -2101,7 +2134,7 @@
 
   <!-- MD3 Snackbar -->
   <div class="m3-toast" id="toastNotification" role="status" aria-live="polite">
-    <span class="material-symbols-rounded text-[20px]">check_circle</span>
+    <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
     <span id="toastMessage">Скопировано в буфер обмена</span>
   </div>
 
@@ -2168,7 +2201,7 @@
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
       safeStorageSet(localStorage, 'mg_theme_v3', theme);
-      if (themeIcon) themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      const tip = document.getElementById('themeIconPath'); if (tip) tip.setAttribute('d', theme === 'dark' ? 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z' : 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
       if (metaThemeColor) {
         metaThemeColor.setAttribute('content', theme === 'dark' ? '#360910' : '#fff4f3');
       }
@@ -2344,7 +2377,7 @@
           const fb = document.createElement('div');
           fb.className = 'm3-carousel-fallback';
           fb.style.color = item.fg || 'var(--on-primary-container)';
-          fb.innerHTML = `<span class="material-symbols-rounded text-[34px] opacity-85">send</span><span class="text-xs font-bold tracking-tight opacity-90 px-2 truncate max-w-full">${item.title}</span>`;
+          fb.innerHTML = `<svg class="inline-block shrink-0 fill-current opacity-85" style="width:34px;height:34px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg><span class="text-xs font-bold tracking-tight opacity-90 px-2 truncate max-w-full">${item.title}</span>`;
 
           const img = document.createElement('img');
           img.className = 'm3-carousel-image';
@@ -2830,13 +2863,13 @@
                       class="m3-setting-action"
                       title="Скопировать диплинк (${item.link})"
                       aria-label="Скопировать диплинк">
-                <span class="material-symbols-rounded text-[17px]">content_copy</span>
+                <svg class="inline-block shrink-0 fill-current" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
               </button>
               <a href="${item.link}"
                  class="m3-setting-action open-btn"
                  title="Открыть в MoltenGram (${item.link})"
                  aria-label="Открыть в клиенте">
-                <span class="material-symbols-rounded text-[18px]">north_east</span>
+                <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/></svg>
               </a>
             </div>
           </div>
@@ -3286,12 +3319,12 @@
         listEl.innerHTML = `
           <div class="py-10 text-center text-xs text-[var(--text-muted)] flex flex-col items-center justify-center gap-3">
             <div class="w-12 h-12 rounded-2xl bg-[var(--surface-container-high)] flex items-center justify-center text-[var(--text-sub)]">
-              <span class="material-symbols-rounded text-2xl">cloud_off</span>
+              <svg class="inline-block shrink-0 fill-current text-2xl" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46C10.21 6.23 11.08 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3 0 1.13-.64 2.11-1.56 2.62l1.45 1.45C23.16 18.16 24 16.68 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74C2.56 8.15 0 10.77 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"/></svg>
             </div>
             <span>Не удалось загрузить архив версий.</span>
             <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="m3-btn m3-btn-tonal !py-2 !px-4 text-xs inline-flex items-center gap-1.5 shadow-sm">
               <span>Открыть на GitHub</span>
-              <span class="material-symbols-rounded text-[14px]">north_east</span>
+              <svg class="inline-block shrink-0 fill-current" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/></svg>
             </a>
           </div>
         `;
@@ -3374,7 +3407,7 @@
           <div class="archive-card ${isLatest ? 'is-latest' : ''}" style="--stagger: ${staggerDelay};">
             <div class="flex items-center gap-3 min-w-0 flex-1">
               <div class="w-10 h-10 rounded-[28%] ${iconBg} ${iconColor} flex items-center justify-center shrink-0">
-                <span class="material-symbols-rounded text-[20px]">${iconName}</span>
+                <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="${iconName === 'bolt' ? 'M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z' : (iconName === 'science' ? 'M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z' : 'M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z')}"/></svg>
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap mb-0.5">
@@ -3386,7 +3419,7 @@
                   ` : ''}
                   ${item.commit ? `
                     <button type="button" class="archive-commit-chip" onclick="copyCommitHash(event, '${item.commit}')" title="Нажмите, чтобы скопировать хеш коммита">
-                      <span class="material-symbols-rounded text-[12px]">commit</span>
+                      <svg class="inline-block shrink-0 fill-current" style="width:12px;height:12px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.9 11a5 5 0 0 0-9.8 0H2v2h5.1a5 5 0 0 0 9.8 0H22v-2h-5.1zM12 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
                       <span>${item.commit}</span>
                     </button>
                   ` : ''}
@@ -3397,21 +3430,21 @@
                 <div class="flex items-center gap-2 text-[11px] text-[var(--text-muted)] font-medium">
                   ${item.date ? `
                     <span class="flex items-center gap-1">
-                      <span class="material-symbols-rounded text-[13px] opacity-70">calendar_today</span>
+                      <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
                       <span>${item.date}</span>
                     </span>
                   ` : ''}
                   ${item.date && item.size ? `<span class="opacity-40">•</span>` : ''}
                   ${item.size ? `
                     <span class="flex items-center gap-1 font-mono">
-                      <span class="material-symbols-rounded text-[13px] opacity-70">straighten</span>
+                      <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
                       <span>${item.size}</span>
                     </span>
                   ` : ''}
                   ${typeof item.downloads === 'number' ? `
                     ${(item.date || item.size) ? `<span class="opacity-40">•</span>` : ''}
                     <span class="flex items-center gap-1" title="Скачиваний на GitHub">
-                      <span class="material-symbols-rounded text-[13px] opacity-70">download</span>
+                      <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z"/></svg>
                       <span>${item.downloads.toLocaleString('ru-RU')}</span>
                     </span>
                   ` : ''}
@@ -3424,14 +3457,14 @@
                 <a href="${item.downloadUrl}"
                    class="archive-action-btn btn-download"
                    title="Скачать APK (${item.size || 'Прямая ссылка'})">
-                  <span class="material-symbols-rounded text-[18px]">download</span>
+                  <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z"/></svg>
                 </a>
               ` : ''}
               ${item.releaseUrl ? `
                 <a href="${item.releaseUrl}" target="_blank" rel="noopener"
                    class="archive-action-btn btn-github"
                    title="Открыть на GitHub Releases">
-                  <span class="material-symbols-rounded text-[18px]">open_in_new</span>
+                  <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
                 </a>
               ` : ''}
             </div>
