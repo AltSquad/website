@@ -381,9 +381,9 @@
       top: 0;
       z-index: 50;
       width: 100%;
-      padding: 12px 14px calc(12px + var(--dock-wing-size)) 14px;
+      padding: 12px 16px calc(12px + var(--dock-wing-size)) 16px;
       margin-bottom: calc(-1 * var(--dock-wing-size));
-      background-color: var(--surface-container);
+      background-color: var(--surface);
       -webkit-mask-image:
         linear-gradient(#000, #000),
         radial-gradient(circle at 100% 100%, transparent calc(var(--dock-wing-size) - 0.5px), #000 calc(var(--dock-wing-size) + 0.5px)),
@@ -411,7 +411,11 @@
         bottom right;
       mask-repeat: no-repeat;
       pointer-events: none;
-      transition: background-color 0.25s ease;
+      transition: background-color 0.32s var(--spring-standard);
+    }
+
+    .m3-top-dock.scrolled {
+      background-color: var(--surface-container);
     }
 
     .m3-top-dock-inner {
@@ -428,15 +432,24 @@
       border-top-left-radius: var(--dock-wing-size);
       border-top-right-radius: var(--dock-wing-size);
       pointer-events: none;
-      opacity: 0.65;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .m3-top-dock.scrolled .m3-dock-arch-border {
+      opacity: 0.7;
     }
 
     .m3-top-dock.as-top-dock {
-      background-color: #262b36;
+      background-color: #20242d;
+    }
+
+    .m3-top-dock.as-top-dock.scrolled {
+      background-color: #282e3b;
     }
 
     .m3-top-dock.as-top-dock .m3-dock-arch-border {
-      border-top-color: rgba(236, 237, 242, 0.12);
+      border-top-color: rgba(236, 237, 242, 0.14);
     }
 
     .m3-icon-btn {
@@ -509,23 +522,29 @@
 
     .hero-emblem-bg {
       position: absolute;
-      inset: -12px;
-      width: calc(100% + 24px);
-      height: calc(100% + 24px);
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
       color: var(--primary-container);
-      transition: transform 0.55s var(--spring-expressive), color 0.25s ease;
+      animation: rotateCookie 28s linear infinite;
+      transition: transform 0.55s var(--spring-expressive), color 0.3s ease;
       pointer-events: none;
     }
 
+    @keyframes rotateCookie {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     .hero-emblem:hover .hero-emblem-bg {
-      transform: rotate(22deg) scale(1.06);
+      transform: scale(1.08);
     }
 
     .hero-emblem-icon {
       position: relative;
       z-index: 2;
-      width: 84px;
-      height: 84px;
+      width: 88px;
+      height: 88px;
       border-radius: 28px;
       overflow: hidden;
       background-color: var(--primary);
@@ -533,12 +552,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: border-radius 0.4s var(--spring-expressive), transform 0.4s var(--spring-expressive);
+      transition: border-radius 0.42s var(--spring-smooth), transform 0.45s var(--spring-expressive);
     }
 
     .hero-emblem:hover .hero-emblem-icon {
       border-radius: 36px;
-      transform: scale(1.04);
+      transform: scale(1.06);
+    }
+
+    .hero-emblem:active .hero-emblem-icon {
+      border-radius: 22px;
+      transform: scale(0.94);
     }
 
     .hero-emblem-icon img {
@@ -555,9 +579,9 @@
     .m3-squishy-group {
       display: flex;
       align-items: stretch;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
-      max-width: 472px;
+      max-width: 420px;
       margin: 0 auto;
     }
 
@@ -566,17 +590,12 @@
       overflow: hidden;
       flex: 1 1 0%;
       min-width: 0;
-      height: 58px;
-      padding: 0 12px;
-      border-radius: 29px;
+      height: 64px;
+      padding: 0;
+      border-radius: 32px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
       border: none;
       cursor: pointer;
       text-decoration: none;
@@ -588,8 +607,6 @@
     }
 
     .m3-squishy-btn.is-primary {
-      flex-grow: 2.25;
-      padding: 0 18px;
       background-color: var(--primary);
       color: var(--on-primary);
     }
@@ -611,22 +628,13 @@
 
     @media (hover: hover) {
       .m3-squishy-btn:hover {
-        flex-grow: 1.35;
-        border-radius: 20px;
-      }
-      .m3-squishy-btn.is-primary:hover {
-        flex-grow: 2.65;
-        border-radius: 20px;
+        flex-grow: 1.28;
+        border-radius: 22px;
       }
     }
 
     .m3-squishy-btn:active {
-      flex-grow: 1.7 !important;
-      border-radius: 14px !important;
-    }
-
-    .m3-squishy-btn.is-primary:active {
-      flex-grow: 3.1 !important;
+      flex-grow: 1.75 !important;
       border-radius: 14px !important;
     }
 
@@ -1529,6 +1537,94 @@
     .as-btn-tonal:active {
       transform: scale(0.97);
     }
+
+    /* Expressive Reveal, Accordion, Search Pulse & Staggered Cards */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.975);
+      animation: md3SpringReveal 0.68s var(--spring-expressive) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+
+    @keyframes md3SpringReveal {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .m3-search-bar.search-pulse {
+      animation: searchBarPulse 0.72s var(--spring-expressive);
+    }
+
+    @keyframes searchBarPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 42%, transparent); }
+      45% { transform: scale(1.018); box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 16%, transparent); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .settings-accordion {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.46s var(--spring-smooth);
+      width: 100%;
+    }
+
+    .settings-accordion.is-expanded {
+      grid-template-rows: 1fr;
+    }
+
+    .settings-accordion-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 3px;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.28s ease, transform 0.42s var(--spring-smooth);
+    }
+
+    .settings-accordion.is-expanded .settings-accordion-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .m3-setting-item:active {
+      transform: scale(0.99);
+      background-color: var(--surface-container-high);
+    }
+
+    .m3-carousel-card {
+      transition: transform 0.28s var(--spring-expressive);
+    }
+
+    .m3-carousel-card:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes archiveCardIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .archive-card {
+      animation: archiveCardIn 0.28s var(--spring-expressive) both;
+      animation-delay: calc(var(--stagger, 0) * 0.025s);
+    }
+
+    .archive-card:active {
+      transform: scale(0.985);
+    }
+
+    .theme-spin {
+      animation: themeIconSpin 0.42s var(--spring-expressive);
+    }
+
+    @keyframes themeIconSpin {
+      0% { transform: rotate(-120deg) scale(0.7); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
   </style>
 </head>
 <body class="selection:bg-[var(--primary-container)] selection:text-[var(--on-primary-container)]">
@@ -1573,11 +1669,11 @@
   </header>
 
   <!-- Main Content -->
-  <main id="top" class="flex-1 w-full max-w-2xl mx-auto px-5 pt-12 pb-14 flex flex-col gap-14">
+  <main id="top" class="flex-1 w-full max-w-2xl mx-auto px-5 pt-16 pb-20 flex flex-col gap-20">
 
     <!-- Hero Section -->
     <section class="text-center">
-      <div class="hero-emblem mb-7">
+      <div class="reveal hero-emblem mb-9">
         <svg class="hero-emblem-bg" viewBox="0 0 200 200" aria-hidden="true">
           <path id="m3CookiePath" fill="currentColor"></path>
         </svg>
@@ -1589,38 +1685,35 @@
         </div>
       </div>
 
-      <h1 class="text-4xl sm:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.06] mb-4 text-[var(--on-surface)]">
+      <h1 class="reveal delay-1 text-4xl sm:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.08] mb-5 text-[var(--on-surface)]">
         Telegram в стиле<br>
         <span class="text-[var(--primary)]">Material 3 Expressive</span>
       </h1>
 
-      <p class="text-base sm:text-[17px] text-[var(--on-surface-variant)] max-w-md mx-auto mb-9 leading-relaxed">
+      <p class="reveal delay-2 text-base sm:text-[17px] text-[var(--on-surface-variant)] max-w-md mx-auto mb-10 leading-relaxed">
         Быстрый и открытый клиент на базе NagramX и exDesktop без аналитики.
       </p>
 
       <!-- MD3 Expressive Squishy Button Group -->
-      <div class="m3-squishy-group" role="group" aria-label="Основные действия">
-        <a id="mainApkBtn" href="https://www.moltenstar.space/download" class="m3-squishy-btn is-primary ripple-btn" title="Скачать последнюю сборку">
-          <span class="material-symbols-rounded text-[22px]">download</span>
-          <span id="mainApkBtnLabel">Скачать</span>
-          <span id="apkBtnVersion" class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--primary-container)] text-[var(--on-primary-container)] font-bold">13.2.1</span>
+      <div class="reveal delay-2 m3-squishy-group" role="group" aria-label="Основные действия">
+        <a id="mainApkBtn" href="https://www.moltenstar.space/download" class="m3-squishy-btn is-primary ripple-btn" title="Скачать последнюю сборку" aria-label="Скачать">
+          <span class="material-symbols-rounded text-[27px]">download</span>
         </a>
 
         <button type="button" onclick="openArchiveModal()" class="m3-squishy-btn is-tonal ripple-btn" title="Архив версий" aria-label="Архив версий">
-          <span class="material-symbols-rounded text-[22px]">history</span>
-          <span class="hidden sm:inline text-sm">Архив</span>
+          <span class="material-symbols-rounded text-[26px]">history</span>
         </button>
 
         <button type="button" id="fdroidBtn" onclick="openFdroidModal()" class="m3-squishy-btn is-surface ripple-btn" title="Репозиторий F-Droid" aria-label="F-Droid">
-          <svg class="w-[22px] h-[22px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.472,10.081H3.528c-0.877,0-1.589,0.711-1.589,1.589v10.59c0,0.877,0.711,1.589,1.589,1.589h16.944 c0.877,0,1.589-0.711,1.589-1.589V11.67C22.061,10.792,21.349,10.081,20.472,10.081z M12,22.525c-3.066,0-5.56-2.494-5.56-5.56 s2.494-5.56,5.56-5.56c3.066,0,5.56,2.494,5.56,5.56S15.066,22.525,12,22.525z M12,12.411c-2.511,0-4.554,2.043-4.554,4.554 S9.489,21.519,12,21.519s4.554-2.043,4.554-4.554S14.511,12.411,12,12.411z M12,20.274c-1.563,0-2.881-1.103-3.221-2.568h1.67 c0.275,0.581,0.859,0.979,1.551,0.979c0.96,0,1.721-0.761,1.721-1.721c0-0.96-0.761-1.721-1.721-1.721 c-0.649,0-1.2,0.352-1.493,0.874H8.805c0.378-1.412,1.669-2.462,3.195-2.462c1.818,0,3.309,1.491,3.309,3.309 C15.309,18.783,13.818,20.274,12,20.274z M23.849,0.396c-0.001,0.001-0.002,0.002-0.002,0.003 c-0.002-0.002-0.004-0.003-0.006-0.005c0.001-0.001,0.002-0.003,0.004-0.004c-0.116-0.137-0.279-0.231-0.519-0.238 c-0.202,0.005-0.391,0.097-0.512,0.259l-1.818,2.353c-0.164-0.058-0.339-0.095-0.523-0.095H3.528c-0.184,0-0.358,0.038-0.523,0.095 L1.187,0.41c-0.121-0.162-0.31-0.253-0.512-0.259c-0.24,0.006-0.403,0.1-0.519,0.238c0.001,0.001,0.002,0.003,0.004,0.004 C0.157,0.395,0.155,0.397,0.153,0.399C0.153,0.398,0.152,0.397,0.151,0.396C0.085,0.474-0.146,0.822,0.139,1.22l1.909,2.471 C1.981,3.867,1.94,4.057,1.94,4.257v3.707c0,0.877,0.711,1.589,1.589,1.589h16.944c0.877,0,1.589-0.711,1.589-1.589V4.257 c0-0.2-0.041-0.39-0.109-0.566l1.909-2.471C24.146,0.822,23.915,0.474,23.849,0.396z M6.904,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787s1.787,0.8,1.787,1.787S7.891,8.228,6.904,8.228z M17.229,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787c0.987,0,1.787,0.8,1.787,1.787S18.216,8.228,17.229,8.228z"/></svg>
+          <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.472,10.081H3.528c-0.877,0-1.589,0.711-1.589,1.589v10.59c0,0.877,0.711,1.589,1.589,1.589h16.944 c0.877,0,1.589-0.711,1.589-1.589V11.67C22.061,10.792,21.349,10.081,20.472,10.081z M12,22.525c-3.066,0-5.56-2.494-5.56-5.56 s2.494-5.56,5.56-5.56c3.066,0,5.56,2.494,5.56,5.56S15.066,22.525,12,22.525z M12,12.411c-2.511,0-4.554,2.043-4.554,4.554 S9.489,21.519,12,21.519s4.554-2.043,4.554-4.554S14.511,12.411,12,12.411z M12,20.274c-1.563,0-2.881-1.103-3.221-2.568h1.67 c0.275,0.581,0.859,0.979,1.551,0.979c0.96,0,1.721-0.761,1.721-1.721c0-0.96-0.761-1.721-1.721-1.721 c-0.649,0-1.2,0.352-1.493,0.874H8.805c0.378-1.412,1.669-2.462,3.195-2.462c1.818,0,3.309,1.491,3.309,3.309 C15.309,18.783,13.818,20.274,12,20.274z M23.849,0.396c-0.001,0.001-0.002,0.002-0.002,0.003 c-0.002-0.002-0.004-0.003-0.006-0.005c0.001-0.001,0.002-0.003,0.004-0.004c-0.116-0.137-0.279-0.231-0.519-0.238 c-0.202,0.005-0.391,0.097-0.512,0.259l-1.818,2.353c-0.164-0.058-0.339-0.095-0.523-0.095H3.528c-0.184,0-0.358,0.038-0.523,0.095 L1.187,0.41c-0.121-0.162-0.31-0.253-0.512-0.259c-0.24,0.006-0.403,0.1-0.519,0.238c0.001,0.001,0.002,0.003,0.004,0.004 C0.157,0.395,0.155,0.397,0.153,0.399C0.153,0.398,0.152,0.397,0.151,0.396C0.085,0.474-0.146,0.822,0.139,1.22l1.909,2.471 C1.981,3.867,1.94,4.057,1.94,4.257v3.707c0,0.877,0.711,1.589,1.589,1.589h16.944c0.877,0,1.589-0.711,1.589-1.589V4.257 c0-0.2-0.041-0.39-0.109-0.566l1.909-2.471C24.146,0.822,23.915,0.474,23.849,0.396z M6.904,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787s1.787,0.8,1.787,1.787S7.891,8.228,6.904,8.228z M17.229,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787c0.987,0,1.787,0.8,1.787,1.787S18.216,8.228,17.229,8.228z"/></svg>
         </button>
 
         <a href="https://t.me/MoltenGram" target="_blank" rel="noopener" class="m3-squishy-btn is-tertiary ripple-btn" title="Канал MoltenGram в Telegram" aria-label="Канал в Telegram">
-          <svg class="w-[22px] h-[22px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
         </a>
       </div>
 
-      <div id="latestDownloadsNote" class="mt-4 hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
+      <div id="latestDownloadsNote" class="reveal delay-3 mt-5 hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
         <span class="material-symbols-rounded text-[16px] text-[var(--primary)]">download_done</span>
         <span id="latestDownloadsText"></span>
       </div><!-- class="mt-4 hidden items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-container-low)] text-xs text-[var(--on-surface-variant)] font-semibold">
@@ -1630,7 +1723,7 @@
     </section>
 
     <!-- Material 3 Multi-browse Carousel (App Icons) -->
-    <section id="m3-appicons-carousel-section" aria-label="Иконки приложения MoltenGram">
+    <section id="m3-appicons-carousel-section" class="reveal delay-2" aria-label="Иконки приложения MoltenGram">
       <div class="flex items-center justify-between mb-3 px-1">
         <div class="flex items-center gap-2">
           <span class="material-symbols-rounded text-[20px] text-[var(--primary)]">apps</span>
@@ -1645,7 +1738,7 @@
     </section>
 
     <!-- Settings Deep-Link Catalog -->
-    <section id="settings-catalog">
+    <section id="settings-catalog" class="reveal delay-3">
       <div class="flex items-center justify-between mb-3 px-1">
         <div class="flex items-center gap-2">
           <span class="material-symbols-rounded text-[20px] text-[var(--primary)]">tune</span>
@@ -2039,9 +2132,12 @@
     })();
 
     (function initTopBarScroll() {
-      const bar = document.getElementById('topAppBar');
-      if (!bar) return;
-      const onScroll = () => {};
+      const docks = document.querySelectorAll('.m3-top-dock');
+      if (!docks.length) return;
+      const onScroll = () => {
+        const isScrolled = window.scrollY > 12;
+        docks.forEach(d => d.classList.toggle('scrolled', isScrolled));
+      };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     })();
@@ -2084,6 +2180,11 @@
       themeToggleBtn.addEventListener('click', () => {
         const current = htmlEl.getAttribute('data-theme');
         applyTheme(current === 'dark' ? 'light' : 'dark');
+        if (themeIcon) {
+          themeIcon.classList.remove('theme-spin');
+          void themeIcon.offsetWidth;
+          themeIcon.classList.add('theme-spin');
+        }
       });
     }
 
@@ -2767,17 +2868,25 @@
         }
 
         const isCollapsible = !q && activeCategory === 'all' && filtered.length > DEFAULT_LIMIT;
-        const visible = (isCollapsible && !isExpanded) ? filtered.slice(0, DEFAULT_LIMIT) : filtered;
-
-        listContainer.innerHTML = visible
-          .map((item, idx) => renderItemHtml(item, idx === 0, idx === visible.length - 1))
-          .join('');
 
         if (isCollapsible) {
+          const primaryItems = filtered.slice(0, DEFAULT_LIMIT);
+          const extraItems = filtered.slice(DEFAULT_LIMIT);
+          listContainer.innerHTML = `
+            ${primaryItems.map((item, idx) => renderItemHtml(item, idx === 0, !isExpanded && idx === primaryItems.length - 1)).join('')}
+            <div class="settings-accordion ${isExpanded ? 'is-expanded' : ''}" id="settingsAccordion">
+              <div class="settings-accordion-inner">
+                ${extraItems.map((item, idx) => renderItemHtml(item, false, idx === extraItems.length - 1)).join('')}
+              </div>
+            </div>
+          `;
           expandWrap.classList.remove('hidden');
           expandBtn.classList.toggle('expand-active', isExpanded);
           expandText.textContent = isExpanded ? 'Свернуть список' : `Показать все настройки (${filtered.length})`;
         } else {
+          listContainer.innerHTML = filtered
+            .map((item, idx) => renderItemHtml(item, idx === 0, idx === filtered.length - 1))
+            .join('');
           expandWrap.classList.add('hidden');
         }
       }
@@ -2810,12 +2919,21 @@
 
       expandBtn.addEventListener('click', () => {
         isExpanded = !isExpanded;
-        renderCatalog();
-        if (!isExpanded) {
-          const catalog = document.getElementById('settings-catalog');
-          if (catalog && catalog.getBoundingClientRect().top < 0) {
-            catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const accordion = document.getElementById('settingsAccordion');
+        if (accordion) {
+          accordion.classList.toggle('is-expanded', isExpanded);
+          expandBtn.classList.toggle('expand-active', isExpanded);
+          expandText.textContent = isExpanded ? 'Свернуть список' : `Показать все настройки (${CLIENT_SETTINGS.length})`;
+          const lastPrimary = listContainer.children[DEFAULT_LIMIT - 1];
+          if (lastPrimary) lastPrimary.classList.toggle('is-last', !isExpanded);
+          if (!isExpanded) {
+            const catalog = document.getElementById('settings-catalog');
+            if (catalog && catalog.getBoundingClientRect().top < 0) {
+              catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
+        } else {
+          renderCatalog();
         }
       });
 
@@ -2829,6 +2947,12 @@
             window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           }
           searchInput.focus({ preventScroll: true });
+          const sb = document.querySelector('#settings-catalog .m3-search-bar');
+          if (sb) {
+            sb.classList.remove('search-pulse');
+            void sb.offsetWidth;
+            sb.classList.add('search-pulse');
+          }
         });
       }
 
@@ -2840,8 +2964,7 @@
     // -------------------------------------------------------------
     const fdroidModal = document.getElementById('fdroidModal');
     const fdroidSheet = document.getElementById('fdroidSheet');
-    const archiveModal = document.getElementById('archiveModal');
-    const archiveSheet = document.getElementById('archiveSheet');
+
 
     function openFdroidModal() {
       fdroidSheet.style.transform = '';
@@ -2889,8 +3012,10 @@
     }
 
     bindSheetSwipe('fdroidDragZone', fdroidModal, fdroidSheet, closeFdroidModal);
-    bindSheetSwipe('archiveDragZone', archiveModal, archiveSheet, closeArchiveModal);
+    bindSheetSwipe('archiveDragZone', document.getElementById('archiveModal'), document.getElementById('archiveSheet'), closeArchiveModal);
 
+    const archiveModal = document.getElementById('archiveModal');
+    const archiveSheet = document.getElementById('archiveSheet');
     let archiveCurrentTab = 'release';
     let archiveLoaded = false;
     let archiveData = { release: [], beta: [], canary: [] };
@@ -2899,60 +3024,89 @@
 
     function getGithubReleases() {
       if (!sharedReleasesPromise) {
-        sharedReleasesPromise = fetch('https://api.github.com/repos/AltSquad/MoltenGram/releases?per_page=40')
-          .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-          .catch(err => { sharedReleasesPromise = null; throw err; });
+        sharedReleasesPromise = fetch('/api/releases')
+          .then(res => {
+            if (!res.ok) throw new Error('API HTTP ' + res.status);
+            return res.json();
+          })
+          .catch(() => fetch('https://api.github.com/repos/AltSquad/MoltenGram/releases?per_page=40')
+            .then(res => {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            }))
+          .catch(err => {
+            sharedReleasesPromise = null;
+            throw err;
+          });
       }
       return sharedReleasesPromise;
     }
 
     function getDesktopReleases() {
       if (!sharedDesktopReleasesPromise) {
-        sharedDesktopReleasesPromise = fetch('https://api.github.com/repos/AltSquad/MoltenGram-Desktop/releases?per_page=20')
-          .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-          .catch(err => { sharedDesktopReleasesPromise = null; throw err; });
+        sharedDesktopReleasesPromise = fetch('/api/releases?repo=desktop')
+          .then(res => {
+            if (!res.ok) throw new Error('API HTTP ' + res.status);
+            return res.json();
+          })
+          .catch(() => fetch('https://api.github.com/repos/AltSquad/MoltenGram-Desktop/releases?per_page=20')
+            .then(res => {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            }))
+          .catch(err => {
+            sharedDesktopReleasesPromise = null;
+            throw err;
+          });
       }
       return sharedDesktopReleasesPromise;
     }
 
     function openArchiveModal() {
       archiveSheet.style.transform = '';
+      archiveModal.style.backgroundColor = '';
       archiveModal.classList.add('open');
       setTimeout(updateArchiveTabIndicator, 25);
-      if (!archiveLoaded) fetchArchiveReleases();
+      if (!archiveLoaded) {
+        fetchArchiveReleases();
+      }
     }
 
     function closeArchiveModal() {
       archiveSheet.classList.remove('dragging');
       archiveSheet.style.transform = '';
+      archiveModal.style.backgroundColor = '';
       archiveModal.classList.remove('open');
     }
 
     window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        closeFdroidModal();
+      if (e.key === 'Escape' && archiveModal.classList.contains('open')) {
         closeArchiveModal();
       }
     });
 
-    function updateArchiveTabIndicator() {
-      const idx = ['release', 'beta', 'canary'].indexOf(archiveCurrentTab);
-      const indicator = document.getElementById('archiveTabIndicator');
-      if (!indicator || idx < 0) return;
-      if (idx === 0) indicator.style.transform = 'translateX(0)';
-      else if (idx === 1) indicator.style.transform = 'translateX(calc(100% + 4px))';
-      else indicator.style.transform = 'translateX(calc(200% + 8px))';
+
+    const archiveSearchInputEl = document.getElementById('archiveSearchInput');
+    if (archiveSearchInputEl) {
+      archiveSearchInputEl.addEventListener('input', () => {
+        document.getElementById('archiveSearchClear')?.classList.toggle('hidden', !archiveSearchInputEl.value);
+        renderArchiveTab();
+      });
     }
 
-    function switchArchiveTab(tab) {
-      if (archiveCurrentTab === tab) return;
-      archiveCurrentTab = tab;
-      ['release', 'beta', 'canary'].forEach(t => {
-        const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
-        if (btn) btn.classList.toggle('active', t === tab);
-      });
-      updateArchiveTabIndicator();
-      renderArchiveTab();
+    function updateArchiveTabIndicator() {
+      const tabs = ['release', 'beta', 'canary'];
+      const idx = tabs.indexOf(archiveCurrentTab);
+      const indicator = document.getElementById('archiveTabIndicator');
+      if (indicator && idx >= 0) {
+        if (idx === 0) {
+          indicator.style.transform = 'translateX(0)';
+        } else if (idx === 1) {
+          indicator.style.transform = 'translateX(calc(100% + 4px))';
+        } else {
+          indicator.style.transform = 'translateX(calc(200% + 8px))';
+        }
+      }
     }
 
     function clearArchiveSearch() {
@@ -2964,143 +3118,330 @@
       }
     }
 
-    const archiveSearchInput = document.getElementById('archiveSearchInput');
-    if (archiveSearchInput) {
-      archiveSearchInput.addEventListener('input', () => {
-        document.getElementById('archiveSearchClear')?.classList.toggle('hidden', !archiveSearchInput.value);
-        renderArchiveTab();
-      });
-    }
-
     function copyCommitHash(e, hash) {
       if (e) e.stopPropagation();
-      if (hash) copyText(hash, `Коммит ${hash} скопирован`);
+      if (!hash) return;
+      navigator.clipboard.writeText(hash).then(() => {
+        showToast('Коммит ' + hash + ' скопирован');
+      }).catch(() => {
+        showToast('Коммит: ' + hash);
+      });
     }
 
     function copyDirectLink(e, channel) {
       if (e) e.stopPropagation();
-      copyText(`https://www.moltenstar.space/download/${channel}`, `Ссылка /download/${channel} скопирована`);
+      const origin = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : 'https://www.moltenstar.space';
+      const url = `${origin}/download/${channel}`;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Прямая ссылка скопирована: /download/' + channel);
+      }).catch(() => {
+        showToast(url);
+      });
     }
 
     async function fetchArchiveReleases() {
       const listEl = document.getElementById('archiveList');
       try {
         archiveData = { release: [], beta: [], canary: [] };
+
         if (currentOs !== 'android') {
           const rawDesktop = await getDesktopReleases();
           const macArch = currentOs === 'macos' ? detectMacArch() : 'x64';
           (Array.isArray(rawDesktop) ? rawDesktop : []).forEach(r => {
             const tag = (r.tag_name || '').toLowerCase();
+            const name = r.name || r.tag_name || '';
             const osAssets = (r.assets || []).filter(a => a.browser_download_url && classifyDesktopAsset(a.name, currentOs, macArch) > 0);
             if (!osAssets.length) return;
-            osAssets.sort((a, b) => classifyDesktopAsset(b.name, currentOs, macArch) - classifyDesktopAsset(a.name, currentOs, macArch));
+            osAssets.sort((a, b) => {
+              const pa = classifyDesktopAsset(a.name, currentOs, macArch);
+              const pb = classifyDesktopAsset(b.name, currentOs, macArch);
+              if (pb !== pa) return pb - pa;
+              return new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
+            });
             const mainAsset = osAssets[0];
+            const osDownloads = osAssets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+            const verMatch = mainAsset.name.match(/(\d+\.\d+\.\d+)/);
+            const verStr = verMatch ? verMatch[1] : (r.tag_name || 'Desktop');
             const entry = {
-              version: r.tag_name || mainAsset.name,
+              version: tag === 'canary' ? `Canary ${verStr}` : (r.tag_name || verStr),
+              name,
+              subtitle: `${OS_META[currentOs].label} • ${mainAsset.name}`,
               commit: (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '',
-              date: (mainAsset.updated_at || r.published_at) ? new Date(mainAsset.updated_at || r.published_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
-              size: mainAsset.size ? (mainAsset.size / 1048576).toFixed(1) + ' МБ' : '',
-              downloads: osAssets.reduce((s, a) => s + (a.download_count || 0), 0),
+              date: (mainAsset.updated_at || r.published_at || r.created_at)
+                ? new Date(mainAsset.updated_at || r.published_at || r.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })
+                : '',
+              size: mainAsset.size ? (mainAsset.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+              downloads: osDownloads,
+              timestamp: new Date(mainAsset.updated_at || mainAsset.created_at || r.published_at || r.created_at || 0).getTime(),
               downloadUrl: mainAsset.browser_download_url,
-              releaseUrl: r.html_url
+              releaseUrl: r.html_url,
+              isPre: tag === 'canary' || tag.includes('beta') || Boolean(r.prerelease),
+              body: r.body || ''
             };
             if (tag === 'canary') archiveData.canary.push(entry);
             else if (tag.includes('beta') || r.prerelease) archiveData.beta.push(entry);
             else archiveData.release.push(entry);
           });
-        } else {
-          const raw = await getGithubReleases();
-          (Array.isArray(raw) ? raw : []).forEach(r => {
-            const tag = (r.tag_name || '').toLowerCase();
-            const apks = (r.assets || []).filter(a => a.name && a.name.endsWith('.apk'));
-            apks.sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
 
-            if (tag === 'canary') {
-              apks.forEach(apk => {
-                const m = apk.name.match(/v?\d+\.\d+\.\d+-(?:([a-f0-9]{7})\.)?(\d+)/i) || [];
-                archiveData.canary.push({
-                  version: 'Canary ' + (m[2] ? `#${m[2]}` : (m[1] || apk.name.replace('.apk', ''))),
-                  commit: m[1] || '',
-                  date: apk.updated_at ? new Date(apk.updated_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
-                  size: apk.size ? (apk.size / 1048576).toFixed(1) + ' МБ' : '',
-                  downloads: apk.download_count || 0,
-                  downloadUrl: apk.browser_download_url,
-                  releaseUrl: r.html_url
-                });
-              });
-            } else {
-              const mainApk = apks[0];
-              const entry = {
-                version: r.tag_name,
-                commit: (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '',
-                date: r.created_at ? new Date(r.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
-                size: mainApk && mainApk.size ? (mainApk.size / 1048576).toFixed(1) + ' МБ' : '',
-                downloads: apks.reduce((s, a) => s + (a.download_count || 0), 0),
-                downloadUrl: mainApk ? mainApk.browser_download_url : r.html_url,
-                releaseUrl: r.html_url
-              };
-              if (tag.includes('beta') || r.prerelease) archiveData.beta.push(entry);
-              else archiveData.release.push(entry);
-            }
-          });
+          document.getElementById('releaseCount').textContent = `(${archiveData.release.length})`;
+          document.getElementById('betaCount').textContent = `(${archiveData.beta.length})`;
+          document.getElementById('canaryCount').textContent = `(${archiveData.canary.length})`;
+
+          const allArchiveItems = [...archiveData.release, ...archiveData.beta, ...archiveData.canary];
+          window.latestArchiveItem = allArchiveItems.reduce((best, cur) =>
+            (!best || (cur.timestamp || 0) > (best.timestamp || 0)) ? cur : best, null);
+
+          if (!archiveData[archiveCurrentTab].length) {
+            if (archiveData.release.length) archiveCurrentTab = 'release';
+            else if (archiveData.beta.length) archiveCurrentTab = 'beta';
+            else if (archiveData.canary.length) archiveCurrentTab = 'canary';
+          }
+
+          archiveLoaded = true;
+          renderArchiveTab();
+          updateArchiveTabIndicator();
+          return;
         }
 
-        document.getElementById('releaseCount').textContent = archiveData.release.length || '';
-        document.getElementById('betaCount').textContent = archiveData.beta.length || '';
-        document.getElementById('canaryCount').textContent = archiveData.canary.length || '';
+        const raw = await getGithubReleases();
+
+        raw.forEach(r => {
+          const tag = (r.tag_name || '').toLowerCase();
+          const name = r.name || r.tag_name || '';
+
+          if (tag === 'canary') {
+            const apks = (r.assets || []).filter(a => a.name && a.name.endsWith('.apk'));
+            apks.sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
+            apks.forEach(apk => {
+              const m = apk.name.match(/v?12\.\d+\.\d+-(?:([a-f0-9]{7})\.)?(\d+)/i) || [];
+              const commit = m[1] || '';
+              const buildNum = m[2] ? `#${m[2]}` : '';
+              archiveData.canary.push({
+                version: 'Canary ' + (buildNum || commit || apk.name.replace('.apk', '')),
+                subtitle: commit ? `Коммит ${commit}` : 'Nightly тест-билд',
+                commit: commit,
+                buildNum: buildNum,
+                date: apk.updated_at ? new Date(apk.updated_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
+                size: apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+                downloads: typeof apk.download_count === 'number' ? apk.download_count : 0,
+                timestamp: new Date(apk.updated_at || apk.created_at || 0).getTime(),
+                downloadUrl: apk.browser_download_url,
+                releaseUrl: r.html_url,
+                isPre: true
+              });
+            });
+          } else if (tag.includes('beta') || r.prerelease) {
+            const apks = (r.assets || []).filter(a => a.name && a.name.endsWith('.apk'));
+            apks.sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
+            const mainApk = apks[0];
+            const relDownloads = apks.reduce((sum, a) => sum + (a.download_count || 0), 0);
+            archiveData.beta.push({
+              version: r.tag_name,
+              name: name,
+              subtitle: name.includes('«') ? name.split('—')[1] || name.split('«')[1]?.replace('»', '') || '' : 'Бета-версия',
+              commit: (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '',
+              date: r.created_at ? new Date(r.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
+              size: mainApk && mainApk.size ? (mainApk.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+              downloads: relDownloads,
+              timestamp: new Date((mainApk && (mainApk.updated_at || mainApk.created_at)) || r.published_at || r.created_at || 0).getTime(),
+              downloadUrl: mainApk ? mainApk.browser_download_url : (r.html_url || ''),
+              releaseUrl: r.html_url,
+              isPre: true,
+              body: r.body || ''
+            });
+          } else {
+            const apks = (r.assets || []).filter(a => a.name && a.name.endsWith('.apk'));
+            apks.sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
+            const mainApk = apks[0];
+            const relDownloads = apks.reduce((sum, a) => sum + (a.download_count || 0), 0);
+            archiveData.release.push({
+              version: r.tag_name,
+              name: name,
+              subtitle: name.includes('—') ? name.split('—')[1] : (name.includes('–') ? name.split('–')[1] : 'Стабильный релиз'),
+              commit: (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '',
+              date: r.created_at ? new Date(r.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
+              size: mainApk && mainApk.size ? (mainApk.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+              downloads: relDownloads,
+              timestamp: new Date((mainApk && (mainApk.updated_at || mainApk.created_at)) || r.published_at || r.created_at || 0).getTime(),
+              downloadUrl: mainApk ? mainApk.browser_download_url : (r.html_url || ''),
+              releaseUrl: r.html_url,
+              isPre: false,
+              body: r.body || ''
+            });
+          }
+        });
+
+        document.getElementById('releaseCount').textContent = `(${archiveData.release.length})`;
+        document.getElementById('betaCount').textContent = `(${archiveData.beta.length})`;
+        document.getElementById('canaryCount').textContent = `(${archiveData.canary.length})`;
+
+        const allArchiveItems = [...archiveData.release, ...archiveData.beta, ...archiveData.canary];
+        window.latestArchiveItem = allArchiveItems.reduce((best, cur) =>
+          (!best || (cur.timestamp || 0) > (best.timestamp || 0)) ? cur : best, null);
+
         archiveLoaded = true;
         renderArchiveTab();
+        updateArchiveTabIndicator();
       } catch (err) {
         listEl.innerHTML = `
-          <div class="py-10 text-center text-xs text-[var(--outline)] flex flex-col items-center gap-3">
-            <span class="material-symbols-rounded text-2xl">cloud_off</span>
+          <div class="py-10 text-center text-xs text-[var(--text-muted)] flex flex-col items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[var(--surface-container-high)] flex items-center justify-center text-[var(--text-sub)]">
+              <span class="material-symbols-rounded text-2xl">cloud_off</span>
+            </div>
             <span>Не удалось загрузить архив версий.</span>
-            <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="m3-chip active no-underline">Открыть на GitHub</a>
+            <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="m3-btn m3-btn-tonal !py-2 !px-4 text-xs inline-flex items-center gap-1.5 shadow-sm">
+              <span>Открыть на GitHub</span>
+              <span class="material-symbols-rounded text-[14px]">north_east</span>
+            </a>
           </div>
         `;
+      }
+    }
+
+    function switchArchiveTab(tab) {
+      if (archiveCurrentTab === tab) return;
+      archiveCurrentTab = tab;
+      const tabs = ['release', 'beta', 'canary'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (btn) {
+          btn.classList.toggle('active', t === tab);
+        }
+      });
+      updateArchiveTabIndicator();
+
+      const listEl = document.getElementById('archiveList');
+      if (listEl) {
+        listEl.style.transition = 'opacity 0.16s ease, transform 0.16s ease';
+        listEl.style.opacity = '0';
+        listEl.style.transform = 'translateY(6px)';
+        setTimeout(() => {
+          renderArchiveTab();
+          listEl.scrollTop = 0;
+          listEl.style.opacity = '1';
+          listEl.style.transform = 'translateY(0)';
+        }, 150);
       }
     }
 
     function renderArchiveTab() {
       const listEl = document.getElementById('archiveList');
       if (!listEl) return;
-      const q = (archiveSearchInput?.value || '').trim().toLowerCase();
-      const items = (archiveData[archiveCurrentTab] || []).filter(i =>
-        !q ||
-        (i.version || '').toLowerCase().includes(q) ||
-        (i.commit || '').toLowerCase().includes(q) ||
-        (i.date || '').toLowerCase().includes(q)
-      );
+      const allItems = archiveData[archiveCurrentTab] || [];
+      const searchInput = document.getElementById('archiveSearchInput');
+      const q = (searchInput?.value || '').trim().toLowerCase();
+
+      const items = q ? allItems.filter(item => {
+        return (item.version || '').toLowerCase().includes(q) ||
+               (item.subtitle || '').toLowerCase().includes(q) ||
+               (item.commit || '').toLowerCase().includes(q) ||
+               (item.date || '').toLowerCase().includes(q);
+      }) : allItems;
 
       if (!items.length) {
-        listEl.innerHTML = `<div class="py-10 text-center text-xs text-[var(--outline)]">Сборок не найдено</div>`;
+        listEl.innerHTML = `
+          <div class="py-12 text-center text-xs text-[var(--text-muted)] flex flex-col items-center justify-center gap-2">
+            <span class="material-symbols-rounded text-3xl text-[var(--text-sub)] opacity-60">search_off</span>
+            <span>${q ? 'По запросу «' + q + '» ничего не найдено' : 'В этом разделе пока нет сборок.'}</span>
+          </div>
+        `;
         return;
       }
 
-      listEl.innerHTML = items.map((item, idx) => `
-        <div class="archive-card ${idx === 0 && !q ? 'is-latest' : ''}">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 flex-wrap mb-1">
-              <span class="font-bold text-sm text-[var(--on-surface)]">${item.version}</span>
-              ${idx === 0 && !q ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--tertiary-container)] text-[var(--on-tertiary-container)]">Свежая</span>` : ''}
-              ${item.commit ? `<button type="button" class="archive-commit-chip" onclick="copyCommitHash(event, '${item.commit}')"><span class="material-symbols-rounded text-[12px]">commit</span>${item.commit}</button>` : ''}
+      listEl.innerHTML = items.map((item, idx) => {
+        const isLatest = !q && item === window.latestArchiveItem;
+        const isCanary = archiveCurrentTab === 'canary';
+        const isBeta = archiveCurrentTab === 'beta';
+        
+        let iconBg, iconColor, iconName;
+        if (isCanary) {
+          iconBg = 'bg-[var(--surface-container-high)]';
+          iconColor = 'text-[var(--text)]';
+          iconName = 'bolt';
+        } else if (isBeta) {
+          iconBg = 'bg-[var(--surface-container-high)]';
+          iconColor = 'text-[var(--text)]';
+          iconName = 'science';
+        } else {
+          iconBg = 'bg-[var(--secondary-container)]';
+          iconColor = 'text-[var(--on-secondary-container)]';
+          iconName = 'verified';
+        }
+
+        const staggerDelay = Math.min(idx, 14);
+
+        return `
+          <div class="archive-card ${isLatest ? 'is-latest' : ''}" style="--stagger: ${staggerDelay};">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-10 h-10 rounded-[28%] ${iconBg} ${iconColor} flex items-center justify-center shrink-0">
+                <span class="material-symbols-rounded text-[20px]">${iconName}</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap mb-0.5">
+                  <span class="font-bold text-sm text-[var(--text)] leading-tight tracking-tight">${item.version}</span>
+                  ${isLatest ? `
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--primary-container)] text-[var(--on-primary-container)]">
+                      Свежая
+                    </span>
+                  ` : ''}
+                  ${item.commit ? `
+                    <button type="button" class="archive-commit-chip" onclick="copyCommitHash(event, '${item.commit}')" title="Нажмите, чтобы скопировать хеш коммита">
+                      <span class="material-symbols-rounded text-[12px]">commit</span>
+                      <span>${item.commit}</span>
+                    </button>
+                  ` : ''}
+                </div>
+                ${item.subtitle && !item.commit ? `
+                  <div class="text-[11.5px] font-medium text-[var(--text-sub)] truncate max-w-[260px] mb-0.5">${item.subtitle}</div>
+                ` : ''}
+                <div class="flex items-center gap-2 text-[11px] text-[var(--text-muted)] font-medium">
+                  ${item.date ? `
+                    <span class="flex items-center gap-1">
+                      <span class="material-symbols-rounded text-[13px] opacity-70">calendar_today</span>
+                      <span>${item.date}</span>
+                    </span>
+                  ` : ''}
+                  ${item.date && item.size ? `<span class="opacity-40">•</span>` : ''}
+                  ${item.size ? `
+                    <span class="flex items-center gap-1 font-mono">
+                      <span class="material-symbols-rounded text-[13px] opacity-70">straighten</span>
+                      <span>${item.size}</span>
+                    </span>
+                  ` : ''}
+                  ${typeof item.downloads === 'number' ? `
+                    ${(item.date || item.size) ? `<span class="opacity-40">•</span>` : ''}
+                    <span class="flex items-center gap-1" title="Скачиваний на GitHub">
+                      <span class="material-symbols-rounded text-[13px] opacity-70">download</span>
+                      <span>${item.downloads.toLocaleString('ru-RU')}</span>
+                    </span>
+                  ` : ''}
+                </div>
+              </div>
             </div>
-            <div class="flex items-center gap-2 text-[11px] text-[var(--outline)]">
-              ${item.date ? `<span>${item.date}</span>` : ''}
-              ${item.size ? `<span>• ${item.size}</span>` : ''}
-              ${typeof item.downloads === 'number' ? `<span>• ${item.downloads.toLocaleString('ru-RU')} скач.</span>` : ''}
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${item.downloadUrl ? `
+                <a href="${item.downloadUrl}"
+                   class="archive-action-btn btn-download"
+                   title="Скачать APK (${item.size || 'Прямая ссылка'})">
+                  <span class="material-symbols-rounded text-[18px]">download</span>
+                </a>
+              ` : ''}
+              ${item.releaseUrl ? `
+                <a href="${item.releaseUrl}" target="_blank" rel="noopener"
+                   class="archive-action-btn btn-github"
+                   title="Открыть на GitHub Releases">
+                  <span class="material-symbols-rounded text-[18px]">open_in_new</span>
+                </a>
+              ` : ''}
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${item.downloadUrl ? `<a href="${item.downloadUrl}" class="archive-action-btn btn-download" title="Скачать"><span class="material-symbols-rounded text-[18px]">download</span></a>` : ''}
-            ${item.releaseUrl ? `<a href="${item.releaseUrl}" target="_blank" rel="noopener" class="archive-action-btn btn-github" title="GitHub"><span class="material-symbols-rounded text-[18px]">open_in_new</span></a>` : ''}
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // -------------------------------------------------------------
-    // 7. OS Detection & Channel-aware Latest Release Resolver
+    // 7. OS Detection & Channel-aware Latest Release Resolver (Original)
     // -------------------------------------------------------------
     const activeChannel = (() => {
       const host = (window.location.hostname || '').toLowerCase();
@@ -3109,7 +3450,27 @@
       if (q === 'canary' || host.startsWith('canary.')) return 'canary';
       return 'release';
     })();
-    htmlEl.setAttribute('data-channel', activeChannel);
+    document.documentElement.setAttribute('data-channel', activeChannel);
+
+    function detectLocalOs() {
+      const pathOs = (window.location.pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+      if (pathOs === 'android' || pathOs === 'windows' || pathOs === 'macos' || pathOs === 'linux') {
+        return pathOs;
+      }
+      const qOs = (new URLSearchParams(window.location.search).get('os') || '').toLowerCase();
+      if (qOs === 'android' || qOs === 'windows' || qOs === 'macos' || qOs === 'linux') {
+        return qOs;
+      }
+      const uaDataPlat = (navigator.userAgentData && navigator.userAgentData.platform || '').toLowerCase();
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const plat = (navigator.platform || '').toLowerCase();
+      const combined = `${uaDataPlat} ${ua} ${plat}`;
+      if (combined.includes('android')) return 'android';
+      if (combined.includes('win')) return 'windows';
+      if (combined.includes('mac') || combined.includes('darwin')) return 'macos';
+      if (combined.includes('linux') || combined.includes('x11')) return 'linux';
+      return 'android';
+    }
 
     function detectMacArch() {
       try {
@@ -3129,51 +3490,79 @@
       android: {
         label: 'Android',
         req: 'Android 8.0+',
-        btnPrefix: 'Скачать',
+        btnPrefix: activeChannel === 'beta' ? 'Скачать Beta APK' : (activeChannel === 'canary' ? 'Скачать Canary APK' : 'Скачать APK'),
         repoUrl: activeChannel === 'beta'
           ? 'https://github.com/AltSquad/MoltenGram/tree/beta'
           : (activeChannel === 'canary' ? 'https://github.com/AltSquad/MoltenGram/tree/canary' : 'https://github.com/AltSquad/MoltenGram'),
-        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.5h17c0-1.88-1.3-3.65-2.9-5.02zM9 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>'
+        svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.5h17c0-1.88-1.3-3.65-2.9-5.02zM9 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>'
       },
       windows: {
         label: 'Windows',
         req: 'Windows 10/11 x64',
-        btnPrefix: 'Скачать',
+        btnPrefix: 'Скачать для Windows',
         repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
-        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M3 5.557L10.353 4.5v7.143H3V5.557zm8.248-1.186L21 3v8.643h-9.752V4.371zM3 12.557h7.353v7.07L3 18.571v-6.014zm8.248 0H21V21l-9.752-1.372v-7.071z"/></svg>'
+        svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M3 5.557L10.353 4.5v7.143H3V5.557zm8.248-1.186L21 3v8.643h-9.752V4.371zM3 12.557h7.353v7.07L3 18.571v-6.014zm8.248 0H21V21l-9.752-1.372v-7.071z"/></svg>'
       },
       macos: {
         label: 'macOS',
         req: 'macOS 12+',
-        btnPrefix: 'Скачать',
+        btnPrefix: 'Скачать для macOS',
         repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
-        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg>'
+        svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg>'
       },
       linux: {
         label: 'Linux',
         req: 'Linux x64',
-        btnPrefix: 'Скачать',
+        btnPrefix: 'Скачать для Linux',
         repoUrl: 'https://github.com/AltSquad/MoltenGram-Desktop',
-        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12 2a4.5 4.5 0 0 0-4.5 4.5v1.6c-.95.98-1.5 2.46-1.5 4.15 0 2.05.78 3.9 2 5.05-.65.45-1.1.95-1.1 1.45 0 .7 1.15 1.25 2.55 1.25.95 0 1.78-.25 2.22-.63.11.02.22.03.33.03s.22-.01.33-.03c.44.38 1.27.63 2.22.63 1.4 0 2.55-.55 2.55-1.25 0-.5-.45-1-1.1-1.45 1.22-1.15 2-3 2-5.05 0-1.69-.55-3.17-1.5-4.15V6.5A4.5 4.5 0 0 0 12 2z"/></svg>'
+        svg: '<svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true"><path d="M12 2a4.5 4.5 0 0 0-4.5 4.5v1.6c-.95.98-1.5 2.46-1.5 4.15 0 2.05.78 3.9 2 5.05-.65.45-1.1.95-1.1 1.45 0 .7 1.15 1.25 2.55 1.25.95 0 1.78-.25 2.22-.63.11.02.22.03.33.03s.22-.01.33-.03c.44.38 1.27.63 2.22.63 1.4 0 2.55-.55 2.55-1.25 0-.5-.45-1-1.1-1.45 1.22-1.15 2-3 2-5.05 0-1.69-.55-3.17-1.5-4.15V6.5A4.5 4.5 0 0 0 12 2zm-1.6 4.8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.2 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zM12 10.6c-.85 0-1.55-.42-1.55-.9 0-.35.7-.6 1.55-.6s1.55.25 1.55.6c0 .48-.7.9-1.55.9z"/></svg>'
       }
     };
 
     const OS_ORDER = ['android', 'windows', 'macos', 'linux'];
+    let currentOs = detectLocalOs();
 
-    function detectLocalOs() {
-      const pathOs = (window.location.pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
-      if (OS_ORDER.includes(pathOs)) return pathOs;
-      const qOs = (new URLSearchParams(window.location.search).get('os') || '').toLowerCase();
-      if (OS_ORDER.includes(qOs)) return qOs;
-      const ua = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || '').toLowerCase();
-      if (ua.includes('android')) return 'android';
-      if (ua.includes('win')) return 'windows';
-      if (ua.includes('mac') || ua.includes('darwin')) return 'macos';
-      if (ua.includes('linux')) return 'linux';
-      return 'android';
+    function renderHeaderOsBadge(os) {
+      const meta = OS_META[os] || OS_META.android;
+      const iconEl = document.getElementById('headerOsIcon');
+      const labelEl = document.getElementById('headerOsLabel');
+      const btnEl = document.getElementById('headerOsBtn');
+      if (iconEl) iconEl.innerHTML = meta.svg;
+      if (labelEl) labelEl.textContent = meta.label;
+      if (btnEl) btnEl.title = `Платформа: ${meta.label} (нажмите для смены)`;
     }
 
-    let currentOs = detectLocalOs();
+    function applyPlatformUiDefaults(os) {
+      const meta = OS_META[os] || OS_META.android;
+      const mainBtn = document.getElementById('mainApkBtn');
+
+      renderHeaderOsBadge(os);
+
+      const fdroidBtn = document.getElementById('fdroidBtn');
+      if (fdroidBtn) {
+        fdroidBtn.classList.toggle('hidden', os !== 'android');
+      }
+
+      document.querySelectorAll('a[href^="https://github.com/AltSquad/MoltenGram"]').forEach((a) => {
+        if (a.closest('header')) a.href = meta.repoUrl;
+      });
+
+      if (os === 'android') {
+        if (activeChannel === 'beta') {
+          document.title = 'MoltenGram Beta • Telegram с Material Design 3';
+          if (mainBtn) mainBtn.href = 'https://www.moltenstar.space/download/beta';
+        } else if (activeChannel === 'canary') {
+          document.title = 'MoltenGram Canary • Telegram с Material Design 3';
+          if (mainBtn) mainBtn.href = 'https://www.moltenstar.space/download/canary';
+        } else {
+          document.title = 'MoltenGram • Telegram с Material Design 3';
+          if (mainBtn) mainBtn.href = 'https://www.moltenstar.space/download';
+        }
+      } else {
+        document.title = `MoltenGram Desktop (${meta.label}) • Telegram в стиле Material 3`;
+        if (mainBtn) mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
+      }
+    }
 
     function classifyDesktopAsset(rawName, os, macArch) {
       const name = (rawName || '').toLowerCase();
@@ -3182,9 +3571,12 @@
         if (name.endsWith('.exe')) return 2;
         if (name.includes('windows') || name.includes('portable')) return 1;
       } else if (os === 'macos') {
-        if (name.includes(macArch) && name.endsWith('.dmg')) return 4;
-        if (name.endsWith('.dmg')) return 3;
-        if (name.includes('macos') && name.endsWith('.zip')) return 1;
+        if (name.includes('macos') || name.endsWith('.dmg')) {
+          if (name.includes(macArch) && name.endsWith('.dmg')) return 4;
+          if (name.endsWith('.dmg')) return 3;
+          if (name.includes(macArch) && name.endsWith('.zip')) return 2;
+          if (name.endsWith('.zip')) return 1;
+        }
       } else if (os === 'linux') {
         if (name.includes('linux') && name.endsWith('.tar.gz')) return 3;
         if (name.endsWith('.appimage')) return 2;
@@ -3193,95 +3585,222 @@
       return 0;
     }
 
-    function applyPlatformUiDefaults(os) {
-      const meta = OS_META[os] || OS_META.android;
-      document.getElementById('headerOsIcon').innerHTML = meta.svg;
-      document.getElementById('headerOsLabel').textContent = meta.label;
-      document.getElementById('mainApkBtnLabel').textContent = meta.btnPrefix;
-      document.getElementById('headerGithubLink').href = meta.repoUrl;
-      document.getElementById('fdroidBtn').classList.toggle('hidden', os !== 'android');
-
-      const mainBtn = document.getElementById('mainApkBtn');
-      const apkBtnVersion = document.getElementById('apkBtnVersion');
-      if (os === 'android') {
-        mainBtn.href = activeChannel === 'release'
-          ? 'https://www.moltenstar.space/download'
-          : `https://www.moltenstar.space/download/${activeChannel}`;
-        apkBtnVersion.textContent = '13.2.1';
-      } else {
-        mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
-        apkBtnVersion.textContent = meta.label;
-      }
-    }
-
     function cyclePlatformOverride() {
-      currentOs = OS_ORDER[(OS_ORDER.indexOf(currentOs) + 1) % OS_ORDER.length];
+      const idx = OS_ORDER.indexOf(currentOs);
+      currentOs = OS_ORDER[(idx + 1) % OS_ORDER.length];
       archiveLoaded = false;
+      try {
+        const nextPath = '/' + currentOs + (window.location.search || '') + (window.location.hash || '');
+        window.history.replaceState(null, '', nextPath);
+      } catch (e) {}
       applyPlatformUiDefaults(currentOs);
       resolveLatestBuildForOs(currentOs);
-      if (archiveModal.classList.contains('open')) fetchArchiveReleases();
+      if (archiveModal && archiveModal.classList.contains('open')) {
+        fetchArchiveReleases();
+      }
     }
 
     async function resolveLatestBuildForOs(os) {
       const mainBtn = document.getElementById('mainApkBtn');
-      const apkBtnVersion = document.getElementById('apkBtnVersion');
       const dlNote = document.getElementById('latestDownloadsNote');
       const dlText = document.getElementById('latestDownloadsText');
 
-      try {
-        if (os !== 'android') {
+      if (os !== 'android') {
+        try {
           const releases = await getDesktopReleases();
           const macArch = os === 'macos' ? detectMacArch() : 'x64';
-          const matches = [];
-          (Array.isArray(releases) ? releases : []).forEach(rel => {
-            (rel.assets || []).forEach(asset => {
-              const p = classifyDesktopAsset(asset.name, os, macArch);
-              if (p > 0 && asset.browser_download_url) {
-                matches.push({
-                  url: asset.browser_download_url,
-                  tag: rel.tag_name || 'Desktop',
-                  downloads: asset.download_count || 0,
-                  priority: p,
-                  ts: new Date(asset.updated_at || rel.published_at || 0).getTime()
-                });
-              }
+          const collectMatches = (channelFilter) => {
+            const list = [];
+            (Array.isArray(releases) ? releases : []).forEach(rel => {
+              const tag = (rel.tag_name || '').trim();
+              const tagLower = tag.toLowerCase();
+              if (channelFilter === 'canary' && tagLower !== 'canary') return;
+              if (channelFilter === 'beta' && (!rel.prerelease || tagLower === 'canary')) return;
+              if (channelFilter === 'release' && (rel.prerelease || tagLower === 'canary')) return;
+              const relAssets = Array.isArray(rel.assets) ? rel.assets : [];
+
+              const osDownloads = relAssets.reduce((sum, a) => (
+                classifyDesktopAsset(a.name, os, macArch) > 0 ? sum + (a.download_count || 0) : sum
+              ), 0);
+
+              relAssets.forEach(asset => {
+                if (!asset.browser_download_url) return;
+                const priority = classifyDesktopAsset(asset.name, os, macArch);
+                if (priority > 0) {
+                  list.push({
+                    name: asset.name,
+                    url: asset.browser_download_url,
+                    size: asset.size || 0,
+                    downloads: osDownloads,
+                    priority,
+                    timestamp: new Date(asset.updated_at || asset.created_at || rel.published_at || rel.created_at || 0).getTime(),
+                    tag,
+                    tagLower
+                  });
+                }
+              });
+            });
+            return list;
+          };
+
+          let matches = collectMatches(activeChannel);
+          if (matches.length === 0 && activeChannel === 'release') {
+            matches = collectMatches('beta');
+            if (matches.length === 0) matches = collectMatches('canary');
+          }
+
+          if (matches.length === 0) {
+            if (mainBtn) {
+              mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
+              mainBtn.title = 'Открыть релизы MoltenGram Desktop на GitHub';
+            }
+                if (dlNote) {
+              dlNote.classList.add('hidden');
+              dlNote.classList.remove('inline-flex');
+            }
+            return;
+          }
+
+          matches.sort((a, b) => {
+            const timeDiff = b.timestamp - a.timestamp;
+            if (Math.abs(timeDiff) > 60000) return timeDiff;
+            return b.priority - a.priority;
+          });
+
+          const best = matches[0];
+          if (mainBtn) {
+            mainBtn.href = best.url;
+            const sizeStr = best.size ? ` (${(best.size / (1024 * 1024)).toFixed(1)} МБ)` : '';
+            mainBtn.title = `Скачать для ${OS_META[os].label}: ${best.name}${sizeStr}`;
+          }
+          const verFromName = (best.name || '').match(/(\d+\.\d+\.\d+)/);
+          const cleanTag = best.tagLower === 'canary'
+            ? `Canary ${verFromName ? verFromName[1] : ''}`.trim()
+            : (best.tag || 'Desktop').replace(/^v/i, '');
+
+          if (dlNote && dlText && typeof best.downloads === 'number') {
+            const n = best.downloads;
+            const mod100 = n % 100;
+            const mod10 = n % 10;
+            const word = (mod100 >= 11 && mod100 <= 14) ? 'раз' : (mod10 >= 2 && mod10 <= 4 ? 'раза' : 'раз');
+            dlText.textContent = `${badgeLabel} • Последний апдейт скачали ${n.toLocaleString('ru-RU')} ${word}`;
+            dlNote.classList.remove('hidden');
+            dlNote.classList.add('inline-flex');
+          }
+        } catch (err) {
+          console.warn('Could not auto-fetch latest Desktop build:', err);
+        }
+        return;
+      }
+
+      try {
+        const releases = await getGithubReleases();
+        const allApkFiles = [];
+
+        releases.forEach(rel => {
+          const tag = (rel.tag_name || '').trim();
+          const tagLower = tag.toLowerCase();
+          if (activeChannel === 'canary' && tagLower !== 'canary') return;
+          if (activeChannel === 'beta' && (!rel.prerelease || tagLower === 'canary')) return;
+          if (activeChannel === 'release' && (rel.prerelease || tagLower === 'canary')) return;
+
+          const relApks = (rel.assets || []).filter(a => a.name && a.name.toLowerCase().endsWith('.apk') && a.browser_download_url);
+          const relDownloads = relApks.reduce((sum, a) => sum + (a.download_count || 0), 0);
+
+          relApks.forEach(apk => {
+            const timestamp = new Date(
+              apk.updated_at || apk.created_at || rel.published_at || rel.created_at || 0
+            ).getTime();
+
+            const canaryMatch = apk.name.match(/v?(\d+\.\d+\.\d+)(?:-(?:([a-f0-9]{7})\.)?(\d+))?/i);
+            const buildNum = canaryMatch && canaryMatch[3] ? parseInt(canaryMatch[3], 10) : 0;
+
+            let archPriority = 1;
+            const lowerName = apk.name.toLowerCase();
+            if (lowerName.includes('universal') || (!lowerName.includes('armeabi') && !lowerName.includes('x86'))) {
+              archPriority = 3;
+            } else if (lowerName.includes('arm64')) {
+              archPriority = 2;
+            }
+
+            allApkFiles.push({
+              name: apk.name,
+              url: apk.browser_download_url,
+              size: apk.size || 0,
+              downloads: tagLower === 'canary' ? (apk.download_count || 0) : relDownloads,
+              timestamp,
+              buildNum,
+              archPriority,
+              tag,
+              tagLower,
+              canaryMatch
             });
           });
-          if (!matches.length) return;
-          matches.sort((a, b) => (Math.abs(b.ts - a.ts) > 60000 ? b.ts - a.ts : b.priority - a.priority));
-          const best = matches[0];
-          mainBtn.href = best.url;
-          apkBtnVersion.textContent = best.tag.replace(/^v/i, '');
-          return;
+        });
+
+        if (allApkFiles.length === 0) return;
+
+        // Sort strictly by latest APK asset timestamp across all releases (stable, beta, canary)
+        allApkFiles.sort((a, b) => {
+          const timeDiff = b.timestamp - a.timestamp;
+          if (Math.abs(timeDiff) > 60000) return timeDiff;
+          if (b.buildNum !== a.buildNum) return b.buildNum - a.buildNum;
+          if (b.archPriority !== a.archPriority) return b.archPriority - a.archPriority;
+          return timeDiff;
+        });
+
+        const latest = allApkFiles[0];
+
+        if (mainBtn) {
+          mainBtn.href = latest.url;
+          const sizeStr = latest.size ? ` (${(latest.size / (1024 * 1024)).toFixed(1)} МБ)` : '';
+          mainBtn.title = `Скачать последний файл: ${latest.name}${sizeStr}`;
         }
 
-        const releases = await getGithubReleases();
-        const apks = [];
-        (Array.isArray(releases) ? releases : []).forEach(rel => {
-          const tagLower = (rel.tag_name || '').toLowerCase();
-          if (activeChannel === 'release' && (rel.prerelease || tagLower === 'canary')) return;
-          if (activeChannel === 'beta' && (!rel.prerelease || tagLower === 'canary')) return;
-          if (activeChannel === 'canary' && tagLower !== 'canary') return;
-          const relApks = (rel.assets || []).filter(a => a.name && a.name.endsWith('.apk') && a.browser_download_url);
-          const relDl = relApks.reduce((s, a) => s + (a.download_count || 0), 0);
-          relApks.forEach(a => apks.push({
-            url: a.browser_download_url,
-            tag: rel.tag_name || 'v13.2.1',
-            downloads: relDl,
-            ts: new Date(a.updated_at || rel.published_at || 0).getTime()
-          }));
-        });
-        if (!apks.length) return;
-        apks.sort((a, b) => b.ts - a.ts);
-        const latest = apks[0];
-        mainBtn.href = latest.url;
-        apkBtnVersion.textContent = latest.tag.replace(/^v/i, '');
-        if (latest.downloads > 0) {
-          dlText.textContent = `Последний апдейт скачали ${latest.downloads.toLocaleString('ru-RU')} раз`;
+        let badgeLabel = latest.tag || 'v12.10.6';
+        let btnLabel = (latest.tag || '12.10.6').replace(/^v/i, '');
+
+        if (latest.tagLower === 'canary') {
+          const m = latest.canaryMatch;
+          if (m && m[3]) {
+            badgeLabel = m[1] ? `v${m[1]} • Canary #${m[3]}` : `Canary #${m[3]}`;
+            btnLabel = `Canary #${m[3]}`;
+          } else if (m && m[2]) {
+            badgeLabel = `Canary (${m[2]})`;
+            btnLabel = m[2];
+          } else if (m && m[1]) {
+            badgeLabel = `v${m[1]} • Canary`;
+            btnLabel = `${m[1]}-canary`;
+          } else {
+            badgeLabel = 'Canary';
+            btnLabel = 'canary';
+          }
+        } else {
+          // Check if the APK filename specifies a newer version/beta tag than the release tag itself
+          const fileVerMatch = latest.name.match(/v?(\d+\.\d+\.\d+(?:-(?:beta|alpha|rc)[.-]?\d*)?)/i);
+          if (fileVerMatch && fileVerMatch[1]) {
+            const extractedVer = fileVerMatch[1];
+            const cleanTag = latest.tag.replace(/^v/i, '');
+            if (cleanTag && extractedVer.toLowerCase().startsWith(cleanTag.toLowerCase()) && extractedVer.length > cleanTag.length) {
+              badgeLabel = `v${extractedVer}`;
+              btnLabel = extractedVer;
+            }
+          }
+        }
+
+
+        if (dlNote && dlText && typeof latest.downloads === 'number') {
+          const n = latest.downloads;
+          const mod100 = n % 100;
+          const mod10 = n % 10;
+          const word = (mod100 >= 11 && mod100 <= 14) ? 'раз' : (mod10 >= 2 && mod10 <= 4 ? 'раза' : 'раз');
+          dlText.textContent = `${badgeLabel} • Последний апдейт скачали ${n.toLocaleString('ru-RU')} ${word}`;
           dlNote.classList.remove('hidden');
           dlNote.classList.add('inline-flex');
         }
-      } catch (e) {}
+      } catch (e) {
+        // Fallback silently to default link
+      }
     }
 
     applyPlatformUiDefaults(currentOs);
