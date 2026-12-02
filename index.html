@@ -29,6 +29,15 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "MoltenGram",
+    "alternateName": ["moltenstar", "MoltenGram Android", "MoltenGram Desktop"],
+    "url": "https://www.moltenstar.space/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "MoltenGram",
     "alternateName": ["moltenstar", "moltenstar.space", "MoltenGram Desktop"],
@@ -100,11 +109,10 @@
   }
   </script>
 
-  <link rel="icon" type="image/x-icon" href="https://www.moltenstar.space/favicon.ico?v=3">
-  <link rel="shortcut icon" href="https://www.moltenstar.space/favicon.ico?v=3">
-  <link rel="icon" type="image/png" sizes="48x48" href="https://www.moltenstar.space/favicon-48x48.png?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="https://www.moltenstar.space/favicon.png?v=3">
-  <link rel="apple-touch-icon" sizes="192x192" href="https://www.moltenstar.space/icons/Icon-192.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://www.moltenstar.space/icons/Icon-192.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://www.moltenstar.space/favicon-48x48.png">
+  <link rel="icon" type="image/x-icon" href="https://www.moltenstar.space/favicon.ico">
+  <link rel="apple-touch-icon" sizes="192x192" href="https://www.moltenstar.space/icons/Icon-192.png">
 
   <!-- Google Sans Flex (Rounded axis ROND=100) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4733,12 +4741,13 @@
               isPre: tag === 'canary' || tag.includes('beta') || Boolean(r.prerelease),
               body: r.body || ''
             };
-            if (tag === 'canary') archiveData.canary.push(entry);
+            if (tag.includes('canary')) archiveData.canary.push(entry);
             else if (tag.includes('beta') || r.prerelease) archiveData.beta.push(entry);
             else archiveData.release.push(entry);
           });
 
-          document.getElementById('releaseCount').textContent = `(${archiveData.release.length})`;
+          archiveData.canary.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        document.getElementById('releaseCount').textContent = `(${archiveData.release.length})`;
           document.getElementById('betaCount').textContent = `(${archiveData.beta.length})`;
           document.getElementById('canaryCount').textContent = `(${archiveData.canary.length})`;
 
@@ -4768,7 +4777,7 @@
             const apks = (r.assets || []).filter(a => a.name && a.name.endsWith('.apk'));
             apks.sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
             apks.forEach(apk => {
-              const m = apk.name.match(/v?12\.\d+\.\d+-(?:([a-f0-9]{7})\.)?(\d+)/i) || [];
+              const m = apk.name.match(/v?\d+\.\d+\.\d+-(?:([a-f0-9]{7})\.)?(\d+)/i) || [];
               const commit = m[1] || '';
               const buildNum = m[2] ? `#${m[2]}` : '';
               archiveData.canary.push({
@@ -4787,6 +4796,29 @@
                 releaseUrl: r.html_url,
                 isPre: true
               });
+            });
+          } else if (tag.includes('canary')) {
+            const apks = (r.assets || []).filter(a => a.name && a.name.endsWith('.apk'));
+            apks.sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
+            const mainApk = apks[0];
+            const relDownloads = apks.reduce((sum, a) => sum + (a.download_count || 0), 0);
+            const commit = (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '';
+            archiveData.canary.push({
+              version: r.tag_name,
+              name: name,
+              subtitleKind: commit ? 'commit' : 'nightly',
+              subtitle: commit ? t('archive.commitPrefix', { hash: commit }) : t('archive.nightlySub'),
+              commit: commit,
+              rawDate: (mainApk && mainApk.updated_at) || r.published_at || r.created_at || '',
+              rawSize: mainApk && mainApk.size ? mainApk.size : 0,
+              date: formatArchiveDate((mainApk && mainApk.updated_at) || r.published_at || r.created_at),
+              size: formatFileSizeMb(mainApk && mainApk.size),
+              downloads: relDownloads,
+              timestamp: new Date((mainApk && (mainApk.updated_at || mainApk.created_at)) || r.published_at || r.created_at || 0).getTime(),
+              downloadUrl: mainApk ? mainApk.browser_download_url : (r.html_url || ''),
+              releaseUrl: r.html_url,
+              isPre: true,
+              body: r.body || ''
             });
           } else if (tag.includes('beta') || r.prerelease) {
             const apks = (r.assets || []).filter(a => a.name && a.name.endsWith('.apk'));
@@ -4835,6 +4867,7 @@
           }
         });
 
+        archiveData.canary.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById('releaseCount').textContent = `(${archiveData.release.length})`;
         document.getElementById('betaCount').textContent = `(${archiveData.beta.length})`;
         document.getElementById('canaryCount').textContent = `(${archiveData.canary.length})`;
@@ -4966,23 +4999,23 @@
                 ${itemSub && !item.commit ? `
                   <div class="text-[11.5px] font-medium text-[var(--text-sub)] truncate max-w-[260px] mb-0.5">${itemSub}</div>
                 ` : ''}
-                <div class="flex items-center gap-2 text-[11px] text-[var(--text-muted)] font-medium">
+                <div class="flex items-center flex-wrap gap-1.5 text-[11px] text-[var(--text-muted)] font-medium">
                   ${itemDate ? `
-                    <span class="flex items-center gap-1">
+                    <span class="flex items-center gap-1" style="white-space:nowrap;">
                       <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
                       <span>${itemDate}</span>
                     </span>
                   ` : ''}
                   ${itemDate && itemSize ? `<span class="opacity-40">•</span>` : ''}
                   ${itemSize ? `
-                    <span class="flex items-center gap-1 font-mono">
+                    <span class="flex items-center gap-1 font-mono" style="white-space:nowrap;">
                       <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
                       <span>${itemSize}</span>
                     </span>
                   ` : ''}
                   ${typeof item.downloads === 'number' ? `
                     ${(itemDate || itemSize) ? `<span class="opacity-40">•</span>` : ''}
-                    <span class="flex items-center gap-1" title="${t('archive.downloadsTitle')}">
+                    <span class="flex items-center gap-1" style="white-space:nowrap;" title="${t('archive.downloadsTitle')}">
                       <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z"/></svg>
                       <span>${item.downloads.toLocaleString(numLocale)}</span>
                     </span>
@@ -5190,9 +5223,10 @@
             (Array.isArray(releases) ? releases : []).forEach(rel => {
               const tag = (rel.tag_name || '').trim();
               const tagLower = tag.toLowerCase();
-              if (channelFilter === 'canary' && tagLower !== 'canary') return;
-              if (channelFilter === 'beta' && (!rel.prerelease || tagLower === 'canary')) return;
-              if (channelFilter === 'release' && (rel.prerelease || tagLower === 'canary')) return;
+              const isCanaryTag = tagLower.includes('canary');
+              if (channelFilter === 'canary' && !isCanaryTag) return;
+              if (channelFilter === 'beta' && (!rel.prerelease || isCanaryTag)) return;
+              if (channelFilter === 'release' && (rel.prerelease || isCanaryTag)) return;
               const relAssets = Array.isArray(rel.assets) ? rel.assets : [];
 
               const osDownloads = relAssets.reduce((sum, a) => (
@@ -5272,9 +5306,10 @@
         releases.forEach(rel => {
           const tag = (rel.tag_name || '').trim();
           const tagLower = tag.toLowerCase();
-          if (activeChannel === 'canary' && tagLower !== 'canary') return;
-          if (activeChannel === 'beta' && (!rel.prerelease || tagLower === 'canary')) return;
-          if (activeChannel === 'release' && (rel.prerelease || tagLower === 'canary')) return;
+          const isCanaryTag = tagLower.includes('canary');
+          if (activeChannel === 'canary' && !isCanaryTag) return;
+          if (activeChannel === 'beta' && (!rel.prerelease || isCanaryTag)) return;
+          if (activeChannel === 'release' && (rel.prerelease || isCanaryTag)) return;
 
           const relApks = (rel.assets || []).filter(a => a.name && a.name.toLowerCase().endsWith('.apk') && a.browser_download_url);
           const relDownloads = relApks.reduce((sum, a) => sum + (a.download_count || 0), 0);
