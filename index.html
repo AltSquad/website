@@ -106,33 +106,236 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://www.moltenstar.space/favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="192x192" href="https://www.moltenstar.space/icons/Icon-192.png?v=3">
 
-  <!-- Google Sans Flex (Rounded axis ROND=100) & Material Symbols Rounded -->
+  <!-- Google Sans Flex (Rounded axis ROND=100) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,100&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,100&display=swap" rel="stylesheet">
 
   <style>
     /* -------------------------------------------------------------
-       0. Local Font Fallbacks (when hosted on moltenstar.space)
+       0. Static Preflight & Compiled Utility Classes (Zero Tailwind CDN)
        ------------------------------------------------------------- */
-    @font-face {
-      font-family: 'Google Sans';
-      font-style: normal;
-      font-weight: 400 700;
-      src: url('/fonts/gs-latin.woff2') format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      font-display: swap;
-    }
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: currentColor; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: inherit; }
+    button, input, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; color: inherit; margin: 0; padding: 0; }
+    img, svg { display: block; vertical-align: middle; }
+    body::selection, body *::selection { background-color: var(--primary-container); color: var(--on-primary-container); }
 
-    @font-face {
-      font-family: 'Material Symbols Rounded';
-      font-style: normal;
-      font-weight: 100 700;
-      src: url('/fonts/material-symbols-rounded.woff2') format('woff2');
-      font-display: block;
+    /* Layout & Display */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .min-h-0 { min-height: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .no-underline { text-decoration: none; }
+    .fill-current { fill: currentColor; }
+    .object-cover { object-fit: cover; }
+    .object-contain { object-fit: contain; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-all { word-break: break-all; }
+    .text-center { text-align: center; }
+
+    /* Sizing */
+    .w-4 { width: 1rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-11 { width: 2.75rem; }
+    .w-12 { width: 3rem; }
+    .w-32 { width: 8rem; }
+    .w-\[19px\] { width: 19px; }
+    .w-full { width: 100%; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-11 { height: 2.75rem; }
+    .h-12 { height: 3rem; }
+    .h-16 { height: 4rem; }
+    .h-32 { height: 8rem; }
+    .h-\[19px\] { height: 19px; }
+    .h-full { height: 100%; }
+    .\!h-10 { height: 2.5rem !important; }
+    .\!h-11 { height: 2.75rem !important; }
+    .\!h-12 { height: 3rem !important; }
+    .\!h-13 { height: 3.25rem !important; }
+    .max-w-full { max-width: 100%; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-\[260px\] { max-width: 260px; }
+
+    /* Spacing */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-3\.5 { margin-bottom: 0.875rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mb-9 { margin-bottom: 2.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-3\.5 { margin-top: 0.875rem; }
+    .mt-4 { margin-top: 1rem; }
+    .p-0 { padding: 0; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-10 { padding-top: 2.5rem; }
+    .pb-14 { padding-bottom: 3.5rem; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+    .\!px-3\.5 { padding-left: 0.875rem !important; padding-right: 0.875rem !important; }
+    .\!px-4 { padding-left: 1rem !important; padding-right: 1rem !important; }
+    .\!px-5 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+    .\!py-2 { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+
+    /* Typography */
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-\[11\.5px\] { font-size: 11.5px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-\[15px\] { font-size: 15px; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .\!text-xs { font-size: 0.75rem !important; line-height: 1rem !important; }
+    .\!text-sm { font-size: 0.875rem !important; line-height: 1.25rem !important; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-\[1\.08\] { line-height: 1.08; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-\[-0\.03em\] { letter-spacing: -0.03em; }
+
+    /* Colors & Borders */
+    .text-inherit { color: inherit; }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--on-primary\)\] { color: var(--on-primary); }
+    .text-\[var\(--on-primary-container\)\] { color: var(--on-primary-container); }
+    .text-\[var\(--on-secondary-container\)\] { color: var(--on-secondary-container); }
+    .text-\[var\(--on-surface\)\] { color: var(--on-surface); }
+    .text-\[var\(--on-surface-variant\)\] { color: var(--on-surface-variant); }
+    .text-\[var\(--outline\)\] { color: var(--outline); }
+    .text-\[var\(--text\)\] { color: var(--text, var(--on-surface)); }
+    .text-\[var\(--text-sub\)\] { color: var(--text-sub, var(--on-surface-variant)); }
+    .text-\[var\(--text-muted\)\] { color: var(--text-muted, var(--outline)); }
+    .text-\[\#8c95a6\] { color: #8c95a6; }
+    .text-\[\#9fa7b8\] { color: #9fa7b8; }
+    .text-\[\#ecedf2\] { color: #ecedf2; }
+    .text-\[\#f2b8b5\] { color: #f2b8b5; }
+    .\!text-\[var\(--on-surface\)\] { color: var(--on-surface) !important; }
+    .bg-transparent { background-color: transparent; }
+    .bg-\[\#20242d\] { background-color: #20242d; }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--primary-container\)\] { background-color: var(--primary-container); }
+    .bg-\[var\(--secondary-container\)\] { background-color: var(--secondary-container); }
+    .bg-\[var\(--surface-container\)\] { background-color: var(--surface-container); }
+    .bg-\[var\(--surface-container-low\)\] { background-color: var(--surface-container-low); }
+    .bg-\[var\(--surface-container-high\)\] { background-color: var(--surface-container-high); }
+    .\!bg-\[var\(--surface-container-low\)\] { background-color: var(--surface-container-low) !important; }
+    .\!bg-\[var\(--surface-container-high\)\] { background-color: var(--surface-container-high) !important; }
+    .border-0 { border-width: 0; }
+    .border-t { border-top-width: 1px; }
+    .border-\[var\(--outline-variant\)\]\/50 { border-color: color-mix(in srgb, var(--outline-variant) 50%, transparent); }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-\[11px\] { border-radius: 11px; }
+    .rounded-\[12px\] { border-radius: 12px; }
+    .rounded-\[14px\] { border-radius: 14px; }
+    .rounded-\[16px\] { border-radius: 16px; }
+    .rounded-\[24px\] { border-radius: 24px; }
+    .rounded-\[28\%\] { border-radius: 28%; }
+    .rounded-\[34px\] { border-radius: 34px; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08); }
+
+    /* Opacity, Transitions & Animation */
+    .opacity-35 { opacity: 0.35; }
+    .opacity-40 { opacity: 0.4; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-85 { opacity: 0.85; }
+    .opacity-90 { opacity: 0.9; }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .transition-opacity { transition: opacity 0.15s ease; }
+    .hover\:text-\[var\(--primary\)\]:hover { color: var(--primary); }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    @keyframes twPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .animate-pulse { animation: twPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:flex-1 { flex: 1 1 0%; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:w-7 { width: 1.75rem; }
+      .sm\:h-7 { height: 1.75rem; }
+      .sm\:w-9 { width: 2.25rem; }
+      .sm\:h-9 { height: 2.25rem; }
+      .sm\:w-36 { width: 9rem; }
+      .sm\:h-36 { height: 9rem; }
+      .sm\:w-auto { width: auto; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-\[17px\] { font-size: 17px; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+      .sm\:text-\[56px\] { font-size: 56px; }
     }
 
     /* -------------------------------------------------------------
@@ -339,7 +542,7 @@
       margin: 0;
       background-color: var(--surface);
       color: var(--on-surface);
-      font-family: 'Google Sans Flex', 'Google Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-variation-settings: "ROND" 100;
       transition: background-color 0.28s var(--spring-standard), color 0.25s ease;
       overflow-x: hidden;
@@ -352,21 +555,6 @@
     h1, h2, h3, button, input, textarea, a {
       font-family: inherit;
       font-variation-settings: "ROND" 100;
-    }
-
-    .material-symbols-rounded {
-      font-family: 'Material Symbols Rounded' !important;
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
-      font-weight: normal !important;
-      font-style: normal;
-      font-size: 22px;
-      line-height: 1;
-      letter-spacing: normal !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      flex-shrink: 0;
     }
 
     /* -------------------------------------------------------------
@@ -478,6 +666,43 @@
     .m3-icon-btn:active {
       transform: scale(0.93);
       border-radius: 11px;
+    }
+
+    .m3-lang-btn {
+      width: auto;
+      min-width: 44px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .as-lang-btn {
+      height: 40px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 20px;
+      background-color: #2b313d;
+      color: #d3d7e0;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-radius 0.3s var(--spring-smooth), transform 0.25s var(--spring-expressive), color 0.2s ease;
+    }
+
+    .as-lang-btn:hover {
+      background-color: #343b4a;
+      color: #ffffff;
+      border-radius: 14px;
+    }
+
+    .as-lang-btn:active {
+      transform: scale(0.95);
     }
 
     .m3-os-pill {
@@ -1254,7 +1479,7 @@
     html[data-route="membership"] body {
       background-color: #20242d !important;
       color: #ecedf2 !important;
-      font-family: 'Google Sans', 'Inter Cyrillic', 'Inter', system-ui, -apple-system, sans-serif !important;
+      font-family: 'Google Sans Flex', system-ui, -apple-system, sans-serif !important;
     }
 
     html[data-route="membership"] .m3-toast {
@@ -1266,9 +1491,7 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     }
 
-    html[data-route="membership"] .m3-toast .material-symbols-rounded {
-      color: #181b22 !important;
-    }
+
 
     html[data-route="membership"] #nimbusWallpaperCanvas,
     html[data-route="membership"] .nothing-dots-overlay,
@@ -1288,7 +1511,7 @@
       z-index: 60;
       background-color: #20242d;
       color: #ecedf2;
-      font-family: 'Google Sans', 'Inter Cyrillic', 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Google Sans Flex', system-ui, -apple-system, sans-serif;
     }
 
     html[data-route="membership"] #altsquadMembershipView {
@@ -1297,7 +1520,7 @@
     }
 
     .as-font-heavy {
-      font-family: 'Google Sans', 'Inter Cyrillic', 'Inter', system-ui, sans-serif;
+      font-family: 'Google Sans Flex', system-ui, sans-serif;
       font-weight: 800;
       letter-spacing: -0.025em;
     }
@@ -1493,7 +1716,7 @@
       border: none;
       background: linear-gradient(180deg, #ffffff 0%, #ecedf2 46%, #d3d7e0 100%);
       color: #181b22;
-      font-family: 'Google Sans', 'Inter Cyrillic', 'Inter', system-ui, sans-serif;
+      font-family: 'Google Sans Flex', system-ui, sans-serif;
       font-weight: 800;
       font-size: 15.5px;
       letter-spacing: -0.015em;
@@ -1696,14 +1919,14 @@
       -webkit-touch-callout: default !important;
     }
 
-    /* MD3 Expressive Pull-to-Refresh (matched to official M3E Loading Indicator spec) */
+    /* MD3 Expressive Pull-to-Refresh (emerges from very top edge of screen over top bar) */
     .m3-ptr-container {
       position: fixed;
-      top: 12px;
+      top: 0;
       left: 50%;
-      z-index: 90;
+      z-index: 95;
       pointer-events: none;
-      transform: translate3d(-50%, -24px, 0) scale(0.2);
+      transform: translate3d(-50%, -64px, 0) scale(0.86);
       opacity: 0;
       will-change: transform, opacity;
     }
@@ -1761,8 +1984,9 @@
       <a href="#top" class="flex items-center gap-2 text-[var(--on-surface)] no-underline shrink-0">
         <span class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-[11px] overflow-hidden bg-[var(--primary)] text-[var(--on-primary)] flex items-center justify-center shrink-0">
           <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
-          <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/icons/ic_launcher_moltengram.png"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/main.png';}else{this.style.display='none';}"
+          <img src="https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png"
+               decoding="async"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
                alt="MoltenGram"
                class="absolute inset-0 w-full h-full object-cover">
         </span>
@@ -1780,13 +2004,14 @@
       </button>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="#settings-catalog" id="headerSearchBtn" class="m3-icon-btn" title="Поиск по настройкам клиента" aria-label="Поиск по настройкам">
+        <a href="#settings-catalog" id="headerSearchBtn" class="m3-icon-btn" title="Поиск по настройкам клиента" aria-label="Поиск по настройкам" data-i18n-title="header.searchTitle" data-i18n-aria="header.searchAria">
           <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
         </a>
-        <button id="themeToggleBtn" type="button" class="m3-icon-btn" title="Тема (Светлая / Тёмная)" aria-label="Сменить тему">
+        <button id="langToggleBtn" type="button" onclick="toggleLanguage()" class="m3-icon-btn m3-lang-btn" title="Язык: Русский (переключить на English)" aria-label="Сменить язык" data-i18n-title="header.langTitle" data-i18n-aria="header.langAria">RU</button>
+        <button id="themeToggleBtn" type="button" class="m3-icon-btn" title="Тема (Светлая / Тёмная)" aria-label="Сменить тему" data-i18n-title="header.themeTitle" data-i18n-aria="header.themeAria">
           <svg id="themeIcon" class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path id="themeIconPath" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
         </button>
-        <a id="headerGithubLink" href="https://github.com/AltSquad/MoltenGram" target="_blank" rel="noopener" class="m3-icon-btn" title="Открытый исходный код (GitHub)" aria-label="Открытый исходный код на GitHub">
+        <a id="headerGithubLink" href="https://github.com/AltSquad/MoltenGram" target="_blank" rel="noopener" class="m3-icon-btn" title="Открытый исходный код (GitHub)" aria-label="Открытый исходный код на GitHub" data-i18n-title="header.githubTitle" data-i18n-aria="header.githubAria">
           <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12c0 4.918 3.226 9.082 7.674 10.487a.6.6 0 0 0 .746-.37l1.86-4.96a.6.6 0 0 0-.348-.768A4.8 4.8 0 0 1 7.2 12c0-2.651 2.149-4.8 4.8-4.8s4.8 2.149 4.8 4.8a4.8 4.8 0 0 1-3.732 4.389.6.6 0 0 0-.348.768l1.86 4.96a.6.6 0 0 0 .746.37C19.774 21.082 23 16.918 23 12c0-6.075-4.925-11-11-11z"/></svg>
         </a>
       </div>
@@ -1805,36 +2030,38 @@
         </svg>
         <div class="hero-emblem-icon">
           <svg class="inline-block shrink-0 fill-current" style="width:36px;height:36px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
-          <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/exterams_md3.png"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/main.png';}else{this.style.display='none';}"
+          <img src="https://www.moltenstar.space/assets/exterams_md3.png"
+               fetchpriority="high"
+               decoding="async"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/exterams_md3.png';}else{this.style.display='none';}"
                alt="MoltenGram Logo">
         </div>
       </div>
 
-      <h1 class="reveal delay-1 text-4xl sm:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.08] mb-5 text-[var(--on-surface)]">
+      <h1 class="reveal delay-1 text-4xl sm:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.08] mb-5 text-[var(--on-surface)]" data-i18n-html="hero.titleHtml">
         Telegram в стиле<br>
         <span class="text-[var(--primary)]">Material 3 Expressive</span>
       </h1>
 
-      <p class="reveal delay-2 mg-hero-sub text-base sm:text-[17px] text-[var(--on-surface-variant)] max-w-md mx-auto leading-relaxed">
+      <p class="reveal delay-2 mg-hero-sub text-base sm:text-[17px] text-[var(--on-surface-variant)] max-w-md mx-auto leading-relaxed" data-i18n="hero.subtitle">
         Быстрый и открытый клиент на базе NagramX и exDesktop без аналитики.
       </p>
 
       <!-- MD3 Expressive Squishy Button Group -->
-      <div class="reveal delay-2 m3-squishy-group" role="group" aria-label="Основные действия">
-        <a id="mainApkBtn" href="https://www.moltenstar.space/download" class="m3-squishy-btn is-primary ripple-btn" title="Скачать последнюю сборку" aria-label="Скачать">
+      <div class="reveal delay-2 m3-squishy-group" role="group" aria-label="Основные действия" data-i18n-aria="hero.actionsAria">
+        <a id="mainApkBtn" href="https://www.moltenstar.space/download" class="m3-squishy-btn is-primary ripple-btn" title="Скачать последнюю сборку" aria-label="Скачать" data-i18n-title="hero.downloadTitle" data-i18n-aria="hero.downloadAria">
           <svg class="inline-block shrink-0 fill-current" style="width:27px;height:27px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z"/></svg>
         </a>
 
-        <button type="button" onclick="openArchiveModal()" class="m3-squishy-btn is-tonal ripple-btn" title="Архив версий" aria-label="Архив версий">
+        <button type="button" onclick="openArchiveModal()" class="m3-squishy-btn is-tonal ripple-btn" title="Архив версий" aria-label="Архив версий" data-i18n-title="hero.archiveTitle" data-i18n-aria="hero.archiveTitle">
           <svg class="inline-block shrink-0 fill-current" style="width:26px;height:26px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
         </button>
 
-        <button type="button" id="fdroidBtn" onclick="openFdroidModal()" class="m3-squishy-btn is-surface ripple-btn" title="Репозиторий F-Droid" aria-label="F-Droid">
+        <button type="button" id="fdroidBtn" onclick="openFdroidModal()" class="m3-squishy-btn is-surface ripple-btn" title="Репозиторий F-Droid" aria-label="F-Droid" data-i18n-title="hero.fdroidTitle">
           <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.472,10.081H3.528c-0.877,0-1.589,0.711-1.589,1.589v10.59c0,0.877,0.711,1.589,1.589,1.589h16.944 c0.877,0,1.589-0.711,1.589-1.589V11.67C22.061,10.792,21.349,10.081,20.472,10.081z M12,22.525c-3.066,0-5.56-2.494-5.56-5.56 s2.494-5.56,5.56-5.56c3.066,0,5.56,2.494,5.56,5.56S15.066,22.525,12,22.525z M12,12.411c-2.511,0-4.554,2.043-4.554,4.554 S9.489,21.519,12,21.519s4.554-2.043,4.554-4.554S14.511,12.411,12,12.411z M12,20.274c-1.563,0-2.881-1.103-3.221-2.568h1.67 c0.275,0.581,0.859,0.979,1.551,0.979c0.96,0,1.721-0.761,1.721-1.721c0-0.96-0.761-1.721-1.721-1.721 c-0.649,0-1.2,0.352-1.493,0.874H8.805c0.378-1.412,1.669-2.462,3.195-2.462c1.818,0,3.309,1.491,3.309,3.309 C15.309,18.783,13.818,20.274,12,20.274z M23.849,0.396c-0.001,0.001-0.002,0.002-0.002,0.003 c-0.002-0.002-0.004-0.003-0.006-0.005c0.001-0.001,0.002-0.003,0.004-0.004c-0.116-0.137-0.279-0.231-0.519-0.238 c-0.202,0.005-0.391,0.097-0.512,0.259l-1.818,2.353c-0.164-0.058-0.339-0.095-0.523-0.095H3.528c-0.184,0-0.358,0.038-0.523,0.095 L1.187,0.41c-0.121-0.162-0.31-0.253-0.512-0.259c-0.24,0.006-0.403,0.1-0.519,0.238c0.001,0.001,0.002,0.003,0.004,0.004 C0.157,0.395,0.155,0.397,0.153,0.399C0.153,0.398,0.152,0.397,0.151,0.396C0.085,0.474-0.146,0.822,0.139,1.22l1.909,2.471 C1.981,3.867,1.94,4.057,1.94,4.257v3.707c0,0.877,0.711,1.589,1.589,1.589h16.944c0.877,0,1.589-0.711,1.589-1.589V4.257 c0-0.2-0.041-0.39-0.109-0.566l1.909-2.471C24.146,0.822,23.915,0.474,23.849,0.396z M6.904,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787s1.787,0.8,1.787,1.787S7.891,8.228,6.904,8.228z M17.229,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787c0.987,0,1.787,0.8,1.787,1.787S18.216,8.228,17.229,8.228z"/></svg>
         </button>
 
-        <a href="https://t.me/MoltenGram" target="_blank" rel="noopener" class="m3-squishy-btn is-tertiary ripple-btn" title="Канал MoltenGram в Telegram" aria-label="Канал в Telegram">
+        <a href="https://t.me/MoltenGram" target="_blank" rel="noopener" class="m3-squishy-btn is-tertiary ripple-btn" title="Канал MoltenGram в Telegram" aria-label="Канал в Telegram" data-i18n-title="hero.telegramTitle" data-i18n-aria="hero.telegramAria">
           <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
         </a>
       </div>
@@ -1846,11 +2073,11 @@
     </section>
 
     <!-- Material 3 Multi-browse Carousel (App Icons) -->
-    <section id="m3-appicons-carousel-section" class="reveal delay-2" aria-label="Иконки приложения MoltenGram">
+    <section id="m3-appicons-carousel-section" class="reveal delay-2" aria-label="Иконки приложения MoltenGram" data-i18n-aria="carousel.aria">
       <div class="mg-section-head flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
           <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
-          <h2 class="text-sm font-bold text-[var(--on-surface)] m-0">Иконки приложения</h2>
+          <h2 class="text-sm font-bold text-[var(--on-surface)] m-0" data-i18n="carousel.title">Иконки приложения</h2>
         </div>
         <span id="activeIconLabel" class="text-xs font-bold text-[var(--primary)]">MoltenGram</span>
       </div>
@@ -1865,7 +2092,7 @@
       <div class="mg-section-head flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
           <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
-          <h2 class="text-sm font-bold text-[var(--on-surface)] m-0">Настройки клиента</h2>
+          <h2 class="text-sm font-bold text-[var(--on-surface)] m-0" data-i18n="settings.title">Настройки клиента</h2>
         </div>
         <span id="settingsCounterLabel" class="text-xs font-semibold text-[var(--on-surface-variant)]"></span>
       </div>
@@ -1876,26 +2103,28 @@
                id="settingsSearchInput"
                class="m3-search-input"
                placeholder="Поиск настройки, раздела или ключа (Glyph, Monet, Tor)..."
+               data-i18n-placeholder="settings.searchPlaceholder"
                autocomplete="off"
                spellcheck="false">
         <button id="clearSearchBtn"
                 type="button"
                 class="hidden w-7 h-7 rounded-full bg-[var(--surface-container)] text-[var(--on-surface-variant)] items-center justify-center border-0 cursor-pointer"
-                aria-label="Очистить поиск">
+                aria-label="Очистить поиск"
+                data-i18n-aria="settings.clearSearch">
           <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
 
       <div class="m3-chips-scroll mb-3" id="settingsCategoryChips">
-        <button type="button" class="m3-chip active" data-cat="all">Все <span class="m3-chip-count" id="cat-count-all"></span></button>
-        <button type="button" class="m3-chip" data-cat="general">Основные <span class="m3-chip-count" id="cat-count-general"></span></button>
-        <button type="button" class="m3-chip" data-cat="appearance">Оформление <span class="m3-chip-count" id="cat-count-appearance"></span></button>
-        <button type="button" class="m3-chip" data-cat="chats">Чаты и медиа <span class="m3-chip-count" id="cat-count-chats"></span></button>
-        <button type="button" class="m3-chip" data-cat="glyph">Nothing Glyph <span class="m3-chip-count" id="cat-count-glyph"></span></button>
-        <button type="button" class="m3-chip" data-cat="ayu">AyuMoments <span class="m3-chip-count" id="cat-count-ayu"></span></button>
-        <button type="button" class="m3-chip" data-cat="navigation">Навигация и пилюли <span class="m3-chip-count" id="cat-count-navigation"></span></button>
-        <button type="button" class="m3-chip" data-cat="ai">ИИ и перевод <span class="m3-chip-count" id="cat-count-ai"></span></button>
-        <button type="button" class="m3-chip" data-cat="other">Система и прочее <span class="m3-chip-count" id="cat-count-other"></span></button>
+        <button type="button" class="m3-chip active" data-cat="all"><span data-i18n="settings.cat.all">Все</span> <span class="m3-chip-count" id="cat-count-all"></span></button>
+        <button type="button" class="m3-chip" data-cat="general"><span data-i18n="settings.cat.general">Основные</span> <span class="m3-chip-count" id="cat-count-general"></span></button>
+        <button type="button" class="m3-chip" data-cat="appearance"><span data-i18n="settings.cat.appearance">Оформление</span> <span class="m3-chip-count" id="cat-count-appearance"></span></button>
+        <button type="button" class="m3-chip" data-cat="chats"><span data-i18n="settings.cat.chats">Чаты и медиа</span> <span class="m3-chip-count" id="cat-count-chats"></span></button>
+        <button type="button" class="m3-chip" data-cat="glyph"><span data-i18n="settings.cat.glyph">Nothing Glyph</span> <span class="m3-chip-count" id="cat-count-glyph"></span></button>
+        <button type="button" class="m3-chip" data-cat="ayu"><span data-i18n="settings.cat.ayu">AyuMoments</span> <span class="m3-chip-count" id="cat-count-ayu"></span></button>
+        <button type="button" class="m3-chip" data-cat="navigation"><span data-i18n="settings.cat.navigation">Навигация и пилюли</span> <span class="m3-chip-count" id="cat-count-navigation"></span></button>
+        <button type="button" class="m3-chip" data-cat="ai"><span data-i18n="settings.cat.ai">ИИ и перевод</span> <span class="m3-chip-count" id="cat-count-ai"></span></button>
+        <button type="button" class="m3-chip" data-cat="other"><span data-i18n="settings.cat.other">Система и прочее</span> <span class="m3-chip-count" id="cat-count-other"></span></button>
       </div>
 
       <div id="settingsListContainer" class="m3-grouped-list"></div>
@@ -1923,9 +2152,10 @@
         <span class="font-bold text-[var(--on-surface)]">MoltenGram</span>
         <span class="opacity-40">·</span>
         <button type="button"
-                onclick="copyText('altsquad@proton.me', 'Почта altsquad@proton.me скопирована')"
+                onclick="copyText('altsquad@proton.me', t('toast.emailCopied'))"
                 class="bg-transparent border-0 p-0 text-xs font-medium text-[var(--on-surface-variant)] hover:text-[var(--primary)] cursor-pointer transition-colors"
-                title="Скопировать почту">altsquad@proton.me</button>
+                title="Скопировать почту"
+                data-i18n-title="footer.copyEmailTitle">altsquad@proton.me</button>
       </div>
 
       <div class="flex items-center gap-4 font-semibold">
@@ -1943,7 +2173,7 @@
   <!-- F-Droid Bottom Sheet -->
   <div class="modal-backdrop" id="fdroidModal" onclick="if(event.target === this) closeFdroidModal()">
     <div class="modal-sheet" id="fdroidSheet" role="dialog" aria-modal="true" aria-labelledby="fdroidTitle">
-      <div class="m3-drag-zone" id="fdroidDragZone" title="Потяните вниз чтобы свернуть">
+      <div class="m3-drag-zone" id="fdroidDragZone" title="Потяните вниз чтобы свернуть" data-i18n-title="modal.dragDismiss">
         <div class="m3-drag-handle"></div>
       </div>
 
@@ -1953,19 +2183,19 @@
             <svg class="inline-block shrink-0 fill-current" style="width:24px;height:24px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/></svg>
           </div>
           <div>
-            <h3 id="fdroidTitle" class="font-bold text-lg leading-tight m-0">Репозиторий F-Droid</h3>
-            <p class="text-xs text-[var(--on-surface-variant)] m-0 mt-0.5">Автообновления в F-Droid, Droid-ify и Neo Store</p>
+            <h3 id="fdroidTitle" class="font-bold text-lg leading-tight m-0" data-i18n="fdroid.title">Репозиторий F-Droid</h3>
+            <p class="text-xs text-[var(--on-surface-variant)] m-0 mt-0.5" data-i18n="fdroid.subtitle">Автообновления в F-Droid, Droid-ify и Neo Store</p>
           </div>
         </div>
-        <button type="button" onclick="closeFdroidModal()" class="m3-icon-btn shrink-0" aria-label="Закрыть">
+        <button type="button" onclick="closeFdroidModal()" class="m3-icon-btn shrink-0" aria-label="Закрыть" data-i18n-aria="modal.close">
           <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
 
       <div class="space-y-2.5 mb-5">
-        <div onclick="copyText('https://altsquad.github.io/MoltenGram/fdroid/repo', 'Ссылка на репозиторий скопирована')" class="m3-copy-card">
+        <div onclick="copyText('https://altsquad.github.io/MoltenGram/fdroid/repo', t('toast.repoCopied'))" class="m3-copy-card">
           <div class="min-w-0">
-            <div class="text-[11px] font-semibold text-[var(--outline)] mb-0.5">Адрес репозитория (URL)</div>
+            <div class="text-[11px] font-semibold text-[var(--outline)] mb-0.5" data-i18n="fdroid.repoUrlLabel">Адрес репозитория (URL)</div>
             <div class="text-xs font-medium text-[var(--on-surface)] truncate">https://altsquad.github.io/MoltenGram/fdroid/repo</div>
           </div>
           <div class="w-9 h-9 rounded-[12px] bg-[var(--surface-container-high)] text-[var(--primary)] flex items-center justify-center shrink-0">
@@ -1975,7 +2205,7 @@
 
         <div onclick="copyFingerprint()" class="m3-copy-card">
           <div class="min-w-0">
-            <div class="text-[11px] font-semibold text-[var(--outline)] mb-0.5">Отпечаток ключа (SHA-256)</div>
+            <div class="text-[11px] font-semibold text-[var(--outline)] mb-0.5" data-i18n="fdroid.fingerprintLabel">Отпечаток ключа (SHA-256)</div>
             <code id="fingerprintText" class="block font-mono text-[11px] text-[var(--on-surface-variant)] break-all leading-relaxed">4B4EFFEE9D4CCBCB75DC3BF2E2A21655F2F35747B2D95FCF836E186FCE9D5030</code>
           </div>
           <div class="w-9 h-9 rounded-[12px] bg-[var(--surface-container-high)] text-[var(--primary)] flex items-center justify-center shrink-0">
@@ -1988,12 +2218,12 @@
         <a href="fdroidrepos://altsquad.github.io/MoltenGram/fdroid/repo?fingerprint=4B4EFFEE9D4CCBCB75DC3BF2E2A21655F2F35747B2D95FCF836E186FCE9D5030"
            class="m3-btn m3-btn-filled w-full !h-13 ripple-btn">
           <svg class="inline-block shrink-0 fill-current" style="width:21px;height:21px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-          <span>Открыть в клиенте F-Droid</span>
+          <span data-i18n="fdroid.openClient">Открыть в клиенте F-Droid</span>
         </a>
         <a href="https://altsquad.github.io/MoltenGram/fdroid/repo" target="_blank" rel="noopener"
            class="m3-btn m3-btn-surface w-full !h-12 !text-sm ripple-btn">
           <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-          <span>Открыть веб-страницу репо</span>
+          <span data-i18n="fdroid.openWeb">Открыть веб-страницу репо</span>
         </a>
       </div>
     </div>
@@ -2002,7 +2232,7 @@
   <!-- Version Archive Bottom Sheet -->
   <div class="modal-backdrop" id="archiveModal" onclick="if(event.target === this) closeArchiveModal()">
     <div class="modal-sheet" id="archiveSheet" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
-      <div class="m3-drag-zone" id="archiveDragZone" title="Потяните вниз чтобы свернуть">
+      <div class="m3-drag-zone" id="archiveDragZone" title="Потяните вниз чтобы свернуть" data-i18n-title="modal.dragDismiss">
         <div class="m3-drag-handle"></div>
       </div>
 
@@ -2012,11 +2242,11 @@
             <svg class="inline-block shrink-0 fill-current" style="width:22px;height:22px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
           </div>
           <div>
-            <h3 id="archiveTitle" class="font-bold text-lg leading-tight m-0">Архив версий</h3>
-            <p class="text-xs text-[var(--on-surface-variant)] m-0 mt-0.5">Стабильные релизы, бета и canary</p>
+            <h3 id="archiveTitle" class="font-bold text-lg leading-tight m-0" data-i18n="archive.title">Архив версий</h3>
+            <p class="text-xs text-[var(--on-surface-variant)] m-0 mt-0.5" data-i18n="archive.subtitle">Стабильные релизы, бета и canary</p>
           </div>
         </div>
-        <button type="button" onclick="closeArchiveModal()" class="m3-icon-btn shrink-0" aria-label="Закрыть">
+        <button type="button" onclick="closeArchiveModal()" class="m3-icon-btn shrink-0" aria-label="Закрыть" data-i18n-aria="modal.close">
           <svg class="inline-block shrink-0 fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
@@ -2025,12 +2255,12 @@
         <div class="archive-tab-indicator" id="archiveTabIndicator"></div>
         <button type="button" onclick="switchArchiveTab('release')" id="tabRelease" class="archive-tab-btn active">
           <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>
-          <span>Релизы</span>
+          <span data-i18n="archive.tabRelease">Релизы</span>
           <span id="releaseCount" class="tab-count"></span>
         </button>
         <button type="button" onclick="switchArchiveTab('beta')" id="tabBeta" class="archive-tab-btn">
           <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>
-          <span>Бета</span>
+          <span data-i18n="archive.tabBeta">Бета</span>
           <span id="betaCount" class="tab-count"></span>
         </button>
         <button type="button" onclick="switchArchiveTab('canary')" id="tabCanary" class="archive-tab-btn">
@@ -2042,8 +2272,8 @@
 
       <div class="m3-search-bar !h-11 !px-3.5 !bg-[var(--surface-container-low)] mb-3 shrink-0">
         <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        <input type="text" id="archiveSearchInput" placeholder="Поиск по номеру, коммиту или дате..." class="m3-search-input !text-xs">
-        <button type="button" id="archiveSearchClear" onclick="clearArchiveSearch()" class="hidden bg-transparent border-0 text-[var(--outline)] cursor-pointer p-0" aria-label="Очистить">
+        <input type="text" id="archiveSearchInput" placeholder="Поиск по номеру, коммиту или дате..." data-i18n-placeholder="archive.searchPlaceholder" class="m3-search-input !text-xs">
+        <button type="button" id="archiveSearchClear" onclick="clearArchiveSearch()" class="hidden bg-transparent border-0 text-[var(--outline)] cursor-pointer p-0" aria-label="Очистить" data-i18n-aria="settings.clearSearch">
           <svg class="inline-block shrink-0 fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
@@ -2071,19 +2301,25 @@
   </div>
 
   <!-- AltSquad Membership Application View (/AltSquadMembership) -->
-  <div id="altsquadMembershipView" aria-label="Заявка на вступление в AltSquad">
+  <div id="altsquadMembershipView" aria-label="Заявка на вступление в AltSquad" data-i18n-aria="as.aria">
     <header class="m3-top-dock as-top-dock">
       <div class="m3-top-dock-inner max-w-xl mx-auto flex items-center justify-between gap-3">
         <a href="#/AltSquadMembership" onclick="event.preventDefault()" class="flex items-center gap-2.5">
-          <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo_nobg.png"
+          <img src="https://www.moltenstar.space/icons/altsqdlogo_nobg.png"
+               loading="lazy"
+               decoding="async"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo_nobg.png';}"
                alt="AltSquad"
                class="w-9 h-9 object-contain">
           <span class="as-font-heavy text-lg as-text-gradient">AltSquad</span>
         </a>
-        <a href="#top" onclick="closeMembershipRoute(event)" class="as-back-btn">
-          <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-          <span>MoltenGram</span>
-        </a>
+        <div class="flex items-center gap-2">
+          <button id="asLangToggleBtn" type="button" onclick="toggleLanguage()" class="as-lang-btn" title="Язык: Русский (переключить на English)" aria-label="Сменить язык" data-i18n-title="header.langTitle" data-i18n-aria="header.langAria">RU</button>
+          <a href="#top" onclick="closeMembershipRoute(event)" class="as-back-btn">
+            <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            <span>MoltenGram</span>
+          </a>
+        </div>
       </div>
       <div class="m3-dock-arch-border" aria-hidden="true"></div>
     </header>
@@ -2091,14 +2327,17 @@
     <div class="flex-1 w-full max-w-xl mx-auto px-5 pt-10 pb-14">
       <section class="text-center mb-8">
         <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-5 rounded-[34px] overflow-hidden bg-[#20242d]">
-          <img src="https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png"
+          <img src="https://www.moltenstar.space/icons/altsqdlogo.png"
+               loading="lazy"
+               decoding="async"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png';}"
                alt="AltSquad {.\}"
                class="w-full h-full object-cover">
         </div>
-        <h1 class="as-font-heavy text-3xl sm:text-5xl leading-[1.08] mb-2.5 as-text-gradient">
+        <h1 class="as-font-heavy text-3xl sm:text-5xl leading-[1.08] mb-2.5 as-text-gradient" data-i18n="as.title">
           Вступить в AltSquad
         </h1>
-        <p class="text-sm sm:text-base text-[#9fa7b8] font-medium">
+        <p class="text-sm sm:text-base text-[#9fa7b8] font-medium" data-i18n="as.subtitle">
           Заявка в команду разработки MoltenGram
         </p>
       </section>
@@ -2107,7 +2346,7 @@
         <!-- Roles -->
         <section class="as-surface p-5 sm:p-6">
           <div class="flex items-center justify-between gap-2 mb-3.5">
-            <h2 class="as-font-heavy text-base text-[#ecedf2]">Направление</h2>
+            <h2 class="as-font-heavy text-base text-[#ecedf2]" data-i18n="as.rolesHeading">Направление</h2>
             <span id="asRolesCounter" class="text-xs font-medium text-[#8c95a6]">Можно несколько</span>
           </div>
 
@@ -2135,7 +2374,7 @@
             <button type="button" class="as-role-chip" data-role="Разработчик плагинов (.plugin)">
               <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
               <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-              <span>Плагины</span>
+              <span data-i18n="as.role.plugins">Плагины</span>
             </button>
             <button type="button" class="as-role-chip" data-role="QA / Тестировщик">
               <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5s-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg>
@@ -2145,66 +2384,66 @@
             <button type="button" class="as-role-chip" data-role="Переводчик / Локализатор">
               <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
               <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-              <span>Перевод</span>
+              <span data-i18n="as.role.translation">Перевод</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Модератор / Комьюнити">
               <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
               <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-              <span>Модерация</span>
+              <span data-i18n="as.role.moderation">Модерация</span>
             </button>
             <button type="button" class="as-role-chip" data-role="Другое">
               <svg class="inline-block shrink-0 fill-current as-chip-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
               <svg class="inline-block shrink-0 fill-current as-chip-check" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-              <span>Другое</span>
+              <span data-i18n="as.role.other">Другое</span>
             </button>
           </div>
 
           <div id="asCustomRoleWrap" class="hidden mt-3.5">
             <div class="as-md3-field">
               <input type="text" id="asCustomRoleInput" class="as-md3-input" placeholder=" " autocomplete="off">
-              <label for="asCustomRoleInput" class="as-md3-label">Своё направление</label>
+              <label for="asCustomRoleInput" class="as-md3-label" data-i18n="as.customRoleLabel">Своё направление</label>
             </div>
           </div>
-          <p id="asRolesError" class="hidden mt-2.5 text-xs font-semibold text-[#f2b8b5]">Выбери хотя бы одно направление</p>
+          <p id="asRolesError" class="hidden mt-2.5 text-xs font-semibold text-[#f2b8b5]" data-i18n="as.rolesError">Выбери хотя бы одно направление</p>
         </section>
 
         <!-- Contact -->
         <section class="as-surface p-5 sm:p-6 space-y-3.5">
-          <h2 class="as-font-heavy text-base text-[#ecedf2]">Связь</h2>
+          <h2 class="as-font-heavy text-base text-[#ecedf2]" data-i18n="as.contactHeading">Связь</h2>
           <div>
             <div class="as-md3-field" id="asContactField">
               <input type="text" id="asContactInput" class="as-md3-input" placeholder=" " autocomplete="off" required>
-              <label for="asContactInput" class="as-md3-label">Telegram (@username) или почта</label>
+              <label for="asContactInput" class="as-md3-label" data-i18n="as.contactLabel">Telegram (@username) или почта</label>
             </div>
-            <p id="asContactError" class="hidden mt-1.5 px-4 text-xs font-medium text-[#f2b8b5]">Укажи Telegram или почту</p>
+            <p id="asContactError" class="hidden mt-1.5 px-4 text-xs font-medium text-[#f2b8b5]" data-i18n="as.contactError">Укажи Telegram или почту</p>
           </div>
           <div>
             <div class="as-md3-field">
               <input type="text" id="asLinksInput" class="as-md3-input" placeholder=" " autocomplete="off">
-              <label for="asLinksInput" class="as-md3-label">GitHub или портфолио (необязательно)</label>
+              <label for="asLinksInput" class="as-md3-label" data-i18n="as.linksLabel">GitHub или портфолио (необязательно)</label>
             </div>
           </div>
         </section>
 
         <!-- About -->
         <section class="as-surface p-5 sm:p-6">
-          <h2 class="as-font-heavy text-base text-[#ecedf2] mb-3.5">О себе</h2>
+          <h2 class="as-font-heavy text-base text-[#ecedf2] mb-3.5" data-i18n="as.aboutHeading">О себе</h2>
           <div class="as-md3-field" id="asAboutField">
             <textarea id="asAboutInput" rows="4" class="as-md3-textarea" placeholder=" " required></textarea>
-            <label for="asAboutInput" class="as-md3-label">Опыт, стек и чем хочешь помочь</label>
+            <label for="asAboutInput" class="as-md3-label" data-i18n="as.aboutLabel">Опыт, стек и чем хочешь помочь</label>
           </div>
-          <p id="asAboutError" class="hidden mt-1.5 px-4 text-xs font-medium text-[#f2b8b5]">Напиши пару строк о себе</p>
+          <p id="asAboutError" class="hidden mt-1.5 px-4 text-xs font-medium text-[#f2b8b5]" data-i18n="as.aboutError">Напиши пару строк о себе</p>
         </section>
 
         <!-- Submit -->
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
           <button type="submit" id="asSubmitBtn" class="as-btn-primary w-full sm:flex-1">
             <svg class="inline-block shrink-0 fill-current" style="width:21px;height:21px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span>Открыть письмо</span>
+            <span data-i18n="as.openMail">Открыть письмо</span>
           </button>
           <button type="button" id="asCopyEmailBtn" class="as-btn-tonal w-full sm:w-auto">
             <svg class="inline-block shrink-0 fill-current" style="width:19px;height:19px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-            <span>Скопировать</span>
+            <span data-i18n="as.copy">Скопировать</span>
           </button>
         </div>
       </form>
@@ -2224,6 +2463,367 @@
     function safeStorageSet(store, key, val) {
       try { store.setItem(key, val); } catch (e) {}
     }
+    // -------------------------------------------------------------
+    // 0. Full Site Localization (RU / EN)
+    // -------------------------------------------------------------
+    const I18N = {
+      ru: {
+        'page.title.release': 'MoltenGram • Telegram с Material Design 3',
+        'page.title.beta': 'MoltenGram Beta • Telegram с Material Design 3',
+        'page.title.canary': 'MoltenGram Canary • Telegram с Material Design 3',
+        'page.title.desktop': 'MoltenGram Desktop ({os}) • Telegram в стиле Material 3',
+        'page.title.membership': 'AltSquad • Вступить в команду',
+        'header.osTitle': 'Платформа: {os} (нажмите для смены)',
+        'header.osAria': 'Текущая платформа',
+        'header.searchTitle': 'Поиск по настройкам клиента',
+        'header.searchAria': 'Поиск по настройкам',
+        'header.langTitle': 'Язык: Русский (переключить на English)',
+        'header.langAria': 'Переключить язык на English',
+        'header.themeTitle': 'Тема (Светлая / Тёмная)',
+        'header.themeAria': 'Сменить тему',
+        'header.githubTitle': 'Открытый исходный код (GitHub)',
+        'header.githubAria': 'Открытый исходный код на GitHub',
+        'hero.titleHtml': 'Telegram в стиле<br><span class="text-[var(--primary)]">Material 3 Expressive</span>',
+        'hero.subtitle': 'Быстрый и открытый клиент на базе NagramX и exDesktop без аналитики.',
+        'hero.actionsAria': 'Основные действия',
+        'hero.downloadTitle': 'Скачать последнюю сборку',
+        'hero.downloadAria': 'Скачать',
+        'hero.downloadDesktopGithub': 'Открыть релизы MoltenGram Desktop на GitHub',
+        'hero.downloadForOs': 'Скачать для {os}: {name}{size}',
+        'hero.downloadLatestFile': 'Скачать последний файл: {name}{size}',
+        'hero.archiveTitle': 'Архив версий',
+        'hero.fdroidTitle': 'Репозиторий F-Droid',
+        'hero.telegramTitle': 'Канал MoltenGram в Telegram',
+        'hero.telegramAria': 'Канал в Telegram',
+        'carousel.aria': 'Иконки приложения MoltenGram',
+        'carousel.title': 'Иконки приложения',
+        'carousel.iconToast': 'Иконка «{title}»',
+        'settings.title': 'Настройки клиента',
+        'settings.searchPlaceholder': 'Поиск настройки, раздела или ключа (Glyph, Monet, Tor)...',
+        'settings.clearSearch': 'Очистить поиск',
+        'settings.cat.all': 'Все',
+        'settings.cat.general': 'Основные',
+        'settings.cat.appearance': 'Оформление',
+        'settings.cat.chats': 'Чаты и медиа',
+        'settings.cat.glyph': 'Nothing Glyph',
+        'settings.cat.ayu': 'AyuMoments',
+        'settings.cat.navigation': 'Навигация и пилюли',
+        'settings.cat.ai': 'ИИ и перевод',
+        'settings.cat.other': 'Система и прочее',
+        'settings.counter': '{filtered} из {total}',
+        'settings.emptyTitle': 'Ничего не найдено',
+        'settings.emptySub': 'Попробуйте другой запрос или переключите категорию',
+        'settings.showAll': 'Показать все настройки ({count})',
+        'settings.collapse': 'Свернуть список',
+        'settings.copyLinkTitle': 'Скопировать диплинк ({link})',
+        'settings.copyLinkAria': 'Скопировать диплинк',
+        'settings.copyLinkToast': 'Диплинк скопирован: {key}',
+        'settings.openTitle': 'Открыть в MoltenGram ({link})',
+        'settings.openAria': 'Открыть в клиенте',
+        'footer.copyEmailTitle': 'Скопировать почту',
+        'modal.dragDismiss': 'Потяните вниз чтобы свернуть',
+        'modal.close': 'Закрыть',
+        'fdroid.title': 'Репозиторий F-Droid',
+        'fdroid.subtitle': 'Автообновления в F-Droid, Droid-ify и Neo Store',
+        'fdroid.repoUrlLabel': 'Адрес репозитория (URL)',
+        'fdroid.fingerprintLabel': 'Отпечаток ключа (SHA-256)',
+        'fdroid.openClient': 'Открыть в клиенте F-Droid',
+        'fdroid.openWeb': 'Открыть веб-страницу репо',
+        'archive.title': 'Архив версий',
+        'archive.subtitle': 'Стабильные релизы, бета и canary',
+        'archive.tabRelease': 'Релизы',
+        'archive.tabBeta': 'Бета',
+        'archive.searchPlaceholder': 'Поиск по номеру, коммиту или дате...',
+        'archive.latestBadge': 'Свежая',
+        'archive.commitPrefix': 'Коммит {hash}',
+        'archive.nightlySub': 'Nightly тест-билд',
+        'archive.betaSub': 'Бета-версия',
+        'archive.stableSub': 'Стабильный релиз',
+        'archive.copyCommitTitle': 'Нажмите, чтобы скопировать хеш коммита',
+        'archive.downloadsTitle': 'Скачиваний на GitHub',
+        'archive.downloadApkTitle': 'Скачать ({meta})',
+        'archive.directLink': 'Прямая ссылка',
+        'archive.openGithubTitle': 'Открыть на GitHub Releases',
+        'archive.emptySearch': 'По запросу «{q}» ничего не найдено',
+        'archive.emptyTab': 'В этом разделе пока нет сборок.',
+        'archive.loadError': 'Не удалось загрузить архив версий.',
+        'archive.openGithub': 'Открыть на GitHub',
+        'archive.mb': 'МБ',
+        'as.aria': 'Заявка на вступление в AltSquad',
+        'as.title': 'Вступить в AltSquad',
+        'as.subtitle': 'Заявка в команду разработки MoltenGram',
+        'as.rolesHeading': 'Направление',
+        'as.rolesMultiple': 'Можно несколько',
+        'as.rolesSelected': 'Выбрано: {count}',
+        'as.role.plugins': 'Плагины',
+        'as.role.translation': 'Перевод',
+        'as.role.moderation': 'Модерация',
+        'as.role.other': 'Другое',
+        'as.customRoleLabel': 'Своё направление',
+        'as.rolesError': 'Выбери хотя бы одно направление',
+        'as.contactHeading': 'Связь',
+        'as.contactLabel': 'Telegram (@username) или почта',
+        'as.contactError': 'Укажи Telegram или почту',
+        'as.linksLabel': 'GitHub или портфолио (необязательно)',
+        'as.aboutHeading': 'О себе',
+        'as.aboutLabel': 'Опыт, стек и чем хочешь помочь',
+        'as.aboutError': 'Напиши пару строк о себе',
+        'as.openMail': 'Открыть письмо',
+        'as.copy': 'Скопировать',
+        'as.fillRequired': 'Заполни обязательные поля',
+        'as.mailCopied': 'Письмо скопировано',
+        'toast.copiedDefault': 'Скопировано в буфер обмена',
+        'toast.copyFailed': 'Не удалось скопировать',
+        'toast.emailCopied': 'Почта altsquad@proton.me скопирована',
+        'toast.repoCopied': 'Ссылка на репозиторий скопирована',
+        'toast.fpCopied': 'Отпечаток SHA-256 скопирован',
+        'toast.commitCopied': 'Коммит {hash} скопирован',
+        'toast.commitFallback': 'Коммит: {hash}',
+        'toast.directLinkCopied': 'Прямая ссылка скопирована: /download/{channel}'
+      },
+      en: {
+        'page.title.release': 'MoltenGram • Telegram with Material Design 3',
+        'page.title.beta': 'MoltenGram Beta • Telegram with Material Design 3',
+        'page.title.canary': 'MoltenGram Canary • Telegram with Material Design 3',
+        'page.title.desktop': 'MoltenGram Desktop ({os}) • Telegram in Material 3',
+        'page.title.membership': 'AltSquad • Join the Team',
+        'header.osTitle': 'Platform: {os} (click to switch)',
+        'header.osAria': 'Current platform',
+        'header.searchTitle': 'Search client settings',
+        'header.searchAria': 'Search settings',
+        'header.langTitle': 'Language: English (switch to Русский)',
+        'header.langAria': 'Switch language to Russian',
+        'header.themeTitle': 'Theme (Light / Dark)',
+        'header.themeAria': 'Toggle theme',
+        'header.githubTitle': 'Open source code (GitHub)',
+        'header.githubAria': 'Open source code on GitHub',
+        'hero.titleHtml': 'Telegram in<br><span class="text-[var(--primary)]">Material 3 Expressive</span>',
+        'hero.subtitle': 'Fast, open-source client built on NagramX & exDesktop with zero analytics.',
+        'hero.actionsAria': 'Main actions',
+        'hero.downloadTitle': 'Download latest build',
+        'hero.downloadAria': 'Download',
+        'hero.downloadDesktopGithub': 'Open MoltenGram Desktop releases on GitHub',
+        'hero.downloadForOs': 'Download for {os}: {name}{size}',
+        'hero.downloadLatestFile': 'Download latest file: {name}{size}',
+        'hero.archiveTitle': 'Version archive',
+        'hero.fdroidTitle': 'F-Droid repository',
+        'hero.telegramTitle': 'MoltenGram Telegram channel',
+        'hero.telegramAria': 'Telegram channel',
+        'carousel.aria': 'MoltenGram app icons',
+        'carousel.title': 'App Icons',
+        'carousel.iconToast': 'Icon “{title}”',
+        'settings.title': 'Client Settings',
+        'settings.searchPlaceholder': 'Search setting, section, or key (Glyph, Monet, Tor)...',
+        'settings.clearSearch': 'Clear search',
+        'settings.cat.all': 'All',
+        'settings.cat.general': 'General',
+        'settings.cat.appearance': 'Appearance',
+        'settings.cat.chats': 'Chats & Media',
+        'settings.cat.glyph': 'Nothing Glyph',
+        'settings.cat.ayu': 'AyuMoments',
+        'settings.cat.navigation': 'Navigation & Pills',
+        'settings.cat.ai': 'AI & Translate',
+        'settings.cat.other': 'System & Other',
+        'settings.counter': '{filtered} of {total}',
+        'settings.emptyTitle': 'Nothing found',
+        'settings.emptySub': 'Try a different query or switch category',
+        'settings.showAll': 'Show all settings ({count})',
+        'settings.collapse': 'Collapse list',
+        'settings.copyLinkTitle': 'Copy deep link ({link})',
+        'settings.copyLinkAria': 'Copy deep link',
+        'settings.copyLinkToast': 'Deep link copied: {key}',
+        'settings.openTitle': 'Open in MoltenGram ({link})',
+        'settings.openAria': 'Open in client',
+        'footer.copyEmailTitle': 'Copy email',
+        'modal.dragDismiss': 'Drag down to dismiss',
+        'modal.close': 'Close',
+        'fdroid.title': 'F-Droid Repository',
+        'fdroid.subtitle': 'Auto-updates via F-Droid, Droid-ify & Neo Store',
+        'fdroid.repoUrlLabel': 'Repository URL',
+        'fdroid.fingerprintLabel': 'Key Fingerprint (SHA-256)',
+        'fdroid.openClient': 'Open in F-Droid client',
+        'fdroid.openWeb': 'Open repo web page',
+        'archive.title': 'Version Archive',
+        'archive.subtitle': 'Stable releases, beta & canary',
+        'archive.tabRelease': 'Releases',
+        'archive.tabBeta': 'Beta',
+        'archive.searchPlaceholder': 'Search by version, commit, or date...',
+        'archive.latestBadge': 'Latest',
+        'archive.commitPrefix': 'Commit {hash}',
+        'archive.nightlySub': 'Nightly test build',
+        'archive.betaSub': 'Beta build',
+        'archive.stableSub': 'Stable release',
+        'archive.copyCommitTitle': 'Click to copy commit hash',
+        'archive.downloadsTitle': 'GitHub downloads',
+        'archive.downloadApkTitle': 'Download ({meta})',
+        'archive.directLink': 'Direct link',
+        'archive.openGithubTitle': 'Open on GitHub Releases',
+        'archive.emptySearch': 'No results for “{q}”',
+        'archive.emptyTab': 'No builds in this channel yet.',
+        'archive.loadError': 'Failed to load version archive.',
+        'archive.openGithub': 'Open on GitHub',
+        'archive.mb': 'MB',
+        'as.aria': 'AltSquad membership application',
+        'as.title': 'Join AltSquad',
+        'as.subtitle': 'Apply to the MoltenGram development team',
+        'as.rolesHeading': 'Role',
+        'as.rolesMultiple': 'Multiple allowed',
+        'as.rolesSelected': 'Selected: {count}',
+        'as.role.plugins': 'Plugins',
+        'as.role.translation': 'Translation',
+        'as.role.moderation': 'Moderation',
+        'as.role.other': 'Other',
+        'as.customRoleLabel': 'Your role',
+        'as.rolesError': 'Select at least one role',
+        'as.contactHeading': 'Contact',
+        'as.contactLabel': 'Telegram (@username) or email',
+        'as.contactError': 'Enter your Telegram or email',
+        'as.linksLabel': 'GitHub or portfolio (optional)',
+        'as.aboutHeading': 'About you',
+        'as.aboutLabel': 'Experience, stack, and how you want to help',
+        'as.aboutError': 'Write a few lines about yourself',
+        'as.openMail': 'Open email',
+        'as.copy': 'Copy',
+        'as.fillRequired': 'Fill in the required fields',
+        'as.mailCopied': 'Email copied',
+        'toast.copiedDefault': 'Copied to clipboard',
+        'toast.copyFailed': 'Failed to copy',
+        'toast.emailCopied': 'Email altsquad@proton.me copied',
+        'toast.repoCopied': 'Repository URL copied',
+        'toast.fpCopied': 'SHA-256 fingerprint copied',
+        'toast.commitCopied': 'Commit {hash} copied',
+        'toast.commitFallback': 'Commit: {hash}',
+        'toast.directLinkCopied': 'Direct link copied: /download/{channel}'
+      }
+    };
+
+    const SETTINGS_SECTION_EN = {"Основные": "General", "Скорость": "Speed", "Сеть": "Network", "Сеть • Tor": "Network • Tor", "Хранилище": "Storage", "Профиль": "Profile", "Архив": "Archive", "Карты": "Maps", "Уведомления": "Notifications", "Аватарки": "Avatars", "Аватарки • MD3": "Avatars • MD3", "Оформление": "Appearance", "Material Design 3": "Material Design 3", "iOS Design": "iOS Design", "Плавающая кнопка (FAB)": "Floating Action Button (FAB)", "Секции": "Sections", "Размытие и стекло": "Blur & Glass", "Список чатов": "Chat List", "Папки": "Folders", "Плеер": "Player", "Стикеры": "Stickers", "Стикеры и эмодзи": "Stickers & Emoji", "Двойное нажатие": "Double Tap", "Чаты": "Chats", "Сообщения": "Messages", "Ссылки": "Links", "Каналы": "Channels", "Камера": "Camera", "Фото и видео": "Photo & Video", "Расшифровка ГС": "Voice Transcription", "Войсченджер": "Voice Changer", "Nothing Glyph": "Nothing Glyph", "AyuMoments": "AyuMoments", "Режим призрака": "Ghost Mode", "Навигация": "Navigation", "Навигация и FAB": "Navigation & FAB", "Пилюли (Pill Stack)": "Pills (Pill Stack)", "ИИ-ассистент": "AI Assistant", "Переводчик": "Translator", "Облако": "Cloud", "Обновления": "Updates", "Shizuku": "Shizuku", "Плагины": "Plugins", "Экспериментальное": "Experimental", "Резервная копия": "Backup", "Спуфинг устройства": "Device Spoofing", "Сброс": "Reset"};
+    const SETTINGS_TITLE_EN = {"Не округлять числа": "Disable number rounding", "Время с секундами": "Format time with seconds", "Вибрация в приложении": "In-app vibration", "Фильтр символов Zalgo": "Zalgo text filter", "Ускорение загрузки (Download Boost)": "Download speed boost", "Ускорение отправки (Upload Boost)": "Upload speed boost", "Использовать IPv6": "Use IPv6", "Тип DNS (Системный / DoH)": "DNS type (System / DoH)", "Свой сервер DoH": "Custom DoH server", "Встроенный Tor (Orbot)": "Built-in Tor (Orbot)", "Страна выходного узла Tor": "Tor exit node country", "Тип мостов Tor (obfs4 / snowflake / webtunnel)": "Tor bridge type (obfs4 / snowflake / webtunnel)", "Запросить мосты у @GetBridgesBot": "Request bridges from @GetBridgesBot", "Свои строки мостов Tor": "Custom Tor bridge lines", "Сменить цепь Tor (Новая личность)": "New Tor circuit (New Identity)", "Диагностика Tor и журнал событий без IP-адресов": "Tor diagnostics & IP-free event log", "Анимированная 9-лепестковая кнопка Tor (ShrimpNG)": "Animated 9-lobe Tor button (ShrimpNG)", "Сохранять медиа в подпапки чатов": "Save media to chat subfolders", "Путь сохранения файлов": "File save path", "Относительное время захода": "Relative last seen time", "Скрыть номер телефона": "Hide phone number", "Показывать ID и дата-центр (DC)": "Show ID and datacenter (DC)", "Скробблинг музыки Last.fm в профиле": "Last.fm music scrobbling on profile", "Сортировать архив по непрочитанным": "Sort archive by unread", "Скрыть архив из списка чатов": "Hide archive from chat list", "Открывать архив вытягиванием вниз": "Open archive on pull down", "Отключить свайп разархивации": "Disable unarchive swipe", "Провайдер карт (OSMDroid / Google)": "Map provider (OSMDroid / Google)", "Исправление смещения координат (GCJ-02)": "Fix coordinate drifting (GCJ-02)", "Предпросмотр карт в чатах": "Map previews in chats", "Тип службы Push-уведомлений": "Push notification service type", "Шлюз UnifiedPush": "UnifiedPush gateway", "Постоянное фоновое уведомление": "Persistent background notification", "Отключить всплывающие пузыри (Bubbles)": "Disable notification bubbles", "Диагностика статуса Push": "Push status diagnostics", "Оптимизация батареи": "Battery optimization", "Ускорение уведомлений через Shizuku": "Boost notifications via Shizuku", "Скругление углов аватарок": "Avatar corner radius", "Единый радиус аватарок": "Unified avatar corner radius", "Экспрессивные формы аватарок Material 3": "Material 3 Expressive avatar shapes", "Форма аватарок: Пользователи": "Avatar shape: Users", "Форма аватарок: Боты": "Avatar shape: Bots", "Форма аватарок: Группы": "Avatar shape: Groups", "Форма аватарок: Каналы": "Avatar shape: Channels", "Форма аватарок: Избранное и профиль": "Avatar shape: Saved Messages & Profile", "Сбросить формы аватарок к кругу": "Reset avatar shapes to circle", "Динамическая палитра Monet": "Dynamic Monet color palette", "Иконка приложения (10 стилей)": "App icon (10 styles)", "Наборы иконок (Icon Packs)": "Icon Packs", "Наборы эмодзи": "Emoji sets", "Noto Animated Emoji для больших реакций": "Noto Animated Emoji for big reactions", "Форма плавающей кнопки (FAB)": "Floating action button (FAB) shape", "Системный шрифт": "Use system fonts", "Шрифт Ndot для заголовков": "Ndot font for headers", "Стили компонентов Material Design 3": "Material Design 3 component styles", "Индикатор загрузки MD3 Expressive": "MD3 Expressive loading indicator", "Слайдеры в стиле MD3": "MD3 style sliders", "Переключатели (Switches) MD3": "MD3 switches", "Шапка чата в стиле MD3": "MD3 chat header", "Нижняя панель навигации MD3": "MD3 bottom navigation bar", "Скруглённые карточки списков MD3": "MD3 rounded list cards", "Аудиоплеер в стиле MD3": "MD3 audio player", "Мини-плеер в стиле MD3": "MD3 mini-player", "Альбомы медиа как карусель MD3": "Media albums as MD3 carousel", "Стили интерфейса iOS (сворачиваемая группа)": "iOS UI styles (collapsible group)", "Панель навигации в стиле iOS": "iOS style navigation bar", "Шапка чата в стиле iOS": "iOS style chat header", "Liquid Glass (жидкое стекло) для панели навигации": "Liquid Glass for navigation bar", "Liquid Glass (жидкое стекло) для плавающей кнопки (FAB)": "Liquid Glass for floating action button (FAB)", "Настройки меню FAB и действий Speed Dial": "FAB menu & Speed Dial actions", "Форма плавающей кнопки (круг, сквиркл, пилюля, MD3)": "FAB shape (circle, squircle, pill, MD3)", "Цветовая палитра и акцент кнопки FAB": "FAB color palette & accent", "Каплевидное перетекание аватарки (Gooey)": "Gooey avatar morph effect", "Пользовательские темы": "Custom themes", "Радиус скругления секций": "Section corner radius", "Отдельные заголовки секций": "Separate section headers", "Стиль разделителей": "Divider style", "Стеклянный контур элементов": "Glass outline for elements", "Стеклянное меню сообщений": "Glass message context menu", "Принудительное размытие (Force Blur)": "Force blur", "Отключить размытие аватарок": "Disable avatar blur", "Снег в шапке и списке чатов": "Snowfall in header and chat list", "Заголовок по центру": "Center header title", "Скрыть истории (Stories)": "Hide Stories", "Скрыть плавающую кнопку (FAB)": "Hide floating action button (FAB)", "Скрыть строку поиска": "Hide search bar", "Мини-аватарки отправителей в группах": "Sender mini-avatars in groups", "Текст заголовка в шапке": "Custom header title text", "Папки в виде чипов (Chip Folders)": "Chip-style folders (Chip Folders)", "Стиль заголовков вкладок папок": "Folder tab title style", "Счётчик сообщений на вкладках": "Unread counter on folder tabs", "Скрыть вкладку «Все чаты»": "Hide “All Chats” tab", "Настройки аудиоплеера (фон, обложка, тексты песен)": "Audio player settings (background, cover, lyrics)", "Стиль обложки трека (карточка, широкая, винил-диск)": "Track cover style (card, wide, vinyl disc)", "Вращение винилового диска во время воспроизведения": "Spinning vinyl disc during playback", "Размер элементов управления плеером (компактный, обычный, крупный)": "Player controls size (compact, default, large)", "Выравнивание названия трека и исполнителя": "Track title & artist alignment", "Волнистый динамический прогресс-бар трека": "Wavy dynamic seekbar", "Стиль панели действий: выбор кнопок (минимум 2, лайк и поделиться)": "Action bar style: button picker (min 2, like & share)", "Индикатор позиции трека: точка/полоска и толщина линии": "Seekbar thumb indicator: dot/bar & stroke width", "Компактный мини-плеер: форма, обложка и цвета": "Compact mini-player: shape, cover & colors", "Индикатор прогресса мини-плеера (кольцо, линия)": "Mini-player progress indicator (ring, line)", "Автопауза при отключении звука и возобновление при подключении Bluetooth": "Auto-pause on mute & resume on Bluetooth connect", "Синхронизированные тексты песен (Lyrics)": "Synchronized song lyrics", "Плавный переход между треками (Crossfade)": "Smooth track transitions (Crossfade)", "Таймер сна в плеере": "Player sleep timer", "Размер стикеров в чате": "Sticker size in chats", "Скрыть время на стикерах": "Hide timestamp on stickers", "Форма скругления стикеров": "Sticker corner rounding", "Отключить популярные стикеры": "Disable trending stickers", "Кастомные эмодзи без Premium": "Custom emoji without Premium", "Скрыть реакции в каналах и группах": "Hide reactions in channels & groups", "Действие по двойному тапу (входящие)": "Double-tap action (incoming)", "Действие по двойному тапу (исходящие)": "Double-tap action (outgoing)", "Стиль нижней кнопки в каналах": "Channel bottom button style", "Быстрые действия администратора": "Admin quick shortcuts", "Быстрый переход между каналами и темами": "Quick transition between channels & topics", "Скрыть стикер приветствия": "Hide greeting sticker", "Удалять чат для обеих сторон по умолчанию": "Delete chat for both sides by default", "Скрывать клавиатуру при прокрутке чата": "Hide keyboard on chat scroll", "Запятая после упоминания (@username,)": "Add comma after mention (@username,)", "Подсказки команд плагинов": "Plugin command suggestions", "Кастомный эмодзи-статус в профиле без Premium": "Custom profile emoji status without Premium", "Вычисление математики и валют в поле ввода": "Inline math & currency calculation in input", "Скрыть кнопку отправки от имени канала": "Hide “Send as channel” button", "Анимация набора текста и курсора": "Typing & cursor animation", "Убрать хвостики у пузырей сообщений": "Remove message bubble tails", "Плавающее поле ввода MD3": "Floating MD3 chat input bar", "Анимация входящих сообщений": "Incoming message animation", "Анимация исходящих сообщений": "Outgoing message animation", "Иконка карандаша вместо слова «изменено»": "Pencil icon instead of “edited” label", "Индикатор онлайна в шапке и сообщениях": "Online indicator in header & messages", "Показывать результаты опросов до голосования": "Show poll results before voting", "Дата оригинала у пересланных сообщений": "Original date on forwarded messages", "Настройка пунктов контекстного меню сообщения": "Customize message context menu items", "Настройка меню в шапке чата": "Customize chat header menu", "Очистка ссылок от UTM и трекеров при вставке/открытии": "Strip UTM & tracking params on paste/open", "Широкие посты в каналах (от края до края)": "Wide edge-to-edge channel posts", "Лента новостей каналов (Feed)": "Channel news feed (Feed)", "Движок камеры (CameraX / Camera2 / Системная)": "Camera engine (CameraX / Camera2 / System)", "Расширенные настройки камеры (60 FPS, стабилизация)": "Extended camera settings (60 FPS, stabilization)", "Камера по умолчанию для видеокружков": "Default camera for video messages", "Плавный слайдер зума в кружках": "Smooth zoom slider in video messages", "Всегда отправлять фото в HD-качестве": "Always send photos in HD quality", "Поддержка Ultra HDR фотографий": "Ultra HDR photo support", "Предпочитать исходное качество видео": "Prefer original video quality", "Свайп вверх для картинки в картинке (PiP)": "Swipe up for Picture-in-Picture (PiP)", "Отключить датчик приближения при прослушивании ГС": "Disable proximity sensor for voice messages", "Провайдер распознавания речи (Vosk / Whisper / Gemini)": "Speech recognition provider (Vosk / Whisper / Gemini)", "Офлайн-модели распознавания речи Vosk": "Offline Vosk speech recognition models", "Преобразователь голоса (DSP аудиоэффекты для ГС и видеокружков)": "Voice Changer (DSP audio effects for voice & video notes)", "Пресеты: Перегрев ПК (Глитч), 8-Бит, Демон, Бурундук, Эхо, Рация": "Presets: Overheated PC (Glitch), 8-Bit, Demon, Chipmunk, Echo, Walkie-Talkie", "Эффекты аудио: Pitch (Тональность), Freqcrush, Bitcrush, Эхо, Глитчи": "Audio effects: Pitch, Freqcrush, Bitcrush, Echo, Glitch", "Проверка эффектов войсченджера с 3-секундной тестовой записью": "Test voice changer effects with a 3-second recording", "Мгновенное прослушивание тестовой записи без ожидания 3 сек": "Instant playback of test recording without waiting 3s", "Интерфейс Nothing Glyph (Мастер-переключатель)": "Nothing Glyph interface (Master switch)", "Вспышка при новых сообщениях": "Flash on new messages", "Стиль анимации новых сообщений": "New message animation style", "Свечение при входящем звонке": "Glow on incoming calls", "Стиль анимации звонка": "Call animation style", "Свечение при записи голосовых (ГС)": "Glow while recording voice messages", "Свечение при записи кружков и видео": "Glow while recording video messages", "Красный индикатор записи (Rec. Light)": "Red recording indicator (Rec. Light)", "Стиль анимации записи": "Recording animation style", "Сообщения только при выключенном экране": "Message flashes only when screen is off", "Иконка с контрастной инверсией на Glyph Matrix": "High-contrast inverted icon on Glyph Matrix", "Живой предпросмотр глифов на модели смартфона": "Live glyph preview on phone model", "Режим призрака (Ghost Mode)": "Ghost Mode", "Не отправлять статус прочтения сообщений": "Don’t send message read receipts", "Не отправлять статус прочтения историй": "Don’t send story read receipts", "Не отправлять статус «в сети» (Online)": "Don’t send “Online” status", "Не отправлять статус набора текста и записи": "Don’t send typing & recording status", "Спрашивать перед открытием историй": "Ask before opening stories", "Регулярные фильтры сообщений (Regex)": "Regex message filters", "Локальная фиксация времени последнего захода": "Save local last seen timestamp", "Сохранять точное время прочтения": "Save exact read timestamp", "Сохранять удалённые сообщения": "Save deleted messages", "Сохранять историю редактирования сообщений": "Save message edit history", "Сохранять исчезающие и удалённые медиафайлы": "Save disappearing & deleted media", "Полупрозрачность удалённых сообщений": "Translucent deleted messages", "Иконка корзины у удалённых сообщений": "Trash icon on deleted messages", "Пересылка и копирование из закрытых каналов": "Forward & copy from restricted channels", "Экспорт базы сохранённых сообщений": "Export saved messages database", "Очистить базу удалённых сообщений": "Clear deleted messages database", "Навигация и редактор бокового меню": "Navigation & side drawer editor", "Расположение плавающей кнопки (Слева, Центр, Справа)": "FAB alignment (Left, Center, Right)", "Выравнивание кнопки камеры (Рядом с FAB / Скрыта)": "Camera button alignment (Next to FAB / Hidden)", "Режим нижней панели (Показать / Скрыть / Плавающая)": "Bottom bar mode (Show / Hide / Floating)", "Скрыть подписи вкладок нижней панели": "Hide bottom bar tab labels", "Скрыть вкладку «Контакты»": "Hide “Contacts” tab", "Скрыть вкладку «Звонки»": "Hide “Calls” tab", "Скрыть вкладку «Профиль»": "Hide “Profile” tab", "Стек виджетов-пилюль в боковом меню (Погода, Курсы, Музыка)": "Drawer Pill Stack widgets (Weather, Rates, Music)", "Бесконечная прокрутка пилюль": "Infinite pill stack scrolling", "Добавить виджет курса валют / крипты": "Add currency / crypto rate widget", "Настройки виджета погоды": "Weather widget settings", "Настройки ИИ-чата и провайдера LLM": "AI chat & LLM provider settings", "Провайдер и модель ИИ (Gemini, OpenAI, Claude, DeepSeek)": "AI provider & model (Gemini, OpenAI, Claude, DeepSeek)", "API-ключ языковой модели": "LLM API key", "Глубина рассуждений (Reasoning Effort)": "Reasoning Effort level", "Системный промпт и роль ИИ": "System prompt & AI role", "Температура генерации и потоковый вывод": "Generation temperature & streaming output", "Настройки переводчика сообщений": "Message translator settings", "Провайдер перевода (Google, DeepL, Yandex, LLM)": "Translation provider (Google, DeepL, Yandex, LLM)", "Целевой язык перевода": "Target translation language", "Облачная синхронизация настроек в Избранное": "Cloud settings sync via Saved Messages", "Автоматическая синхронизация с облаком": "Automatic cloud sync", "Центр OTA-обновлений MoltenGram": "MoltenGram OTA update center", "Получать тестовые сборки (Canary)": "Receive test builds (Canary)", "Автопроверка обновлений при запуске": "Auto-check updates on launch", "Интеграция с Shizuku (системные привилегии)": "Shizuku integration (system privileges)", "Тихая установка обновлений и APK через Shizuku": "Silent APK & update install via Shizuku", "Оптимизация DEX-профилей (cmd package compile)": "DEX profile optimization (cmd package compile)", "Менеджер плагинов (.plugin)": "Plugin manager (.plugin)", "Настройки каталога плагинов и источников": "Plugin store & repository settings", "Локальный Telegram Premium (иконки и лимиты UI)": "Local Telegram Premium (icons & UI limits)", "Безлимитное закрепление чатов в списке": "Unlimited pinned chats", "Шумоподавление и улучшение голоса в ГС": "Noise suppression & voice enhancement", "Повышенный битрейт записи видеосообщений": "Enhanced video message bitrate", "Отключить фильтрацию чувствительного контента (18+)": "Disable sensitive content filtering (18+)", "Экспорт настроек в файл (.etg)": "Export settings to file (.etg)", "Импорт настроек из файла (.etg)": "Import settings from file (.etg)", "Спуфинг модели смартфона (Google Pixel, Nothing, CMF)": "Device model spoofing (Google Pixel, Nothing, CMF)", "Пресеты Nothing: Phone (4b), Phone (4a Pro), Phone (4a), Phone (3), Phone (3a) Lite, CMF 2 Pro": "Nothing presets: Phone (4b), Phone (4a Pro), Phone (4a), Phone (3), Phone (3a) Lite, CMF 2 Pro", "Пресеты Google Pixel: Pixel 11 Pro, Pixel 11, Pixel 10 Pro, Pixel 10, Pixel 9": "Google Pixel presets: Pixel 11 Pro, Pixel 11, Pixel 10 Pro, Pixel 10, Pixel 9", "Пользовательские пресеты спуфинга (Custom JSON)": "Custom spoofing presets (Custom JSON)", "Сворачиваемые аккордеоны категорий устройств": "Collapsible device category accordions", "Сбросить все настройки MoltenGram": "Reset all MoltenGram settings"};
+
+    const AS_ROLE_EN = {
+      'Android-разработчик (Java / Kotlin)': 'Android Developer (Java / Kotlin)',
+      'Desktop-разработчик (C++ / Qt)': 'Desktop Developer (C++ / Qt)',
+      'UI/UX-дизайнер': 'UI/UX Designer',
+      'Web-разработчик': 'Web Developer',
+      'Разработчик плагинов (.plugin)': 'Plugin Developer (.plugin)',
+      'QA / Тестировщик': 'QA / Tester',
+      'Переводчик / Локализатор': 'Translator / Localizer',
+      'Модератор / Комьюнити': 'Moderator / Community',
+      'Другое': 'Other'
+    };
+
+    let currentLang = (() => {
+      try {
+        const qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+        if (qLang === 'en' || qLang === 'ru') return qLang;
+      } catch (_) {}
+      const saved = safeStorageGet(localStorage, 'mg_lang_v1');
+      if (saved === 'en' || saved === 'ru') return saved;
+      return 'ru';
+    })();
+
+    function t(key, params) {
+      const dict = I18N[currentLang] || I18N.ru;
+      let str = dict[key] !== undefined ? dict[key] : (I18N.ru[key] !== undefined ? I18N.ru[key] : key);
+      if (params) {
+        Object.keys(params).forEach(k => {
+          str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(params[k]));
+        });
+      }
+      return str;
+    }
+
+    function formatDownloadsNote(badgeLabel, n) {
+      if (currentLang === 'en') {
+        const word = n === 1 ? 'time' : 'times';
+        return `${badgeLabel} • Latest update downloaded ${n.toLocaleString('en-US')} ${word}`;
+      }
+      const mod100 = n % 100;
+      const mod10 = n % 10;
+      const word = (mod100 >= 11 && mod100 <= 14) ? 'раз' : (mod10 >= 2 && mod10 <= 4 ? 'раза' : 'раз');
+      return `${badgeLabel} • Последний апдейт скачали ${n.toLocaleString('ru-RU')} ${word}`;
+    }
+
+    function formatArchiveDate(ts) {
+      if (!ts) return '';
+      try {
+        return new Date(ts).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ru-RU', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function formatFileSizeMb(bytes) {
+      if (!bytes) return '';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' ' + t('archive.mb');
+    }
+
+    let latestDownloadsState = null;
+
+    function refreshDownloadsNote() {
+      const dlNote = document.getElementById('latestDownloadsNote');
+      const dlText = document.getElementById('latestDownloadsText');
+      if (!dlNote || !dlText || !latestDownloadsState) return;
+      dlText.textContent = formatDownloadsNote(latestDownloadsState.badgeLabel, latestDownloadsState.count);
+      dlNote.classList.remove('hidden');
+      dlNote.classList.add('inline-flex');
+    }
+
+    function applyLanguage(lang, skipDynamicRefresh) {
+      currentLang = lang === 'en' ? 'en' : 'ru';
+      document.documentElement.setAttribute('lang', currentLang);
+      safeStorageSet(localStorage, 'mg_lang_v1', currentLang);
+
+      const label = currentLang.toUpperCase();
+      const langBtn = document.getElementById('langToggleBtn');
+      const asLangBtn = document.getElementById('asLangToggleBtn');
+      if (langBtn) langBtn.textContent = label;
+      if (asLangBtn) asLangBtn.textContent = label;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        el.innerHTML = t(el.getAttribute('data-i18n-html'));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+      });
+
+      if (!skipDynamicRefresh) {
+        if (typeof applyPlatformUiDefaults === 'function' && typeof currentOs !== 'undefined') {
+          applyPlatformUiDefaults(currentOs);
+        }
+        if (document.documentElement.getAttribute('data-route') === 'membership') {
+          document.title = t('page.title.membership');
+        }
+        refreshDownloadsNote();
+        if (typeof window.__rerenderSettingsCatalog === 'function') {
+          window.__rerenderSettingsCatalog();
+        }
+        if (typeof window.__rerenderArchive === 'function') {
+          window.__rerenderArchive();
+        }
+        if (typeof window.__refreshMembershipI18n === 'function') {
+          window.__refreshMembershipI18n();
+        }
+      }
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'ru' ? 'en' : 'ru');
+    }
+
 
     // -------------------------------------------------------------
     // 1. MD3 12-Lobe Scallop Cookie SVG Path
@@ -2335,14 +2935,14 @@
         document.execCommand('copy');
         showToast(toastMsg);
       } catch (err) {
-        showToast('Не удалось скопировать');
+        showToast(t('toast.copyFailed'));
       }
       document.body.removeChild(textarea);
     }
 
     function copyFingerprint() {
       const el = document.getElementById('fingerprintText');
-      if (el) copyText(el.innerText.trim(), 'Отпечаток SHA-256 скопирован');
+      if (el) copyText(el.innerText.trim(), t('toast.fpCopied'));
     }
 
     // -------------------------------------------------------------
@@ -2355,65 +2955,67 @@
       const activeLabel = document.getElementById('activeIconLabel');
       if (!viewport || !track || !dotsWrap) return;
 
+      const LOCAL_ICONS_BASE = 'https://www.moltenstar.space/icons/appicons/';
       const RAW_GITHUB_BASE = 'https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/';
       const CONTENTS_API_URL = 'https://api.github.com/repos/XtraDamage/moltenstar/contents/icons/appicons';
       const IMAGE_EXT_REGEX = /\.(png|jpe?g|webp|gif|svg)$/i;
 
       const TITLE_OVERRIDES = {
-        'main.png': 'MoltenGram',
-        'coral.png': 'Coral',
-        'magma.png': 'Magma',
-        'burning.png': 'Burning',
-        'nothing.png': 'Nothing OS',
-        'google.png': 'Google',
-        'proton.png': 'Proton',
-        'toxic.png': 'Toxic',
-        'sunshine.png': 'Sunshine',
-        'still_life.png': 'Still Life',
-        'another_chance.png': 'Another Chance',
-        'coffee_break.png': 'Coffee Break',
-        'glacier.png': 'Glacier',
-        'schizophrenia.png': 'Schizophrenia',
-        'childhood.png': 'Childhood',
-        'damaged_file.png': 'Damaged File',
-        'dreams.png': 'Dreams',
-        'fruitiger_aero_glassy.png': 'Frutiger Aero Glassy',
-        'fruitiger_aero_solid.png': 'Frutiger Aero Solid',
-        'fruitiger_aqua.png': 'Frutiger Aqua'
+        'main': 'MoltenGram',
+        'coral': 'Coral',
+        'magma': 'Magma',
+        'burning': 'Burning',
+        'nothing': 'Nothing OS',
+        'google': 'Google',
+        'proton': 'Proton',
+        'toxic': 'Toxic',
+        'sunshine': 'Sunshine',
+        'still_life': 'Still Life',
+        'another_chance': 'Another Chance',
+        'coffee_break': 'Coffee Break',
+        'glacier': 'Glacier',
+        'schizophrenia': 'Schizophrenia',
+        'childhood': 'Childhood',
+        'damaged_file': 'Damaged File',
+        'dreams': 'Dreams',
+        'fruitiger_aero_glassy': 'Frutiger Aero Glassy',
+        'fruitiger_aero_solid': 'Frutiger Aero Solid',
+        'fruitiger_aqua': 'Frutiger Aqua'
       };
 
       const BASE_ICONS = [
-        { file: 'main.png', bg: '#8F1E0A', fg: '#FFDAD2' },
-        { file: 'coral.png', bg: '#B53822', fg: '#FFE0D8' },
-        { file: 'magma.png', bg: '#6E1809', fg: '#FF8A70' },
-        { file: 'burning.png', bg: '#A6340C', fg: '#FFDDB2' },
-        { file: 'nothing.png', bg: '#1E1E1E', fg: '#F5F5F5' },
-        { file: 'google.png', bg: '#004A88', fg: '#D3E8FF' },
-        { file: 'proton.png', bg: '#493388', fg: '#E6DEFF' },
-        { file: 'toxic.png', bg: '#2B5E1A', fg: '#C8F7BE' },
-        { file: 'sunshine.png', bg: '#7A5900', fg: '#FFE89E' },
-        { file: 'still_life.png', bg: '#573F38', fg: '#F2E0DC' },
-        { file: 'another_chance.png', bg: '#2D455C', fg: '#D5E9FA' },
-        { file: 'coffee_break.png', bg: '#54382A', fg: '#F5E0D5' },
-        { file: 'glacier.png', bg: '#155469', fg: '#C7F0FF' },
-        { file: 'schizophrenia.png', bg: '#472647', fg: '#F5D4F5' },
-        { file: 'childhood.png', bg: '#804D24', fg: '#FFE3CC' },
-        { file: 'damaged_file.png', bg: '#332E2D', fg: '#E0D6D3' },
-        { file: 'dreams.png', bg: '#382E6B', fg: '#E0D8FF' },
-        { file: 'fruitiger_aero_glassy.png', bg: '#12647D', fg: '#C7F5FF' },
-        { file: 'fruitiger_aero_solid.png', bg: '#1B6E4E', fg: '#CCF7E3' },
-        { file: 'fruitiger_aqua.png', bg: '#144F85', fg: '#CCE8FF' }
+        { file: 'main.webp', bg: '#8F1E0A', fg: '#FFDAD2' },
+        { file: 'coral.webp', bg: '#B53822', fg: '#FFE0D8' },
+        { file: 'magma.webp', bg: '#6E1809', fg: '#FF8A70' },
+        { file: 'burning.webp', bg: '#A6340C', fg: '#FFDDB2' },
+        { file: 'nothing.webp', bg: '#1E1E1E', fg: '#F5F5F5' },
+        { file: 'google.webp', bg: '#004A88', fg: '#D3E8FF' },
+        { file: 'proton.webp', bg: '#493388', fg: '#E6DEFF' },
+        { file: 'toxic.webp', bg: '#2B5E1A', fg: '#C8F7BE' },
+        { file: 'sunshine.webp', bg: '#7A5900', fg: '#FFE89E' },
+        { file: 'still_life.webp', bg: '#573F38', fg: '#F2E0DC' },
+        { file: 'another_chance.webp', bg: '#2D455C', fg: '#D5E9FA' },
+        { file: 'coffee_break.webp', bg: '#54382A', fg: '#F5E0D5' },
+        { file: 'glacier.webp', bg: '#155469', fg: '#C7F0FF' },
+        { file: 'schizophrenia.webp', bg: '#472647', fg: '#F5D4F5' },
+        { file: 'childhood.webp', bg: '#804D24', fg: '#FFE3CC' },
+        { file: 'damaged_file.webp', bg: '#332E2D', fg: '#E0D6D3' },
+        { file: 'dreams.webp', bg: '#382E6B', fg: '#E0D8FF' },
+        { file: 'fruitiger_aero_glassy.webp', bg: '#12647D', fg: '#C7F5FF' },
+        { file: 'fruitiger_aero_solid.webp', bg: '#1B6E4E', fg: '#CCF7E3' },
+        { file: 'fruitiger_aqua.webp', bg: '#144F85', fg: '#CCE8FF' }
       ];
 
       function formatIconTitle(filename) {
-        const lower = filename.toLowerCase();
-        if (TITLE_OVERRIDES[lower]) return TITLE_OVERRIDES[lower];
-        return filename.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const stem = filename.replace(/\.[^.]+$/, '').toLowerCase();
+        if (TITLE_OVERRIDES[stem]) return TITLE_OVERRIDES[stem];
+        return stem.replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
       }
 
       let appIcons = BASE_ICONS.map(item => ({
         ...item,
         title: formatIconTitle(item.file),
+        localUrl: `${LOCAL_ICONS_BASE}${encodeURIComponent(item.file)}`,
         rawUrl: `${RAW_GITHUB_BASE}${encodeURIComponent(item.file)}`
       }));
 
@@ -2439,9 +3041,15 @@
         return 46 * (1 - (d - 2.0) / 0.6);
       }
 
+      let rafId = null;
+      function scheduleTick() {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
       function snapTo(index) {
         state.velocity = 0;
         state.targetProgress = Math.max(0, Math.min(appIcons.length - 1, index));
+        scheduleTick();
       }
 
       function buildDom() {
@@ -2460,18 +3068,26 @@
 
           const img = document.createElement('img');
           img.className = 'm3-carousel-image';
-          img.src = item.rawUrl;
+          img.src = item.localUrl || item.rawUrl;
           img.alt = '';
           img.draggable = false;
-          img.loading = i < 6 ? 'eager' : 'lazy';
-          img.onerror = function() { this.style.display = 'none'; };
+          img.decoding = 'async';
+          img.loading = i < 3 ? 'eager' : 'lazy';
+          img.onerror = function() {
+            if (!this.dataset.fb && item.rawUrl && this.src !== item.rawUrl) {
+              this.dataset.fb = '1';
+              this.src = item.rawUrl;
+            } else {
+              this.style.display = 'none';
+            }
+          };
 
           card.appendChild(fb);
           card.appendChild(img);
           card.addEventListener('click', () => {
             if (state.dragMoved) return;
             if (i !== Math.round(state.progress)) snapTo(i);
-            else showToast(`Иконка «${item.title}»`);
+            else showToast(t('carousel.iconToast', { title: item.title }));
           });
           track.appendChild(card);
 
@@ -2556,6 +3172,7 @@
         state.lastX = e.clientX;
         state.lastTime = performance.now();
         viewport.setPointerCapture(e.pointerId);
+        scheduleTick();
       });
 
       viewport.addEventListener('pointermove', e => {
@@ -2583,6 +3200,7 @@
         const maxProgress = appIcons.length - 1;
         state.targetProgress = Math.max(0, Math.min(maxProgress, Math.round(state.progress + state.velocity * 4.2)));
         state.velocity *= 0.42;
+        scheduleTick();
       }
 
       viewport.addEventListener('pointerup', endDrag);
@@ -2596,31 +3214,41 @@
         const maxProgress = appIcons.length - 1;
         state.progress = Math.max(0, Math.min(maxProgress, state.progress + delta * 0.004));
         state.targetProgress = Math.round(state.progress);
+        scheduleTick();
         clearTimeout(wheelTimer);
         wheelTimer = setTimeout(() => {
           state.targetProgress = Math.max(0, Math.min(maxProgress, Math.round(state.progress)));
+          scheduleTick();
         }, 90);
       }, { passive: false });
 
       function tick() {
-        if (!document.hidden && htmlEl.getAttribute('data-route') !== 'membership') {
-          const maxProgress = appIcons.length - 1;
-          if (!state.isDragging) {
-            if (Math.abs(state.velocity) > 0.0008) {
-              state.progress += state.velocity;
-              state.velocity *= 0.88;
-              if (state.progress < 0) { state.progress *= 0.75; state.velocity *= 0.5; }
-              else if (state.progress > maxProgress) { state.progress = maxProgress + (state.progress - maxProgress) * 0.75; state.velocity *= 0.5; }
-              state.targetProgress = Math.max(0, Math.min(maxProgress, Math.round(state.progress)));
+        rafId = null;
+        if (document.hidden || htmlEl.getAttribute('data-route') === 'membership') return;
+        const maxProgress = appIcons.length - 1;
+        let keepRunning = state.isDragging;
+
+        if (!state.isDragging) {
+          if (Math.abs(state.velocity) > 0.0008) {
+            state.progress += state.velocity;
+            state.velocity *= 0.88;
+            if (state.progress < 0) { state.progress *= 0.75; state.velocity *= 0.5; }
+            else if (state.progress > maxProgress) { state.progress = maxProgress + (state.progress - maxProgress) * 0.75; state.velocity *= 0.5; }
+            state.targetProgress = Math.max(0, Math.min(maxProgress, Math.round(state.progress)));
+            keepRunning = true;
+          } else {
+            state.velocity = 0;
+            const diff = state.targetProgress - state.progress;
+            if (Math.abs(diff) > 0.0005) {
+              state.progress += diff * 0.16;
+              keepRunning = true;
             } else {
-              state.velocity = 0;
-              const diff = state.targetProgress - state.progress;
-              state.progress = Math.abs(diff) > 0.0005 ? state.progress + diff * 0.16 : state.targetProgress;
+              state.progress = state.targetProgress;
             }
           }
-          render();
         }
-        requestAnimationFrame(tick);
+        render();
+        if (keepRunning) rafId = requestAnimationFrame(tick);
       }
 
       async function syncFutureRepoIcons() {
@@ -2629,13 +3257,16 @@
           if (!res.ok) return;
           const entries = await res.json();
           if (!Array.isArray(entries)) return;
-          const existing = new Set(appIcons.map(i => i.file.toLowerCase()));
+          const existing = new Set(appIcons.map(i => i.file.replace(/\.[^.]+$/, '').toLowerCase()));
           let added = false;
           entries.forEach(e => {
-            if (e && e.type === 'file' && IMAGE_EXT_REGEX.test(e.name) && !existing.has(e.name.toLowerCase())) {
+            const stem = e && e.name ? e.name.replace(/\.[^.]+$/, '').toLowerCase() : '';
+            if (e && e.type === 'file' && IMAGE_EXT_REGEX.test(e.name) && !existing.has(stem)) {
+              existing.add(stem);
               appIcons.push({
                 file: e.name,
                 title: formatIconTitle(e.name),
+                localUrl: `${LOCAL_ICONS_BASE}${encodeURIComponent(e.name)}`,
                 rawUrl: e.download_url || `${RAW_GITHUB_BASE}${encodeURIComponent(e.name)}`
               });
               added = true;
@@ -2649,8 +3280,11 @@
       measure();
       buildDom();
       render();
-      requestAnimationFrame(tick);
-      syncFutureRepoIcons();
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(() => syncFutureRepoIcons(), { timeout: 3000 });
+      } else {
+        setTimeout(syncFutureRepoIcons, 2000);
+      }
     })();
 
     // -------------------------------------------------------------
@@ -2924,30 +3558,44 @@
         if (el) el.textContent = counts[cat];
       });
 
+      function getSettingSection(item) {
+        return currentLang === 'en' ? (SETTINGS_SECTION_EN[item.section] || item.section) : item.section;
+      }
+
+      function getSettingTitle(item) {
+        return currentLang === 'en' ? (SETTINGS_TITLE_EN[item.title] || item.title) : item.title;
+      }
+
       function renderItemHtml(item, isFirst, isLast) {
         const cls = `m3-setting-item${isFirst ? ' is-first' : ''}${isLast ? ' is-last' : ''}`;
+        const secLabel = getSettingSection(item);
+        const titleLabel = getSettingTitle(item);
+        const copyTitle = t('settings.copyLinkTitle', { link: item.link });
+        const copyAria = t('settings.copyLinkAria');
+        const openTitle = t('settings.openTitle', { link: item.link });
+        const openAria = t('settings.openAria');
         return `
           <div class="${cls}">
             <a href="${item.link}" class="min-w-0 flex-1 no-underline text-inherit">
               <div class="flex items-center gap-1.5 mb-0.5">
-                <span class="text-[11px] font-bold text-[var(--primary)] truncate">${item.section}</span>
+                <span class="text-[11px] font-bold text-[var(--primary)] truncate">${secLabel}</span>
                 <span class="text-[10px] opacity-35">•</span>
                 <code class="text-[11px] font-mono text-[var(--outline)] truncate">${item.key}</code>
               </div>
-              <div class="text-sm font-semibold text-[var(--on-surface)] leading-snug">${item.title}</div>
+              <div class="text-sm font-semibold text-[var(--on-surface)] leading-snug">${titleLabel}</div>
             </a>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button"
-                      onclick="copyText('${item.link}', 'Диплинк скопирован: ${item.key}')"
+                      onclick="copyText('${item.link}', t('settings.copyLinkToast', { key: '${item.key}' }))"
                       class="m3-setting-action"
-                      title="Скопировать диплинк (${item.link})"
-                      aria-label="Скопировать диплинк">
+                      title="${copyTitle}"
+                      aria-label="${copyAria}">
                 <svg class="inline-block shrink-0 fill-current" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
               </button>
               <a href="${item.link}"
                  class="m3-setting-action open-btn"
-                 title="Открыть в MoltenGram (${item.link})"
-                 aria-label="Открыть в клиенте">
+                 title="${openTitle}"
+                 aria-label="${openAria}">
                 <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/></svg>
               </a>
             </div>
@@ -3058,8 +3706,12 @@
       }
 
       const PREPARED_SETTINGS = CLIENT_SETTINGS.map(item => {
-        const titleN = normStr(item.title);
-        const sectionN = normStr(item.section);
+        const titleRuN = normStr(item.title);
+        const titleEnN = normStr(SETTINGS_TITLE_EN[item.title] || '');
+        const titleN = `${titleRuN} ${titleEnN}`;
+        const sectionRuN = normStr(item.section);
+        const sectionEnN = normStr(SETTINGS_SECTION_EN[item.section] || '');
+        const sectionN = `${sectionRuN} ${sectionEnN}`;
         const keyN = normStr(item.key);
         const linkN = normStr(item.link);
         const camelSplit = item.key.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
@@ -3118,13 +3770,13 @@
           filtered = scored.map(x => x.item);
         }
 
-        counterLabel.textContent = `${filtered.length} из ${CLIENT_SETTINGS.length}`;
+        counterLabel.textContent = t('settings.counter', { filtered: filtered.length, total: CLIENT_SETTINGS.length });
 
         if (!filtered.length) {
           listContainer.innerHTML = `
             <div class="rounded-[24px] bg-[var(--surface-container-low)] px-6 py-8 text-center">
-              <div class="text-sm font-semibold text-[var(--on-surface)] mb-1">Ничего не найдено</div>
-              <div class="text-xs text-[var(--outline)]">Попробуйте другой запрос или переключите категорию</div>
+              <div class="text-sm font-semibold text-[var(--on-surface)] mb-1">${t('settings.emptyTitle')}</div>
+              <div class="text-xs text-[var(--outline)]">${t('settings.emptySub')}</div>
             </div>
           `;
           expandWrap.classList.add('hidden');
@@ -3146,7 +3798,7 @@
           `;
           expandWrap.classList.remove('hidden');
           expandBtn.classList.toggle('expand-active', isExpanded);
-          expandText.textContent = isExpanded ? 'Свернуть список' : `Показать все настройки (${filtered.length})`;
+          expandText.textContent = isExpanded ? t('settings.collapse') : t('settings.showAll', { count: filtered.length });
         } else {
           listContainer.innerHTML = filtered
             .map((item, idx) => renderItemHtml(item, idx === 0, idx === filtered.length - 1))
@@ -3187,7 +3839,7 @@
         if (accordion) {
           accordion.classList.toggle('is-expanded', isExpanded);
           expandBtn.classList.toggle('expand-active', isExpanded);
-          expandText.textContent = isExpanded ? 'Свернуть список' : `Показать все настройки (${CLIENT_SETTINGS.length})`;
+          expandText.textContent = isExpanded ? t('settings.collapse') : t('settings.showAll', { count: CLIENT_SETTINGS.length });
           const lastPrimary = listContainer.children[DEFAULT_LIMIT - 1];
           if (lastPrimary) lastPrimary.classList.toggle('is-last', !isExpanded);
           if (!isExpanded) {
@@ -3220,6 +3872,7 @@
         });
       }
 
+      window.__rerenderSettingsCatalog = renderCatalog;
       renderCatalog();
     })();
 
@@ -3385,22 +4038,14 @@
     function copyCommitHash(e, hash) {
       if (e) e.stopPropagation();
       if (!hash) return;
-      navigator.clipboard.writeText(hash).then(() => {
-        showToast('Коммит ' + hash + ' скопирован');
-      }).catch(() => {
-        showToast('Коммит: ' + hash);
-      });
+      copyText(hash, t('toast.commitCopied', { hash }));
     }
 
     function copyDirectLink(e, channel) {
       if (e) e.stopPropagation();
       const origin = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : 'https://www.moltenstar.space';
       const url = `${origin}/download/${channel}`;
-      navigator.clipboard.writeText(url).then(() => {
-        showToast('Прямая ссылка скопирована: /download/' + channel);
-      }).catch(() => {
-        showToast(url);
-      });
+      copyText(url, t('toast.directLinkCopied', { channel }));
     }
 
     async function fetchArchiveReleases() {
@@ -3431,10 +4076,10 @@
               name,
               subtitle: `${OS_META[currentOs].label} • ${mainAsset.name}`,
               commit: (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '',
-              date: (mainAsset.updated_at || r.published_at || r.created_at)
-                ? new Date(mainAsset.updated_at || r.published_at || r.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })
-                : '',
-              size: mainAsset.size ? (mainAsset.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+              rawDate: mainAsset.updated_at || r.published_at || r.created_at || '',
+              rawSize: mainAsset.size || 0,
+              date: formatArchiveDate(mainAsset.updated_at || r.published_at || r.created_at),
+              size: formatFileSizeMb(mainAsset.size),
               downloads: osDownloads,
               timestamp: new Date(mainAsset.updated_at || mainAsset.created_at || r.published_at || r.created_at || 0).getTime(),
               downloadUrl: mainAsset.browser_download_url,
@@ -3482,11 +4127,14 @@
               const buildNum = m[2] ? `#${m[2]}` : '';
               archiveData.canary.push({
                 version: 'Canary ' + (buildNum || commit || apk.name.replace('.apk', '')),
-                subtitle: commit ? `Коммит ${commit}` : 'Nightly тест-билд',
+                subtitleKind: commit ? 'commit' : 'nightly',
+                subtitle: commit ? t('archive.commitPrefix', { hash: commit }) : t('archive.nightlySub'),
                 commit: commit,
                 buildNum: buildNum,
-                date: apk.updated_at ? new Date(apk.updated_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
-                size: apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+                rawDate: apk.updated_at || '',
+                rawSize: apk.size || 0,
+                date: formatArchiveDate(apk.updated_at),
+                size: formatFileSizeMb(apk.size),
                 downloads: typeof apk.download_count === 'number' ? apk.download_count : 0,
                 timestamp: new Date(apk.updated_at || apk.created_at || 0).getTime(),
                 downloadUrl: apk.browser_download_url,
@@ -3502,10 +4150,13 @@
             archiveData.beta.push({
               version: r.tag_name,
               name: name,
-              subtitle: name.includes('«') ? name.split('—')[1] || name.split('«')[1]?.replace('»', '') || '' : 'Бета-версия',
+              subtitleKind: name.includes('«') ? 'custom' : 'beta',
+              subtitle: name.includes('«') ? name.split('—')[1] || name.split('«')[1]?.replace('»', '') || '' : t('archive.betaSub'),
               commit: (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '',
-              date: r.created_at ? new Date(r.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
-              size: mainApk && mainApk.size ? (mainApk.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+              rawDate: r.created_at || '',
+              rawSize: mainApk && mainApk.size ? mainApk.size : 0,
+              date: formatArchiveDate(r.created_at),
+              size: formatFileSizeMb(mainApk && mainApk.size),
               downloads: relDownloads,
               timestamp: new Date((mainApk && (mainApk.updated_at || mainApk.created_at)) || r.published_at || r.created_at || 0).getTime(),
               downloadUrl: mainApk ? mainApk.browser_download_url : (r.html_url || ''),
@@ -3521,10 +4172,13 @@
             archiveData.release.push({
               version: r.tag_name,
               name: name,
-              subtitle: name.includes('—') ? name.split('—')[1] : (name.includes('–') ? name.split('–')[1] : 'Стабильный релиз'),
+              subtitleKind: (name.includes('—') || name.includes('–')) ? 'custom' : 'stable',
+              subtitle: name.includes('—') ? name.split('—')[1] : (name.includes('–') ? name.split('–')[1] : t('archive.stableSub')),
               commit: (r.target_commitish && r.target_commitish.length === 40) ? r.target_commitish.substring(0, 7) : '',
-              date: r.created_at ? new Date(r.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
-              size: mainApk && mainApk.size ? (mainApk.size / (1024 * 1024)).toFixed(1) + ' МБ' : '',
+              rawDate: r.created_at || '',
+              rawSize: mainApk && mainApk.size ? mainApk.size : 0,
+              date: formatArchiveDate(r.created_at),
+              size: formatFileSizeMb(mainApk && mainApk.size),
               downloads: relDownloads,
               timestamp: new Date((mainApk && (mainApk.updated_at || mainApk.created_at)) || r.published_at || r.created_at || 0).getTime(),
               downloadUrl: mainApk ? mainApk.browser_download_url : (r.html_url || ''),
@@ -3552,9 +4206,9 @@
             <div class="w-12 h-12 rounded-2xl bg-[var(--surface-container-high)] flex items-center justify-center text-[var(--text-sub)]">
               <svg class="inline-block shrink-0 fill-current text-2xl" style="width:20px;height:20px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46C10.21 6.23 11.08 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3 0 1.13-.64 2.11-1.56 2.62l1.45 1.45C23.16 18.16 24 16.68 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74C2.56 8.15 0 10.77 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"/></svg>
             </div>
-            <span>Не удалось загрузить архив версий.</span>
+            <span>${t('archive.loadError')}</span>
             <a href="https://github.com/AltSquad/MoltenGram/releases" target="_blank" rel="noopener" class="m3-btn m3-btn-tonal !py-2 !px-4 text-xs inline-flex items-center gap-1.5 shadow-sm">
-              <span>Открыть на GitHub</span>
+              <span>${t('archive.openGithub')}</span>
               <svg class="inline-block shrink-0 fill-current" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/></svg>
             </a>
           </div>
@@ -3605,8 +4259,8 @@
       if (!items.length) {
         listEl.innerHTML = `
           <div class="py-12 text-center text-xs text-[var(--text-muted)] flex flex-col items-center justify-center gap-2">
-            <span class="material-symbols-rounded text-3xl text-[var(--text-sub)] opacity-60">search_off</span>
-            <span>${q ? 'По запросу «' + q + '» ничего не найдено' : 'В этом разделе пока нет сборок.'}</span>
+            <svg class="inline-block shrink-0 fill-current text-[var(--text-sub)] opacity-60" style="width:30px;height:30px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm2.47-6.53L10.91 8.53 9.5 7.12 8.09 8.53 7.03 7.47 8.44 6.06 7.03 4.65 8.09 3.59 9.5 5l1.41-1.41 1.06 1.06-1.41 1.41 1.41 1.41z"/></svg>
+            <span>${q ? t('archive.emptySearch', { q }) : t('archive.emptyTab')}</span>
           </div>
         `;
         return;
@@ -3633,6 +4287,14 @@
         }
 
         const staggerDelay = Math.min(idx, 14);
+        const itemDate = item.rawDate ? formatArchiveDate(item.rawDate) : item.date;
+        const itemSize = item.rawSize ? formatFileSizeMb(item.rawSize) : item.size;
+        const itemSub = item.subtitleKind === 'stable'
+          ? t('archive.stableSub')
+          : (item.subtitleKind === 'beta'
+            ? t('archive.betaSub')
+            : (item.subtitleKind === 'nightly' ? t('archive.nightlySub') : item.subtitle));
+        const numLocale = currentLang === 'en' ? 'en-US' : 'ru-RU';
 
         return `
           <div class="archive-card ${isLatest ? 'is-latest' : ''}" style="--stagger: ${staggerDelay};">
@@ -3645,38 +4307,38 @@
                   <span class="font-bold text-sm text-[var(--text)] leading-tight tracking-tight">${item.version}</span>
                   ${isLatest ? `
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--primary-container)] text-[var(--on-primary-container)]">
-                      Свежая
+                      ${t('archive.latestBadge')}
                     </span>
                   ` : ''}
                   ${item.commit ? `
-                    <button type="button" class="archive-commit-chip" onclick="copyCommitHash(event, '${item.commit}')" title="Нажмите, чтобы скопировать хеш коммита">
+                    <button type="button" class="archive-commit-chip" onclick="copyCommitHash(event, '${item.commit}')" title="${t('archive.copyCommitTitle')}">
                       <svg class="inline-block shrink-0 fill-current" style="width:12px;height:12px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.9 11a5 5 0 0 0-9.8 0H2v2h5.1a5 5 0 0 0 9.8 0H22v-2h-5.1zM12 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
                       <span>${item.commit}</span>
                     </button>
                   ` : ''}
                 </div>
-                ${item.subtitle && !item.commit ? `
-                  <div class="text-[11.5px] font-medium text-[var(--text-sub)] truncate max-w-[260px] mb-0.5">${item.subtitle}</div>
+                ${itemSub && !item.commit ? `
+                  <div class="text-[11.5px] font-medium text-[var(--text-sub)] truncate max-w-[260px] mb-0.5">${itemSub}</div>
                 ` : ''}
                 <div class="flex items-center gap-2 text-[11px] text-[var(--text-muted)] font-medium">
-                  ${item.date ? `
+                  ${itemDate ? `
                     <span class="flex items-center gap-1">
                       <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
-                      <span>${item.date}</span>
+                      <span>${itemDate}</span>
                     </span>
                   ` : ''}
-                  ${item.date && item.size ? `<span class="opacity-40">•</span>` : ''}
-                  ${item.size ? `
+                  ${itemDate && itemSize ? `<span class="opacity-40">•</span>` : ''}
+                  ${itemSize ? `
                     <span class="flex items-center gap-1 font-mono">
                       <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
-                      <span>${item.size}</span>
+                      <span>${itemSize}</span>
                     </span>
                   ` : ''}
                   ${typeof item.downloads === 'number' ? `
-                    ${(item.date || item.size) ? `<span class="opacity-40">•</span>` : ''}
-                    <span class="flex items-center gap-1" title="Скачиваний на GitHub">
+                    ${(itemDate || itemSize) ? `<span class="opacity-40">•</span>` : ''}
+                    <span class="flex items-center gap-1" title="${t('archive.downloadsTitle')}">
                       <svg class="inline-block shrink-0 fill-current opacity-70" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z"/></svg>
-                      <span>${item.downloads.toLocaleString('ru-RU')}</span>
+                      <span>${item.downloads.toLocaleString(numLocale)}</span>
                     </span>
                   ` : ''}
                 </div>
@@ -3687,14 +4349,14 @@
               ${item.downloadUrl ? `
                 <a href="${item.downloadUrl}"
                    class="archive-action-btn btn-download"
-                   title="Скачать APK (${item.size || 'Прямая ссылка'})">
+                   title="${t('archive.downloadApkTitle', { meta: itemSize || t('archive.directLink') })}">
                   <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z"/></svg>
                 </a>
               ` : ''}
               ${item.releaseUrl ? `
                 <a href="${item.releaseUrl}" target="_blank" rel="noopener"
                    class="archive-action-btn btn-github"
-                   title="Открыть на GitHub Releases">
+                   title="${t('archive.openGithubTitle')}">
                   <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
                 </a>
               ` : ''}
@@ -3703,6 +4365,7 @@
         `;
       }).join('');
     }
+    window.__rerenderArchive = () => { if (archiveLoaded) renderArchiveTab(); };
 
     // -------------------------------------------------------------
     // 7. OS Detection & Channel-aware Latest Release Resolver (Original)
@@ -3793,7 +4456,10 @@
       const btnEl = document.getElementById('headerOsBtn');
       if (iconEl) iconEl.innerHTML = meta.svg;
       if (labelEl) labelEl.textContent = meta.label;
-      if (btnEl) btnEl.title = `Платформа: ${meta.label} (нажмите для смены)`;
+      if (btnEl) {
+        btnEl.title = t('header.osTitle', { os: meta.label });
+        btnEl.setAttribute('aria-label', t('header.osAria'));
+      }
     }
 
     function applyPlatformUiDefaults(os) {
@@ -3813,17 +4479,17 @@
 
       if (os === 'android') {
         if (activeChannel === 'beta') {
-          document.title = 'MoltenGram Beta • Telegram с Material Design 3';
+          document.title = t('page.title.beta');
           if (mainBtn) mainBtn.href = 'https://www.moltenstar.space/download/beta';
         } else if (activeChannel === 'canary') {
-          document.title = 'MoltenGram Canary • Telegram с Material Design 3';
+          document.title = t('page.title.canary');
           if (mainBtn) mainBtn.href = 'https://www.moltenstar.space/download/canary';
         } else {
-          document.title = 'MoltenGram • Telegram с Material Design 3';
+          document.title = t('page.title.release');
           if (mainBtn) mainBtn.href = 'https://www.moltenstar.space/download';
         }
       } else {
-        document.title = `MoltenGram Desktop (${meta.label}) • Telegram в стиле Material 3`;
+        document.title = t('page.title.desktop', { os: meta.label });
         if (mainBtn) mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
       }
     }
@@ -3916,9 +4582,10 @@
           if (matches.length === 0) {
             if (mainBtn) {
               mainBtn.href = 'https://github.com/AltSquad/MoltenGram-Desktop/releases';
-              mainBtn.title = 'Открыть релизы MoltenGram Desktop на GitHub';
+              mainBtn.title = t('hero.downloadDesktopGithub');
             }
-                if (dlNote) {
+            latestDownloadsState = null;
+            if (dlNote) {
               dlNote.classList.add('hidden');
               dlNote.classList.remove('inline-flex');
             }
@@ -3934,8 +4601,8 @@
           const best = matches[0];
           if (mainBtn) {
             mainBtn.href = best.url;
-            const sizeStr = best.size ? ` (${(best.size / (1024 * 1024)).toFixed(1)} МБ)` : '';
-            mainBtn.title = `Скачать для ${OS_META[os].label}: ${best.name}${sizeStr}`;
+            const sizeStr = best.size ? ` (${formatFileSizeMb(best.size)})` : '';
+            mainBtn.title = t('hero.downloadForOs', { os: OS_META[os].label, name: best.name, size: sizeStr });
           }
           const verFromName = (best.name || '').match(/(\d+\.\d+\.\d+)/);
           const cleanTag = best.tagLower === 'canary'
@@ -3943,13 +4610,8 @@
             : (best.tag || 'Desktop').replace(/^v/i, '');
 
           if (dlNote && dlText && typeof best.downloads === 'number') {
-            const n = best.downloads;
-            const mod100 = n % 100;
-            const mod10 = n % 10;
-            const word = (mod100 >= 11 && mod100 <= 14) ? 'раз' : (mod10 >= 2 && mod10 <= 4 ? 'раза' : 'раз');
-            dlText.textContent = `${badgeLabel} • Последний апдейт скачали ${n.toLocaleString('ru-RU')} ${word}`;
-            dlNote.classList.remove('hidden');
-            dlNote.classList.add('inline-flex');
+            latestDownloadsState = { badgeLabel: cleanTag, count: best.downloads };
+            refreshDownloadsNote();
           }
         } catch (err) {
           console.warn('Could not auto-fetch latest Desktop build:', err);
@@ -4017,8 +4679,8 @@
 
         if (mainBtn) {
           mainBtn.href = latest.url;
-          const sizeStr = latest.size ? ` (${(latest.size / (1024 * 1024)).toFixed(1)} МБ)` : '';
-          mainBtn.title = `Скачать последний файл: ${latest.name}${sizeStr}`;
+          const sizeStr = latest.size ? ` (${formatFileSizeMb(latest.size)})` : '';
+          mainBtn.title = t('hero.downloadLatestFile', { name: latest.name, size: sizeStr });
         }
 
         let badgeLabel = latest.tag || 'v12.10.6';
@@ -4054,13 +4716,8 @@
 
 
         if (dlNote && dlText && typeof latest.downloads === 'number') {
-          const n = latest.downloads;
-          const mod100 = n % 100;
-          const mod10 = n % 10;
-          const word = (mod100 >= 11 && mod100 <= 14) ? 'раз' : (mod10 >= 2 && mod10 <= 4 ? 'раза' : 'раз');
-          dlText.textContent = `${badgeLabel} • Последний апдейт скачали ${n.toLocaleString('ru-RU')} ${word}`;
-          dlNote.classList.remove('hidden');
-          dlNote.classList.add('inline-flex');
+          latestDownloadsState = { badgeLabel, count: latest.downloads };
+          refreshDownloadsNote();
         }
       } catch (e) {
         // Fallback silently to default link
@@ -4109,7 +4766,7 @@
         const active = isMembershipLocation();
         if (active) {
           document.documentElement.setAttribute('data-route', 'membership');
-          document.title = 'AltSquad • Вступить в команду';
+          document.title = t('page.title.membership');
           if (metaThemeColor) metaThemeColor.setAttribute('content', '#20242d');
           window.scrollTo({ top: 0, behavior: 'auto' });
         } else {
@@ -4152,11 +4809,12 @@
       function getResolvedRoles() {
         const list = [];
         selectedRoles.forEach(r => {
+          const localized = currentLang === 'en' ? (AS_ROLE_EN[r] || r) : r;
           if (r === 'Другое') {
             const custom = (customRoleInput?.value || '').trim();
-            list.push(custom ? `Другое (${custom})` : 'Другое');
+            list.push(custom ? `${localized} (${custom})` : localized);
           } else {
-            list.push(r);
+            list.push(localized);
           }
         });
         return list;
@@ -4164,28 +4822,37 @@
 
       function buildMembershipMail() {
         const roles = getResolvedRoles();
-        const rolesText = roles.length ? roles.join(', ') : 'не выбрано';
-        const contact = (contactInput?.value || '').trim() || 'не указан';
+        const isEn = currentLang === 'en';
+        const rolesText = roles.length ? roles.join(', ') : (isEn ? 'not selected' : 'не выбрано');
+        const contact = (contactInput?.value || '').trim() || (isEn ? 'not provided' : 'не указан');
         const links = (linksInput?.value || '').trim();
         const about = (aboutInput?.value || '').trim() || '—';
 
         const subject = roles.length
-          ? `[AltSquad] Заявка: ${roles.slice(0, 2).join(', ')}${roles.length > 2 ? ' и др.' : ''}`
-          : '[AltSquad] Заявка на вступление';
+          ? (isEn
+            ? `[AltSquad] Application: ${roles.slice(0, 2).join(', ')}${roles.length > 2 ? ' & more' : ''}`
+            : `[AltSquad] Заявка: ${roles.slice(0, 2).join(', ')}${roles.length > 2 ? ' и др.' : ''}`)
+          : (isEn ? '[AltSquad] Team Application' : '[AltSquad] Заявка на вступление');
 
-        const lines = [
-          'Привет, AltSquad!',
-          '',
-          `Направление: ${rolesText}`,
-          `Контакт: ${contact}`
-        ];
+        const lines = isEn
+          ? ['Hi AltSquad!', '', `Role: ${rolesText}`, `Contact: ${contact}`]
+          : ['Привет, AltSquad!', '', `Направление: ${rolesText}`, `Контакт: ${contact}`];
         if (links) {
-          lines.push(`GitHub / портфолио: ${links}`);
+          lines.push(isEn ? `GitHub / portfolio: ${links}` : `GitHub / портфолио: ${links}`);
         }
-        lines.push('', 'О себе:', about);
+        lines.push('', isEn ? 'About me:' : 'О себе:', about);
 
         return { subject, body: lines.join('\n') };
       }
+
+      function updateRolesCounter() {
+        if (rolesCounter) {
+          rolesCounter.textContent = selectedRoles.size > 0
+            ? t('as.rolesSelected', { count: selectedRoles.size })
+            : t('as.rolesMultiple');
+        }
+      }
+      window.__refreshMembershipI18n = updateRolesCounter;
 
       if (rolesContainer) {
         rolesContainer.addEventListener('click', e => {
@@ -4205,11 +4872,7 @@
           if (customRoleWrap) {
             customRoleWrap.classList.toggle('hidden', !selectedRoles.has('Другое'));
           }
-          if (rolesCounter) {
-            rolesCounter.textContent = selectedRoles.size > 0
-              ? `Выбрано: ${selectedRoles.size}`
-              : 'Можно несколько';
-          }
+          updateRolesCounter();
           if (selectedRoles.size > 0 && rolesError) {
             rolesError.classList.add('hidden');
           }
@@ -4258,7 +4921,7 @@
         form.addEventListener('submit', e => {
           e.preventDefault();
           if (!validateForm()) {
-            showToast('Заполни обязательные поля');
+            showToast(t('as.fillRequired'));
             return;
           }
           const { subject, body } = buildMembershipMail();
@@ -4269,13 +4932,17 @@
       if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', () => {
           const { subject, body } = buildMembershipMail();
-          const fullText = `Кому: ${MEMBERSHIP_EMAIL}\nТема: ${subject}\n\n${body}`;
-          copyText(fullText, 'Письмо скопировано');
+          const fullText = currentLang === 'en'
+            ? `To: ${MEMBERSHIP_EMAIL}\nSubject: ${subject}\n\n${body}`
+            : `Кому: ${MEMBERSHIP_EMAIL}\nТема: ${subject}\n\n${body}`;
+          copyText(fullText, t('as.mailCopied'));
         });
       }
 
       syncMembershipRoute();
+      updateRolesCounter();
     })();
+    applyLanguage(currentLang);
 
     // -------------------------------------------------------------
     // 9. MD3 Expressive Wavy Divider (single <path> with real rounded end caps)
@@ -4683,8 +5350,9 @@
       let morphRaf = null;
       let releaseSpringRaf = null;
 
-      // Live vertical spring state for juicy underdamped M3 Expressive snap-back on release
-      const posSpring = { y: -24, vy: 0, targetY: -24, scale: 0.2, vs: 0, targetScale: 0.2, mainY: 0, vMainY: 0, targetMainY: 0 };
+      // Live vertical spring state: tucked completely above the very top edge of the screen (-64px)
+      const HIDDEN_Y = -64;
+      const posSpring = { y: HIDDEN_Y, vy: 0, targetY: HIDDEN_Y, scale: 0.86, vs: 0, targetScale: 0.86, mainY: 0, vMainY: 0, targetMainY: 0 };
       const POS_STIFF = 260;
       const POS_DAMP = 2 * 0.44 * Math.sqrt(POS_STIFF); // noticeably bouncy M3E spatial spring (dampingRatio = 0.44)
 
@@ -4728,7 +5396,7 @@
           const clampedScale = Math.max(0.05, posSpring.scale);
           container.style.transform = `translate3d(-50%, ${posSpring.y.toFixed(2)}px, 0) scale(${clampedScale.toFixed(3)})`;
           if (hideWhenSettled) {
-            const fade = Math.max(0, Math.min(1, (posSpring.y + 18) / 48));
+            const fade = Math.max(0, Math.min(1, (posSpring.y + 58) / 20));
             container.style.opacity = fade.toFixed(3);
           } else {
             container.style.opacity = '1';
@@ -4775,11 +5443,11 @@
 
       function resetIndicator() {
         container.classList.remove('is-armed', 'is-refreshing');
-        posSpring.targetY = -28;
-        posSpring.targetScale = 0.2;
+        posSpring.targetY = HIDDEN_Y;
+        posSpring.targetScale = 0.86;
         posSpring.targetMainY = 0;
-        // Slight upward snap impulse
-        posSpring.vy -= 140;
+        // Slight upward snap impulse back past the very top edge
+        posSpring.vy -= 180;
         runReleaseSpring(true);
         armed = false;
         pullDist = 0;
@@ -4790,8 +5458,8 @@
         container.classList.add('is-refreshing');
         container.classList.remove('is-armed');
 
-        // Spring-bounce indicator up into resting slot (with overshoot!)
-        posSpring.targetY = 58;
+        // Spring-bounce indicator into resting slot (with overshoot!)
+        posSpring.targetY = 72;
         posSpring.targetScale = 1.0;
         posSpring.targetMainY = 52;
         posSpring.vy -= 180 * Math.min(1.6, windupEnergy);
@@ -4827,9 +5495,9 @@
         pulling = true;
         pullDist = 0;
         armed = false;
-        posSpring.y = -10;
+        posSpring.y = HIDDEN_Y;
         posSpring.vy = 0;
-        posSpring.scale = 0.25;
+        posSpring.scale = 0.86;
         posSpring.vs = 0;
         posSpring.mainY = 0;
         posSpring.vMainY = 0;
@@ -4852,12 +5520,11 @@
         }
         if (e.cancelable) e.preventDefault();
 
-        // Infinite asymptotic rubber-band resistance: NO hard cap, progressively stronger resistance the further you pull!
-        // Logarithmic curve: responsive near top, increasingly taut further down
+        // Infinite asymptotic rubber-band resistance: emerges from the very top edge of the screen over the top bar
         pullDist = 56 * Math.log1p(dy / 42);
         const progress = Math.min(1, pullDist / THRESHOLD);
-        const yPos = 6 + pullDist * 0.82;
-        const scale = 0.28 + progress * 0.72 + Math.max(0, (pullDist - THRESHOLD) * 0.0018);
+        const yPos = -56 + pullDist * 1.78;
+        const scale = 0.86 + progress * 0.14 + Math.max(0, (pullDist - THRESHOLD) * 0.0018);
         const mainShift = pullDist * 0.64;
 
         posSpring.y = yPos;
@@ -4865,7 +5532,7 @@
         posSpring.mainY = mainShift;
 
         container.style.transform = `translate3d(-50%, ${yPos.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        container.style.opacity = String(Math.min(1, progress * 1.6));
+        container.style.opacity = String(Math.max(0, Math.min(1, (yPos + 54) / 18)));
         if (mainEl) {
           mainEl.style.transform = `translate3d(0, ${mainShift.toFixed(1)}px, 0)`;
         }
