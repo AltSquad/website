@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MoltenGram • GitHub Repository</title>
+  <meta name="description" content="Живая витрина открытых репозиториев AltSquad/MoltenGram и AltSquad/MoltenGram-Desktop в стиле Material 3 Expressive.">
+  <meta name="theme-color" content="#360910" id="theme-color-meta">
+  <link rel="icon" type="image/x-icon" href="https://www.moltenstar.space/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://www.moltenstar.space/favicon-48x48.png">
+  <script>
+    (function () {
+      var th = 'dark';
+      try {
+        var saved = localStorage.getItem('mg_theme_v3');
+        if (saved === 'light' || saved === 'dark') th = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) th = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', th);
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', th === 'light' ? '#fff4f3' : '#360910');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --surface: #360910;
+      --surface-container-lowest: #230306;
+      --surface-container-low: #2b060b;
+      --surface-container: #4b161e;
+      --surface-container-high: #531721;
+      --surface-container-highest: #6b2934;
+
+      --primary: #ff887f;
+      --on-primary: #5e0812;
+      --primary-container: #842133;
+      --on-primary-container: #ffdad7;
+
+      --secondary: #f2b7b5;
+      --on-secondary: #4e1a1e;
+      --secondary-container: #531721;
+      --on-secondary-container: #ffdad7;
+
+      --tertiary: #f0c078;
+      --on-tertiary: #472a00;
+      --tertiary-container: #633d08;
+      --on-tertiary-container: #ffddb0;
+
+      --on-surface: #ffecea;
+      --on-surface-variant: #e4b8b5;
+      --outline: #b38381;
+      --outline-variant: #61262e;
+
+      --spring-expressive: cubic-bezier(0.34, 1.42, 0.64, 1);
+      --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --dock-wing-size: 24px;
+    }
+
+    [data-theme="light"] {
+      --surface: #fff4f3;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #ffecea;
+      --surface-container: #ffe4e1;
+      --surface-container-high: #ffd8d4;
+      --surface-container-highest: #ffcbc6;
+
+      --primary: #9e1b2d;
+      --on-primary: #ffffff;
+      --primary-container: #ffd9d6;
+      --on-primary-container: #410008;
+
+      --secondary: #775654;
+      --on-secondary: #ffffff;
+      --secondary-container: #ffd9d6;
+      --on-secondary-container: #2c1514;
+
+      --tertiary: #795823;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #ffddb0;
+      --on-tertiary-container: #291800;
+
+      --on-surface: #251314;
+      --on-surface-variant: #5b3f40;
+      --outline: #8d6e6e;
+      --outline-variant: #e2bdbc;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--surface);
+      color: var(--on-surface);
+      font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-variation-settings: "ROND" 100;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    html.theme-instant,
+    html.theme-instant *,
+    html.theme-instant *::before,
+    html.theme-instant *::after {
+      transition: none !important;
+    }
+
+    a { color: inherit; }
+
+    /* === MD3 Top App Bar with Concave Wings === */
+    .m3-top-dock {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface);
+      padding: 0;
+    }
+    .m3-top-dock::before,
+    .m3-top-dock::after {
+      content: "";
+      position: absolute;
+      bottom: calc(-1 * var(--dock-wing-size));
+      width: var(--dock-wing-size);
+      height: var(--dock-wing-size);
+      pointer-events: none;
+    }
+    .m3-top-dock::before {
+      left: 0;
+      background: radial-gradient(circle at 100% 100%, transparent calc(var(--dock-wing-size) - 0.5px), var(--surface) var(--dock-wing-size));
+    }
+    .m3-top-dock::after {
+      right: 0;
+      background: radial-gradient(circle at 0% 100%, transparent calc(var(--dock-wing-size) - 0.5px), var(--surface) var(--dock-wing-size));
+    }
+    .m3-top-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .m3-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      min-width: 0;
+    }
+    .m3-back-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.24s var(--spring-expressive), border-radius 0.2s ease, background 0.16s ease;
+    }
+    .m3-brand-link:hover .m3-back-chip {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .m3-brand-link:active .m3-back-chip {
+      transform: scale(0.9);
+      border-radius: 12px;
+    }
+    .m3-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .m3-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.24s var(--spring-expressive), border-radius 0.2s ease, background 0.16s ease;
+    }
+    .m3-icon-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .m3-icon-btn:active {
+      transform: scale(0.9);
+      border-radius: 12px;
+    }
+    .theme-spin {
+      animation: themeIconSpin 0.42s var(--spring-expressive);
+    }
+    @keyframes themeIconSpin {
+      0% { transform: rotate(-90deg) scale(0.75); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .spin-once {
+      animation: spinOnce 0.55s var(--spring-smooth);
+    }
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* === Main Container === */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* === Repo Switcher (MD3 Expressive Connected Pill Toggle) === */
+    .repo-switcher {
+      display: inline-flex;
+      align-self: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--surface-container);
+    }
+    .repo-switch-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.24s var(--spring-expressive), border-radius 0.2s ease;
+    }
+    .repo-switch-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .repo-switch-btn:active {
+      transform: scale(0.95);
+      border-radius: 14px;
+    }
+
+    /* === Hero Repo Card === */
+    .repo-hero {
+      background: var(--surface-container);
+      border-radius: 32px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .repo-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .repo-id-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .repo-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .repo-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .repo-owner {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.01em;
+    }
+    .repo-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 2px 0 0;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .repo-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+    .repo-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .topic-pill {
+      padding: 4px 11px;
+      border-radius: 10px;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    /* Action Row + Clone Pill */
+    .repo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .m3-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.24s var(--spring-expressive), border-radius 0.2s ease, filter 0.16s ease;
+    }
+    .m3-btn-primary:hover { filter: brightness(1.06); }
+    .m3-btn-primary:active { transform: scale(0.94); border-radius: 14px; }
+
+    .m3-btn-tonal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.24s var(--spring-expressive), border-radius 0.2s ease, filter 0.16s ease;
+    }
+    .m3-btn-tonal:hover { filter: brightness(1.08); }
+    .m3-btn-tonal:active { transform: scale(0.94); border-radius: 14px; }
+
+    .clone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-container-lowest);
+      color: var(--on-surface-variant);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      transition: transform 0.22s var(--spring-expressive), background 0.16s ease, color 0.16s ease;
+    }
+    .clone-pill span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .clone-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .clone-pill:active { transform: scale(0.96); }
+
+    /* === Stats Bento Grid === */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .stat-card {
+      background: var(--surface-container);
+      border-radius: 24px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stat-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    /* === Languages Bar & Contributors Strip === */
+    .meta-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .surface-card {
+      background: var(--surface-container);
+      border-radius: 28px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+      height: 12px;
+      width: 100%;
+    }
+    .lang-seg {
+      height: 100%;
+      border-radius: 999px;
+      min-width: 8px;
+      transition: transform 0.25s var(--spring-expressive);
+    }
+    .lang-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+    }
+    .lang-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .contrib-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .contrib-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: transform 0.22s var(--spring-expressive), background 0.16s ease;
+    }
+    .contrib-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .contrib-chip img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-container-lowest);
+    }
+    .contrib-cnt {
+      opacity: 0.72;
+      font-size: 0.7rem;
+    }
+
+    /* === Expressive Section Tabs === */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--surface-container);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.22s var(--spring-expressive);
+    }
+    .tab-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tab-btn:active { transform: scale(0.95); }
+    .tab-badge {
+      font-size: 0.7rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--on-surface) 12%, transparent);
+    }
+    .tab-btn.is-active .tab-badge {
+      background: color-mix(in srgb, var(--on-primary-container) 16%, transparent);
+    }
+
+    /* === Tab Content Lists (MD3 Expressive Grouped Cards) === */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      animation: panelFade 0.24s var(--spring-smooth) both;
+    }
+    .tab-panel.is-active { display: flex; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--surface-container);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background 0.16s ease, transform 0.2s var(--spring-expressive);
+    }
+    .list-row:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
+    .list-row:last-child { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
+    .list-row:only-child { border-radius: 26px; }
+    .list-row:hover { background: var(--surface-container-high); }
+    .list-row:active { transform: scale(0.99); }
+
+    .row-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .row-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-container-high);
+      margin-top: 2px;
+    }
+    .row-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--surface-container-high);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .row-text {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .row-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .row-sub {
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .sha-btn {
+      appearance: none;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-container-highest);
+      color: var(--on-surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--spring-expressive), background 0.16s ease;
+    }
+    .sha-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .sha-btn:active { transform: scale(0.92); }
+
+    .issue-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pr-tag {
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Breadcrumbs for Files tab */
+    .file-crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .crumb-btn {
+      appearance: none;
+      border: none;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .crumb-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* README Card */
+    .readme-card {
+      background: var(--surface-container);
+      border-radius: 28px;
+      padding: 22px;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--on-surface);
+      overflow-wrap: anywhere;
+    }
+    .readme-card h1, .readme-card h2, .readme-card h3 {
+      margin: 1.1em 0 0.45em;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .readme-card h1:first-child, .readme-card h2:first-child { margin-top: 0; }
+    .readme-card h1 { font-size: 1.45rem; }
+    .readme-card h2 { font-size: 1.16rem; }
+    .readme-card h3 { font-size: 1rem; }
+    .readme-card p { margin: 0.55em 0; color: var(--on-surface-variant); }
+    .readme-card a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .readme-card a:hover { text-decoration: underline; }
+    .readme-card img {
+      max-width: 100%;
+      vertical-align: top;
+      border-radius: 0;
+    }
+    .readme-card img:not([height]) {
+      height: auto;
+    }
+    .readme-card img[height] {
+      width: auto;
+      object-fit: contain;
+    }
+    .readme-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: var(--surface-container-highest);
+      color: var(--on-surface);
+    }
+    .readme-card pre {
+      background: var(--surface-container-lowest);
+      padding: 14px;
+      border-radius: 18px;
+      overflow-x: auto;
+      margin: 0.8em 0;
+    }
+    .readme-card pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .readme-card ul, .readme-card ol {
+      padding-left: 1.35em;
+      margin: 0.5em 0;
+      color: var(--on-surface-variant);
+    }
+    .readme-card blockquote {
+      margin: 0.8em 0;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .readme-card themed-picture,
+    .readme-card picture {
+      display: contents;
+    }
+    .readme-card p.readme-img-strip {
+      font-size: 0;
+      line-height: 0;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .readme-card p.readme-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .readme-card p.readme-btn-row a {
+      display: inline-flex;
+      align-items: center;
+    }
+    .readme-card img[width="100%"] {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 14px 0;
+    }
+    .readme-card img.readme-hero-attached {
+      margin-bottom: 0;
+    }
+    .readme-card a.readme-block-link {
+      display: block;
+      margin: 14px 0;
+    }
+    .readme-card a.readme-block-link img[width="100%"] {
+      margin: 0;
+    }
+    .readme-card div[align="center"],
+    .readme-card p[align="center"] {
+      text-align: center;
+    }
+    .readme-card a.anchor,
+    .readme-card .octicon-link {
+      display: none !important;
+    }
+    .readme-card details {
+      background: var(--surface-container-high);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin: 0.7em 0;
+      text-align: left;
+    }
+    .readme-card summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .readme-card table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9em 0;
+      font-size: 0.84rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .readme-card th,
+    .readme-card td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
+    }
+    .readme-card th {
+      color: var(--on-surface);
+      font-weight: 700;
+      background: var(--surface-container-high);
+    }
+    .readme-card hr {
+      border: none;
+      height: 1px;
+      margin: 1.2em 0;
+      background: color-mix(in srgb, var(--outline-variant) 50%, transparent);
+    }
+
+    /* Empty / Loading / Error states */
+    .state-box {
+      background: var(--surface-container);
+      border-radius: 26px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .skeleton-line {
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--surface-container-high) 25%, var(--surface-container-highest) 50%, var(--surface-container-high) 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.3s ease-in-out infinite;
+    }
+    @keyframes skelShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Authentic MD3 Expressive Animated Wavy Divider */
+    .m3-wavy-divider {
+      width: 100%;
+      height: 14px;
+      margin: 12px 0 6px;
+      color: color-mix(in srgb, var(--primary) 38%, var(--outline-variant));
+      overflow: visible;
+    }
+    .m3-wavy-divider svg {
+      width: 100%;
+      height: 14px;
+      display: block;
+      overflow: visible;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate3d(-50%, 24px, 0) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--on-surface);
+      color: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      transition: opacity 0.2s ease, transform 0.3s var(--spring-expressive);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .meta-split { grid-template-columns: 1fr; }
+      .repo-hero { padding: 18px; border-radius: 28px; }
+      .repo-name { font-size: 1.24rem; }
+      .readme-card { padding: 14px; }
+      .tabs-bar { gap: 4px; padding: 4px; }
+      .tab-btn { padding: 9px 10px; font-size: 0.78rem; gap: 4px; }
+      .tab-badge { font-size: 0.66rem; padding: 1px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="m3-top-dock">
+    <div class="m3-top-inner">
+      <a href="https://www.moltenstar.space/" class="m3-brand-link" id="backHomeLink">
+        <span class="m3-back-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </span>
+        <span id="brandTitle">MoltenGram Repo</span>
+      </a>
+
+      <div class="m3-top-actions">
+        <button id="refreshBtn" type="button" class="m3-icon-btn" title="Обновить данные" aria-label="Обновить данные">
+          <svg id="refreshIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+          </svg>
+        </button>
+        <button id="langToggleBtn" type="button" class="m3-icon-btn" title="Язык" aria-label="Переключить язык">RU</button>
+        <button id="themeToggleBtn" type="button" class="m3-icon-btn" title="Тема" aria-label="Сменить тему">
+          <svg id="themeIcon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+            <path id="themeIconPath" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Android / Desktop Repository Switcher -->
+    <div class="repo-switcher" role="tablist" aria-label="Репозиторий">
+      <button type="button" class="repo-switch-btn is-active" data-repo="android" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.75 2.5 13.09 2.5 15.8h19c0-2.71-1.58-5.05-3.9-6.32zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+        </svg>
+        <span>Android</span>
+      </button>
+      <button type="button" class="repo-switch-btn" data-repo="desktop" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+        </svg>
+        <span>Desktop</span>
+      </button>
+    </div>
+
+    <!-- Hero Repository Overview Card -->
+    <section class="repo-hero" id="repoHero">
+      <div class="repo-hero-top">
+        <div class="repo-id-wrap">
+          <div class="repo-avatar" id="repoAvatar">
+            <img src="https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png" alt="AltSquad" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <div class="repo-owner" id="repoOwner">AltSquad</div>
+            <h1 class="repo-name" id="repoName">MoltenGram</h1>
+          </div>
+        </div>
+      </div>
+
+      <p class="repo-desc" id="repoDesc">Загрузка данных репозитория с GitHub...</p>
+      <div class="repo-topics" id="repoTopics"></div>
+
+      <div class="repo-actions">
+        <a id="openGithubBtn" href="https://github.com/AltSquad/MoltenGram" target="_blank" rel="noopener noreferrer" class="m3-btn-primary">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.38 9.38 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+          </svg>
+          <span data-i18n="openGithub">Открыть на GitHub</span>
+        </a>
+        <a id="newIssueBtn" href="https://github.com/AltSquad/MoltenGram/issues/new" target="_blank" rel="noopener noreferrer" class="m3-btn-tonal">
+          <span data-i18n="newIssue">Новый Issue ↗</span>
+        </a>
+        <button type="button" class="clone-pill" id="cloneBtn" title="Скопировать git clone">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+          <span id="cloneText">git clone https://github.com/AltSquad/MoltenGram.git</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Stats Bento -->
+    <section class="stats-grid" aria-label="Статистика репозитория">
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="stat.stars">★ Звёзды</div>
+        <div class="stat-val" id="statStars">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="stat.forks">⑂ Форки</div>
+        <div class="stat-val" id="statForks">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="stat.issues">◎ Issues</div>
+        <div class="stat-val" id="statIssues">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="stat.branch">⎇ Ветка</div>
+        <div class="stat-val" id="statBranch" style="font-size:1.05rem;padding-top:3px;">—</div>
+      </div>
+    </section>
+
+    <!-- Languages & Contributors -->
+    <section class="meta-split">
+      <div class="surface-card">
+        <div class="card-kicker">
+          <span data-i18n="langs.title">Языки кода</span>
+          <span id="repoLicense" style="font-size:0.74rem;color:var(--on-surface-variant);"></span>
+        </div>
+        <div class="lang-bar" id="langBar">
+          <div class="skeleton-line" style="width:100%;height:12px;"></div>
+        </div>
+        <div class="lang-legend" id="langLegend"></div>
+      </div>
+
+      <div class="surface-card">
+        <div class="card-kicker">
+          <span data-i18n="contrib.title">Контрибьюторы</span>
+          <span id="contribCount" style="font-size:0.74rem;color:var(--on-surface-variant);"></span>
+        </div>
+        <div class="contrib-row" id="contribRow">
+          <div class="skeleton-line" style="width:72%;height:26px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Tabs -->
+    <nav class="tabs-bar" role="tablist" aria-label="Разделы репозитория">
+      <button type="button" class="tab-btn is-active" data-tab="readme" role="tab" aria-selected="true">
+        <span>README</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="files" role="tab" aria-selected="false">
+        <span data-i18n="tab.files">Файлы</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="commits" role="tab" aria-selected="false">
+        <span data-i18n="tab.commits">Коммиты</span>
+        <span class="tab-badge" id="badgeCommits">…</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="issues" role="tab" aria-selected="false">
+        <span data-i18n="tab.issues">Issues</span>
+        <span class="tab-badge" id="badgeIssues">…</span>
+      </button>
+    </nav>
+
+    <!-- Panels -->
+    <section class="tab-panel is-active" id="panel-readme"></section>
+    <section class="tab-panel" id="panel-files"></section>
+    <section class="tab-panel" id="panel-commits"></section>
+    <section class="tab-panel" id="panel-issues"></section>
+
+    <!-- Authentic MD3 Expressive Animated Wavy Divider -->
+    <div class="m3-wavy-divider" id="m3WavyDivider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg">
+        <path id="m3WavyDividerPath" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+
+    <footer>
+      <div><strong>MoltenGram</strong> · altsquad@proton.me</div>
+      <div class="footer-links">
+        <a href="https://www.moltenstar.space/" data-i18n="footer.home">Главная</a>
+        <a href="https://github.com/AltSquad" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://t.me/MoltenGram" target="_blank" rel="noopener noreferrer">@MoltenGram ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const REPOS = {
+        android: { owner: 'AltSquad', name: 'MoltenGram' },
+        desktop: { owner: 'AltSquad', name: 'MoltenGram-Desktop' }
+      };
+
+      const LANG_COLORS = {
+        Java: '#e07a5f',
+        Kotlin: '#a97bff',
+        'C++': '#f34b7d',
+        C: '#8b949e',
+        CMake: '#da3434',
+        Python: '#4b8bbe',
+        Shell: '#89e051',
+        JavaScript: '#f1e05a',
+        TypeScript: '#3178c6',
+        HTML: '#e34c26',
+        CSS: '#663399',
+        'Objective-C': '#438eff',
+        'Objective-C++': '#6866fb',
+        Rust: '#dea584',
+        Go: '#00add8',
+        QML: '#44a51c'
+      };
+
+      const I18N = {
+        ru: {
+          openGithub: 'Открыть на GitHub',
+          newIssue: 'Новый Issue ↗',
+          'stat.stars': '★ Звёзды',
+          'stat.forks': '⑂ Форки',
+          'stat.issues': '◎ Issues',
+          'stat.branch': '⎇ Ветка',
+          'langs.title': 'Языки кода',
+          'contrib.title': 'Контрибьюторы',
+          'tab.commits': 'Коммиты',
+          'tab.files': 'Файлы',
+          'tab.issues': 'Issues',
+          'footer.home': 'Главная',
+          loading: 'Загружаем данные с GitHub...',
+          emptyIssues: 'Открытых Issues пока нет — всё чисто!',
+          emptyCommits: 'Коммиты не найдены.',
+          emptyReadme: 'README.md не найден.',
+          rateLimit: 'Лимит публичного GitHub API (60 req/h) исчерпан или нет сети. Открой репозиторий напрямую на GitHub.',
+          copiedClone: 'Команда git clone скопирована',
+          copiedSha: 'Хеш коммита скопирован',
+          refreshed: 'Данные обновлены',
+          noDesc: 'Открытый клиент Telegram в стиле Material 3 Expressive.'
+        },
+        en: {
+          openGithub: 'Open on GitHub',
+          newIssue: 'New Issue ↗',
+          'stat.stars': '★ Stars',
+          'stat.forks': '⑂ Forks',
+          'stat.issues': '◎ Issues',
+          'stat.branch': '⎇ Branch',
+          'langs.title': 'Languages',
+          'contrib.title': 'Contributors',
+          'tab.commits': 'Commits',
+          'tab.files': 'Files',
+          'tab.issues': 'Issues',
+          'footer.home': 'Home',
+          loading: 'Loading live data from GitHub...',
+          emptyIssues: 'No open issues — looking clean!',
+          emptyCommits: 'No commits found.',
+          emptyReadme: 'README.md not found.',
+          rateLimit: 'GitHub public API rate limit reached or offline. Open the repository directly on GitHub.',
+          copiedClone: 'git clone command copied',
+          copiedSha: 'Commit SHA copied',
+          refreshed: 'Repository data refreshed',
+          noDesc: 'Open-source Telegram client styled in Material 3 Expressive.'
+        }
+      };
+
+      const htmlEl = document.documentElement;
+      const metaThemeColor = document.getElementById('theme-color-meta');
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const refreshIcon = document.getElementById('refreshIcon');
+      const toastEl = document.getElementById('toast');
+
+      function safeGet(storage, key) {
+        try { return storage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSet(storage, key, val) {
+        try { storage.setItem(key, val); } catch (e) {}
+      }
+
+      let currentLang = safeGet(localStorage, 'mg_lang_v1') === 'en' ? 'en' : 'ru';
+      let currentRepoKey = (location.hash === '#desktop' || new URLSearchParams(location.search).get('r') === 'desktop') ? 'desktop' : 'android';
+      let currentTab = 'readme';
+      let currentFilePath = '';
+      let defaultBranch = 'main';
+      let toastTimer = null;
+
+      function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        safeSet(localStorage, 'mg_theme_v3', theme);
+        const tip = document.getElementById('themeIconPath');
+        if (tip) {
+          tip.setAttribute('d', theme === 'dark'
+            ? 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z'
+            : 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
+        }
+        if (metaThemeColor) metaThemeColor.setAttribute('content', theme === 'dark' ? '#360910' : '#fff4f3');
+        syncReadmeThemeImages(theme);
+      }
+
+      function applyLang(lang) {
+        currentLang = lang === 'en' ? 'en' : 'ru';
+        htmlEl.setAttribute('lang', currentLang);
+        safeSet(localStorage, 'mg_lang_v1', currentLang);
+        langToggleBtn.textContent = currentLang.toUpperCase();
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          el.textContent = t(el.getAttribute('data-i18n'));
+        });
+      }
+
+      applyTheme(htmlEl.getAttribute('data-theme') || 'dark');
+      applyLang(currentLang);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.classList.add('theme-instant');
+        applyTheme(next);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            htmlEl.classList.remove('theme-instant');
+            themeIcon.classList.remove('theme-spin');
+            void themeIcon.offsetWidth;
+            themeIcon.classList.add('theme-spin');
+          });
+        });
+      });
+
+      langToggleBtn.addEventListener('click', () => {
+        applyLang(currentLang === 'ru' ? 'en' : 'ru');
+        loadRepo(currentRepoKey, false);
+      });
+
+      // --- Session cache (5 min TTL) to respect GitHub 60 req/h public limit ---
+      const CACHE_TTL_MS = 5 * 60 * 1000;
+      async function fetchGitHub(url, force) {
+        const key = 'mg_gh_cache_' + url;
+        if (!force) {
+          const raw = safeGet(sessionStorage, key);
+          if (raw) {
+            try {
+              const parsed = JSON.parse(raw);
+              if (Date.now() - parsed.ts < CACHE_TTL_MS) return parsed.data;
+            } catch (e) {}
+          }
+        }
+        const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        safeSet(sessionStorage, key, JSON.stringify({ ts: Date.now(), data }));
+        return data;
+      }
+
+      async function fetchGitHubHtml(url, force) {
+        const key = 'mg_gh_html_' + url;
+        if (!force) {
+          const raw = safeGet(sessionStorage, key);
+          if (raw) {
+            try {
+              const parsed = JSON.parse(raw);
+              if (Date.now() - parsed.ts < CACHE_TTL_MS) return parsed.html;
+            } catch (e) {}
+          }
+        }
+        const res = await fetch(url, { headers: { Accept: 'application/vnd.github.html+json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const html = await res.text();
+        safeSet(sessionStorage, key, JSON.stringify({ ts: Date.now(), html }));
+        return html;
+      }
+
+      function syncReadmeThemeImages(theme) {
+        const isDark = theme === 'dark';
+        document.querySelectorAll('.readme-card img[data-dark-src], .readme-card img[data-light-src]').forEach((img) => {
+          const next = isDark
+            ? (img.getAttribute('data-dark-src') || img.getAttribute('data-light-src'))
+            : (img.getAttribute('data-light-src') || img.getAttribute('data-dark-src'));
+          if (next && img.getAttribute('src') !== next) {
+            img.setAttribute('src', next);
+          }
+        });
+      }
+
+      function resolveRepoAssetUrl(url, owner, name, branch, isMedia) {
+        if (!url) return '';
+        const trimmed = url.trim();
+        if (/^(https?:|data:|mailto:|#)/i.test(trimmed)) {
+          if (isMedia) {
+            const m = trimmed.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:raw|blob)\/([^/]+)\/(.+)$/i);
+            if (m) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4]}`;
+          }
+          return trimmed;
+        }
+        const clean = trimmed.replace(/^\.?\//, '');
+        return isMedia
+          ? `https://raw.githubusercontent.com/${owner}/${name}/${branch}/${clean}`
+          : `https://github.com/${owner}/${name}/blob/${branch}/${clean}`;
+      }
+
+      function prepareGitHubReadmeHtml(rawHtml, owner, name, branch) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(rawHtml, 'text/html');
+        const root = doc.querySelector('article.markdown-body') || doc.body;
+
+        root.querySelectorAll('script, style, iframe, object, embed').forEach((el) => el.remove());
+        root.querySelectorAll('*').forEach((el) => {
+          Array.from(el.attributes).forEach((attr) => {
+            if (/^on/i.test(attr.name) || (attr.name === 'href' && /^\s*javascript:/i.test(attr.value))) {
+              el.removeAttribute(attr.name);
+            }
+          });
+        });
+
+        root.querySelectorAll('a.anchor').forEach((a) => a.remove());
+
+        const isDarkNow = htmlEl.getAttribute('data-theme') !== 'light';
+        root.querySelectorAll('picture').forEach((pic) => {
+          const img = pic.querySelector('img');
+          if (!img) return;
+          let darkSrc = '';
+          let lightSrc = '';
+          pic.querySelectorAll('source').forEach((srcEl) => {
+            const media = (srcEl.getAttribute('media') || '').toLowerCase();
+            const srcset = (srcEl.getAttribute('srcset') || '').split(',')[0].trim().split(/\s+/)[0];
+            if (!srcset) return;
+            const resolved = resolveRepoAssetUrl(srcset, owner, name, branch, true);
+            if (media.includes('prefers-color-scheme: dark')) darkSrc = resolved;
+            else if (media.includes('prefers-color-scheme: light')) lightSrc = resolved;
+          });
+          const fallbackSrc = resolveRepoAssetUrl(img.getAttribute('src') || '', owner, name, branch, true);
+          if (!lightSrc && fallbackSrc) lightSrc = fallbackSrc;
+          if (!darkSrc && fallbackSrc) darkSrc = fallbackSrc;
+          if (darkSrc || lightSrc) {
+            img.setAttribute('data-dark-src', darkSrc || lightSrc);
+            img.setAttribute('data-light-src', lightSrc || darkSrc);
+            img.setAttribute('src', isDarkNow ? (darkSrc || lightSrc) : (lightSrc || darkSrc));
+            pic.querySelectorAll('source').forEach((s) => s.remove());
+          }
+        });
+
+        root.querySelectorAll('img').forEach((img) => {
+          const src = img.getAttribute('src');
+          if (src) img.setAttribute('src', resolveRepoAssetUrl(src, owner, name, branch, true));
+          img.setAttribute('loading', 'lazy');
+        });
+        // Unwrap <themed-picture> and <picture> to plain theme-synced <img> for rock-solid layout
+        root.querySelectorAll('picture').forEach((pic) => {
+          const img = pic.querySelector('img');
+          if (img && pic.parentNode) pic.parentNode.replaceChild(img, pic);
+        });
+        root.querySelectorAll('themed-picture').forEach((tp) => {
+          if (!tp.parentNode) return;
+          while (tp.firstChild) tp.parentNode.insertBefore(tp.firstChild, tp);
+          tp.remove();
+        });
+
+        root.querySelectorAll('a[href]').forEach((a) => {
+          const href = a.getAttribute('href') || '';
+          if (href.startsWith('#')) return;
+          a.setAttribute('href', resolveRepoAssetUrl(href, owner, name, branch, false));
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        });
+
+        // Detect stitched percentage-width image strips vs button/pill rows
+        root.querySelectorAll('p').forEach((pEl) => {
+          const imgs = Array.from(pEl.querySelectorAll('img'));
+          if (imgs.length < 2) return;
+          const plainText = (pEl.textContent || '').replace(/ /g, '').trim();
+          if (plainText) return;
+          const allPct = imgs.every((im) => /%$/.test((im.getAttribute('width') || '').trim()));
+          if (allPct) {
+            pEl.classList.add('readme-img-strip');
+          } else if (imgs.every((im) => im.hasAttribute('height'))) {
+            pEl.classList.add('readme-btn-row');
+            // Remove nbsp text nodes so flexbox gap handles spacing cleanly
+            Array.from(pEl.childNodes).forEach((n) => {
+              if (n.nodeType === 3 && !n.nodeValue.replace(/ /g, '').trim()) n.remove();
+            });
+          }
+        });
+
+        // Clean spacing for stacked full-width SVG cards & links
+        root.querySelectorAll('a > img[width="100%"]').forEach((im) => {
+          if (im.parentElement && im.parentElement.tagName === 'A') {
+            im.parentElement.classList.add('readme-block-link');
+          }
+        });
+        root.querySelectorAll('p.readme-img-strip').forEach((strip) => {
+          let prev = strip.previousElementSibling;
+          while (prev && prev.tagName === 'BR') {
+            const toDel = prev;
+            prev = prev.previousElementSibling;
+            toDel.remove();
+          }
+          if (prev && prev.tagName === 'IMG' && prev.getAttribute('width') === '100%') {
+            prev.classList.add('readme-hero-attached');
+          }
+        });
+        // Remove redundant <br> directly adjacent to block SVG cards, pill rows, or details
+        root.querySelectorAll('br').forEach((br) => {
+          const prev = br.previousElementSibling;
+          const next = br.nextElementSibling;
+          const isBlocky = (el) => el && (
+            (el.tagName === 'IMG' && el.getAttribute('width') === '100%') ||
+            el.classList.contains('readme-block-link') ||
+            el.classList.contains('readme-btn-row') ||
+            el.classList.contains('readme-img-strip') ||
+            el.tagName === 'DETAILS'
+          );
+          if (isBlocky(prev) || isBlocky(next)) br.remove();
+        });
+
+        return root.innerHTML;
+      }
+
+      function formatRelDate(iso) {
+        if (!iso) return '';
+        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        const rtf = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat
+          ? new Intl.RelativeTimeFormat(currentLang, { numeric: 'auto' })
+          : null;
+        if (!rtf) return new Date(iso).toLocaleDateString(currentLang);
+        if (diffSec < 60) return rtf.format(-diffSec, 'second');
+        const min = Math.floor(diffSec / 60);
+        if (min < 60) return rtf.format(-min, 'minute');
+        const hr = Math.floor(min / 60);
+        if (hr < 24) return rtf.format(-hr, 'hour');
+        const days = Math.floor(hr / 24);
+        if (days < 30) return rtf.format(-days, 'day');
+        const months = Math.floor(days / 30);
+        if (months < 12) return rtf.format(-months, 'month');
+        return rtf.format(-Math.floor(days / 365), 'year');
+      }
+
+      function formatSize(bytes) {
+        if (bytes == null) return '';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function decodeBase64Utf8(b64) {
+        const clean = (b64 || '').replace(/\s+/g, '');
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      function renderMarkdown(md, owner, name, branch) {
+        const rawBase = `https://raw.githubusercontent.com/${owner}/${name}/${branch}/`;
+        let html = escapeHtml(md);
+
+        // Fenced code blocks
+        const codeBlocks = [];
+        html = html.replace(/```[a-z0-9_-]*\n([\s\S]*?)```/gi, (_, code) => {
+          const idx = codeBlocks.length;
+          codeBlocks.push(`<pre><code>${code.trim()}</code></pre>`);
+          return `@@CODE_${idx}@@`;
+        });
+
+        // Images ![alt](url)
+        html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, alt, url) => {
+          const abs = /^https?:\/\//i.test(url) ? url : rawBase + url.replace(/^\.?\//, '');
+          return `<img src="${abs}" alt="${alt}" loading="lazy">`;
+        });
+
+        // Links [text](url)
+        html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, url) => {
+          const abs = /^https?:\/\//i.test(url) ? url : `https://github.com/${owner}/${name}/blob/${branch}/${url.replace(/^\.?\//, '')}`;
+          return `<a href="${abs}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+        });
+
+        // Inline code, bold, italic
+        html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+        // Line-by-line block formatting
+        const lines = html.split('\n');
+        const out = [];
+        let inList = false;
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            continue;
+          }
+          if (/^@@CODE_\d+@@$/.test(line)) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(line);
+          } else if (line.startsWith('### ')) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h3>${line.slice(4)}</h3>`);
+          } else if (line.startsWith('## ')) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h2>${line.slice(3)}</h2>`);
+          } else if (line.startsWith('# ')) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h1>${line.slice(2)}</h1>`);
+          } else if (line.startsWith('&gt; ')) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<blockquote>${line.slice(5)}</blockquote>`);
+          } else if (/^[-*+]\s+/.test(line)) {
+            if (!inList) { out.push('<ul>'); inList = true; }
+            out.push(`<li>${line.replace(/^[-*+]\s+/, '')}</li>`);
+          } else {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<p>${line}</p>`);
+          }
+        }
+        if (inList) out.push('</ul>');
+
+        let joined = out.join('\n');
+        codeBlocks.forEach((blk, i) => {
+          joined = joined.replace(`@@CODE_${i}@@`, blk);
+        });
+        return joined;
+      }
+
+      // --- Renderers ---
+      function renderRepoMeta(repo, cfg) {
+        defaultBranch = repo.default_branch || 'main';
+        document.getElementById('repoOwner').textContent = cfg.owner;
+        document.getElementById('repoName').textContent = cfg.name;
+        document.getElementById('repoDesc').textContent = repo.description || t('noDesc');
+        document.getElementById('openGithubBtn').href = repo.html_url || `https://github.com/${cfg.owner}/${cfg.name}`;
+        document.getElementById('newIssueBtn').href = `https://github.com/${cfg.owner}/${cfg.name}/issues/new`;
+        document.getElementById('cloneText').textContent = `git clone https://github.com/${cfg.owner}/${cfg.name}.git`;
+
+        if (repo.owner && repo.owner.avatar_url) {
+          document.getElementById('repoAvatar').innerHTML = `<img src="${repo.owner.avatar_url}" alt="${cfg.owner}">`;
+        }
+
+        document.getElementById('statStars').textContent = (repo.stargazers_count ?? 0).toLocaleString(currentLang);
+        document.getElementById('statForks').textContent = (repo.forks_count ?? 0).toLocaleString(currentLang);
+        document.getElementById('statIssues').textContent = (repo.open_issues_count ?? 0).toLocaleString(currentLang);
+        document.getElementById('statBranch').textContent = defaultBranch;
+        document.getElementById('repoLicense').textContent = (repo.license && repo.license.spdx_id) ? repo.license.spdx_id : '';
+
+        const topicsEl = document.getElementById('repoTopics');
+        topicsEl.innerHTML = '';
+        (repo.topics || []).slice(0, 8).forEach((topic) => {
+          const span = document.createElement('span');
+          span.className = 'topic-pill';
+          span.textContent = '#' + topic;
+          topicsEl.appendChild(span);
+        });
+      }
+
+      function renderLanguages(langs) {
+        const bar = document.getElementById('langBar');
+        const legend = document.getElementById('langLegend');
+        const entries = Object.entries(langs || {});
+        const total = entries.reduce((s, [, v]) => s + v, 0);
+        if (!total) {
+          bar.innerHTML = '';
+          legend.textContent = '—';
+          return;
+        }
+        entries.sort((a, b) => b[1] - a[1]);
+        const top = entries.slice(0, 5);
+        bar.innerHTML = '';
+        legend.innerHTML = '';
+        top.forEach(([name, bytes]) => {
+          const pct = (bytes / total) * 100;
+          const color = LANG_COLORS[name] || 'var(--primary)';
+          const seg = document.createElement('div');
+          seg.className = 'lang-seg';
+          seg.style.width = Math.max(4, pct).toFixed(1) + '%';
+          seg.style.backgroundColor = color;
+          seg.title = `${name} ${pct.toFixed(1)}%`;
+          bar.appendChild(seg);
+
+          const item = document.createElement('span');
+          item.className = 'lang-item';
+          item.innerHTML = `<span class="lang-dot" style="background:${color}"></span><span>${escapeHtml(name)} ${pct.toFixed(1)}%</span>`;
+          legend.appendChild(item);
+        });
+      }
+
+      function renderContributors(list) {
+        const row = document.getElementById('contribRow');
+        const cntEl = document.getElementById('contribCount');
+        const items = Array.isArray(list) ? list : [];
+        cntEl.textContent = items.length ? String(items.length) : '';
+        row.innerHTML = '';
+        if (!items.length) {
+          row.textContent = '—';
+          return;
+        }
+        items.slice(0, 8).forEach((u) => {
+          const a = document.createElement('a');
+          a.className = 'contrib-chip';
+          a.href = u.html_url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.innerHTML = `<img src="${u.avatar_url}&s=64" alt="${escapeHtml(u.login)}" loading="lazy"><span>${escapeHtml(u.login)}</span><span class="contrib-cnt">${u.contributions}</span>`;
+          row.appendChild(a);
+        });
+      }
+
+      function renderCommits(commits) {
+        const panel = document.getElementById('panel-commits');
+        const list = Array.isArray(commits) ? commits : [];
+        document.getElementById('badgeCommits').textContent = String(list.length);
+        panel.innerHTML = '';
+        if (!list.length) {
+          panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyCommits'))}</div>`;
+          return;
+        }
+        list.forEach((c) => {
+          const msg = ((c.commit && c.commit.message) || '').split('\n')[0];
+          const author = (c.author && c.author.login) || (c.commit && c.commit.author && c.commit.author.name) || 'AltSquad';
+          const avatar = (c.author && c.author.avatar_url) ? c.author.avatar_url + '&s=72' : '';
+          const date = c.commit && c.commit.author && c.commit.author.date;
+          const sha = (c.sha || '').slice(0, 7);
+
+          const row = document.createElement('div');
+          row.className = 'list-row';
+          row.innerHTML = `
+            <a href="${c.html_url}" target="_blank" rel="noopener noreferrer" class="row-main" style="text-decoration:none;color:inherit;">
+              ${avatar ? `<img class="row-avatar" src="${avatar}" alt="" loading="lazy">` : `<span class="row-icon-box"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>`}
+              <div class="row-text">
+                <div class="row-title">${escapeHtml(msg)}</div>
+                <div class="row-sub"><span>${escapeHtml(author)}</span><span>·</span><span>${escapeHtml(formatRelDate(date))}</span></div>
+              </div>
+            </a>
+            <button type="button" class="sha-btn" title="Copy SHA">${escapeHtml(sha)}</button>
+          `;
+          row.querySelector('.sha-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navigator.clipboard) navigator.clipboard.writeText(sha).catch(() => {});
+            showToast(t('copiedSha') + ': ' + sha);
+          });
+          panel.appendChild(row);
+        });
+      }
+
+      function renderIssues(issues) {
+        const panel = document.getElementById('panel-issues');
+        const list = Array.isArray(issues) ? issues : [];
+        document.getElementById('badgeIssues').textContent = String(list.length);
+        panel.innerHTML = '';
+        if (!list.length) {
+          panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyIssues'))}</div>`;
+          return;
+        }
+        list.forEach((iss) => {
+          const isPr = !!iss.pull_request;
+          const a = document.createElement('a');
+          a.className = 'list-row';
+          a.href = iss.html_url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          const labelsHtml = (iss.labels || []).slice(0, 3).map((lb) => `<span class="issue-label">${escapeHtml(lb.name)}</span>`).join('');
+          a.innerHTML = `
+            <div class="row-main">
+              <span class="row-icon-box">${isPr ? '⑂' : '◎'}</span>
+              <div class="row-text">
+                <div class="row-title">${escapeHtml(iss.title)}</div>
+                <div class="row-sub">
+                  ${isPr ? '<span class="pr-tag">PR</span>' : ''}
+                  <span>#${iss.number}</span>
+                  <span>·</span>
+                  <span>${escapeHtml((iss.user && iss.user.login) || '')}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(formatRelDate(iss.created_at))}</span>
+                  ${labelsHtml}
+                </div>
+              </div>
+            </div>
+          `;
+          panel.appendChild(a);
+        });
+      }
+
+      async function loadFiles(path, force) {
+        const cfg = REPOS[currentRepoKey];
+        const panel = document.getElementById('panel-files');
+        currentFilePath = path || '';
+        panel.innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+        try {
+          const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.name}/contents/${currentFilePath}`;
+          const items = await fetchGitHub(apiUrl, force);
+          const list = Array.isArray(items) ? items.slice() : [];
+          list.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : (a.type === 'dir' ? -1 : 1)));
+
+          panel.innerHTML = '';
+          const crumbs = document.createElement('div');
+          crumbs.className = 'file-crumbs';
+          const rootBtn = document.createElement('button');
+          rootBtn.type = 'button';
+          rootBtn.className = 'crumb-btn';
+          rootBtn.textContent = cfg.name;
+          rootBtn.addEventListener('click', () => loadFiles('', false));
+          crumbs.appendChild(rootBtn);
+
+          if (currentFilePath) {
+            const parts = currentFilePath.split('/').filter(Boolean);
+            let acc = '';
+            parts.forEach((seg) => {
+              acc = acc ? acc + '/' + seg : seg;
+              const target = acc;
+              const sep = document.createElement('span');
+              sep.textContent = '/';
+              crumbs.appendChild(sep);
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'crumb-btn';
+              b.textContent = seg;
+              b.addEventListener('click', () => loadFiles(target, false));
+              crumbs.appendChild(b);
+            });
+          }
+          panel.appendChild(crumbs);
+
+          const group = document.createElement('div');
+          group.style.display = 'flex';
+          group.style.flexDirection = 'column';
+          group.style.gap = '6px';
+
+          list.forEach((item) => {
+            const isDir = item.type === 'dir';
+            const el = document.createElement(isDir ? 'button' : 'a');
+            el.className = 'list-row';
+            if (isDir) {
+              el.type = 'button';
+              el.style.border = 'none';
+              el.style.width = '100%';
+              el.style.textAlign = 'left';
+              el.style.cursor = 'pointer';
+              el.style.fontFamily = 'inherit';
+              el.addEventListener('click', () => loadFiles(item.path, false));
+            } else {
+              el.href = item.html_url;
+              el.target = '_blank';
+              el.rel = 'noopener noreferrer';
+            }
+            el.innerHTML = `
+              <div class="row-main" style="align-items:center;">
+                <span class="row-icon-box">
+                  ${isDir
+                    ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>'
+                    : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>'}
+                </span>
+                <div class="row-text">
+                  <div class="row-title">${escapeHtml(item.name)}</div>
+                </div>
+              </div>
+              <span style="font-size:0.74rem;color:var(--on-surface-variant);flex-shrink:0;">${isDir ? '›' : escapeHtml(formatSize(item.size))}</span>
+            `;
+            group.appendChild(el);
+          });
+          panel.appendChild(group);
+        } catch (e) {
+          panel.innerHTML = `<div class="state-box">${escapeHtml(t('rateLimit'))}</div>`;
+        }
+      }
+
+      async function loadReadme(force) {
+        const cfg = REPOS[currentRepoKey];
+        const panel = document.getElementById('panel-readme');
+        panel.innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+        try {
+          let rawHtml = '';
+          try {
+            rawHtml = await fetchGitHubHtml(`https://api.github.com/repos/${cfg.owner}/${cfg.name}/readme`, force);
+          } catch (apiErr) {
+            const rawRes = await fetch(`https://raw.githubusercontent.com/${cfg.owner}/${cfg.name}/${defaultBranch}/README.md`);
+            if (!rawRes.ok) throw apiErr;
+            rawHtml = await rawRes.text();
+          }
+          const rendered = prepareGitHubReadmeHtml(rawHtml, cfg.owner, cfg.name, defaultBranch);
+          panel.innerHTML = `<article class="readme-card">${rendered}</article>`;
+          syncReadmeThemeImages(htmlEl.getAttribute('data-theme') || 'dark');
+        } catch (e) {
+          panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyReadme'))}</div>`;
+        }
+      }
+
+      let filesLoadedFor = '';
+      let readmeLoadedFor = '';
+
+      async function loadRepo(key, force) {
+        currentRepoKey = key === 'desktop' ? 'desktop' : 'android';
+        const cfg = REPOS[currentRepoKey];
+        filesLoadedFor = '';
+        readmeLoadedFor = '';
+
+        document.querySelectorAll('.repo-switch-btn').forEach((b) => {
+          const act = b.dataset.repo === currentRepoKey;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+
+        document.getElementById('repoOwner').textContent = cfg.owner;
+        document.getElementById('repoName').textContent = cfg.name;
+        document.getElementById('openGithubBtn').href = `https://github.com/${cfg.owner}/${cfg.name}`;
+        document.getElementById('newIssueBtn').href = `https://github.com/${cfg.owner}/${cfg.name}/issues/new`;
+        document.getElementById('cloneText').textContent = `git clone https://github.com/${cfg.owner}/${cfg.name}.git`;
+        document.getElementById('panel-commits').innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+        document.getElementById('panel-issues').innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+
+        const base = `https://api.github.com/repos/${cfg.owner}/${cfg.name}`;
+        try {
+          const [repo, commits, langs, contribs, issues] = await Promise.all([
+            fetchGitHub(base, force),
+            fetchGitHub(base + '/commits?per_page=12', force).catch(() => []),
+            fetchGitHub(base + '/languages', force).catch(() => ({})),
+            fetchGitHub(base + '/contributors?per_page=10', force).catch(() => []),
+            fetchGitHub(base + '/issues?state=open&per_page=12', force).catch(() => [])
+          ]);
+          renderRepoMeta(repo, cfg);
+          renderLanguages(langs);
+          renderContributors(contribs);
+          renderCommits(commits);
+          renderIssues(issues);
+
+          if (currentTab === 'files') {
+            filesLoadedFor = currentRepoKey;
+            loadFiles('', force);
+          } else if (currentTab === 'readme') {
+            readmeLoadedFor = currentRepoKey;
+            loadReadme(force);
+          }
+        } catch (e) {
+          document.getElementById('repoDesc').textContent = t('rateLimit');
+          document.getElementById('panel-commits').innerHTML = `<div class="state-box">${escapeHtml(t('rateLimit'))}</div>`;
+          document.getElementById('panel-issues').innerHTML = `<div class="state-box">${escapeHtml(t('rateLimit'))}</div>`;
+        }
+      }
+
+      // Repo switcher clicks
+      document.querySelectorAll('.repo-switch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.repo === currentRepoKey) return;
+          try { history.replaceState(null, '', '#' + btn.dataset.repo); } catch (e) {}
+          loadRepo(btn.dataset.repo, false);
+        });
+      });
+
+      // Tab switcher clicks
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const act = b.dataset.tab === currentTab;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-selected', String(act));
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => {
+            p.classList.toggle('is-active', p.id === 'panel-' + currentTab);
+          });
+          if (currentTab === 'files' && filesLoadedFor !== currentRepoKey) {
+            filesLoadedFor = currentRepoKey;
+            loadFiles('', false);
+          } else if (currentTab === 'readme' && readmeLoadedFor !== currentRepoKey) {
+            readmeLoadedFor = currentRepoKey;
+            loadReadme(false);
+          }
+        });
+      });
+
+      // Copy git clone
+      document.getElementById('cloneBtn').addEventListener('click', () => {
+        const txt = document.getElementById('cloneText').textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        showToast(t('copiedClone'));
+      });
+
+      // Manual refresh (bypasses 5-min session cache)
+      refreshBtn.addEventListener('click', () => {
+        refreshIcon.classList.remove('spin-once');
+        void refreshIcon.offsetWidth;
+        refreshIcon.classList.add('spin-once');
+        loadRepo(currentRepoKey, true).then(() => showToast(t('refreshed')));
+      });
+
+      // Authentic MD3 Expressive Animated Wavy Divider
+      (function initWavyDivider() {
+        const wrap = document.getElementById('m3WavyDivider');
+        const pathEl = document.getElementById('m3WavyDividerPath');
+        if (!wrap || !pathEl) return;
+        const svgEl = wrap.querySelector('svg');
+        const wavelength = 40, amp = 3, midY = 7, pad = 2.5, step = 3;
+        const TWO_PI = Math.PI * 2;
+        const SPEED = TWO_PI / 2.2;
+        let width = Math.max(80, Math.round(wrap.clientWidth || 680));
+        let phase = 0, isVisible = true, rafId = 0, lastT = null;
+        const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function render(ph) {
+          const span = width - pad * 2;
+          let d = '';
+          for (let x = 0; x <= span; x += step) {
+            const px = pad + x;
+            const py = midY - amp * Math.sin((x / wavelength) * TWO_PI - ph);
+            d += (x === 0 ? `M ${px.toFixed(1)} ${py.toFixed(2)}` : ` L ${px.toFixed(1)} ${py.toFixed(2)}`);
+          }
+          const finalY = midY - amp * Math.sin((span / wavelength) * TWO_PI - ph);
+          d += ` L ${(width - pad).toFixed(1)} ${finalY.toFixed(2)}`;
+          pathEl.setAttribute('d', d);
+        }
+        function syncWidth() {
+          width = Math.max(80, Math.round(wrap.clientWidth || 680));
+          if (svgEl) svgEl.setAttribute('viewBox', `0 0 ${width} 14`);
+          render(phase);
+        }
+        function tick(now) {
+          rafId = 0;
+          if (!isVisible || document.hidden || prefersReduced) { lastT = null; return; }
+          if (lastT !== null) {
+            phase = (phase + Math.min(0.05, Math.max(0, (now - lastT) / 1000)) * SPEED) % TWO_PI;
+          }
+          lastT = now;
+          render(phase);
+          rafId = requestAnimationFrame(tick);
+        }
+        function ensure() {
+          if (!prefersReduced && isVisible && !document.hidden && !rafId) {
+            lastT = null;
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+        syncWidth();
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncWidth).observe(wrap);
+        else window.addEventListener('resize', syncWidth, { passive: true });
+        if (typeof IntersectionObserver !== 'undefined') {
+          new IntersectionObserver((e) => {
+            isVisible = !!(e[0] && e[0].isIntersecting);
+            if (isVisible) ensure();
+            else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; lastT = null; }
+          }, { rootMargin: '80px 0px' }).observe(wrap);
+        }
+        document.addEventListener('visibilitychange', ensure);
+        ensure();
+      })();
+
+      // Initial load
+      loadRepo(currentRepoKey, false);
+    })();
+  </script>
+</body>
+</html>
