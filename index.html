@@ -6803,17 +6803,20 @@
         startMorphLoop();
 
         const isRealHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-        if (isRealHttp) {
-          try { window.location.reload(); return; } catch (_) {}
-        }
-        sharedReleasesPromise = null;
-        sharedDesktopReleasesPromise = null;
-        archiveLoaded = false;
-        Promise.resolve(resolveLatestBuildForOs(currentOs)).finally(() => {
-          refreshing = false;
-          stopMorphLoop();
-          resetIndicator();
-        });
+        const waitMs = isRealHttp ? 2200 : 4700;
+        setTimeout(() => {
+          if (isRealHttp) {
+            try { window.location.reload(); return; } catch (_) {}
+          }
+          sharedReleasesPromise = null;
+          sharedDesktopReleasesPromise = null;
+          archiveLoaded = false;
+          Promise.resolve(resolveLatestBuildForOs(currentOs)).finally(() => {
+            refreshing = false;
+            stopMorphLoop();
+            resetIndicator();
+          });
+        }, waitMs);
       }
 
       window.addEventListener('touchstart', e => {
