@@ -2506,13 +2506,17 @@
 
         startMorphLoop();
 
-        Promise.resolve(loadRepo(currentRepoKey, true)).then(() => {
-          showToast(t('refreshed'));
-        }).finally(() => {
-          refreshing = false;
-          stopMorphLoop();
-          resetIndicator();
-        });
+        const isRealHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        const waitMs = isRealHttp ? 2200 : 4700;
+        setTimeout(() => {
+          Promise.resolve(loadRepo(currentRepoKey, true)).then(() => {
+            showToast(t('refreshed'));
+          }).finally(() => {
+            refreshing = false;
+            stopMorphLoop();
+            resetIndicator();
+          });
+        }, waitMs);
       }
 
       window.addEventListener('touchstart', e => {
