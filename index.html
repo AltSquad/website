@@ -4,6 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#360910" id="theme-color-meta">
+  <script>
+    (function () {
+      var th = 'dark';
+      try {
+        var saved = localStorage.getItem('mg_theme_v3');
+        if (saved === 'light' || saved === 'dark') th = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) th = 'light';
+      } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute('data-theme', th);
+      root.classList.add('mg-splashing');
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', th === 'light' ? '#ffffff' : '#000000');
+    })();
+  </script>
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
 
   <title>MoltenGram • Telegram с Material Design 3</title>
@@ -41,7 +56,7 @@
     "@type": "SoftwareApplication",
     "name": "MoltenGram",
     "alternateName": ["moltenstar", "moltenstar.space", "MoltenGram Desktop"],
-    "description": "Открытый неофициальный Telegram-клиент для Android (на базе открытого NagramX и DrKLO/Telegram, не основан на проприетарном exteraGram) и Desktop (на базе exDesktop для Windows, macOS, Linux) без трекеров. Поддерживает реальный рефракционный шейдер Liquid Glass, Material You (Monet) и Material 3 Expressive, встроенный Tor для приватности IP (не для обхода блокировок РФ), офлайн-транскрибацию речи Vosk, Voice Changer в реальном времени, плеер с SongRec, подключаемый OpenAI-совместимый AI, режим призрака (AyuMoments), Device Spoof, ленту каналов (Feed), магазин плагинов, Shizuku и Nothing Glyph.",
+    "description": "Открытый неофициальный Telegram-клиент для Android (на базе открытого NagramX и DrKLO/Telegram, не основан на exteraGram) и Desktop (на базе exDesktop для Windows, macOS, Linux) без трекеров. Поддерживает реальный рефракционный шейдер Liquid Glass, Material You (Monet) и Material 3 Expressive, встроенный Tor для приватности IP (не для обхода блокировок РФ), офлайн-транскрибацию речи Vosk, Voice Changer в реальном времени, плеер с SongRec, подключаемый OpenAI-совместимый AI, режим призрака (AyuMoments), Device Spoof, ленту каналов (Feed), магазин плагинов, Shizuku и Nothing Glyph.",
     "operatingSystem": ["Android 8.0+", "Windows 10/11", "macOS 12+", "Linux"],
     "applicationCategory": "CommunicationApplication",
     "softwareVersion": "13.2.1",
@@ -78,7 +93,7 @@
         "name": "Что такое MoltenGram и на чём он основан?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MoltenGram — открытый кастомный клиент Telegram без аналитики и трекеров. Android-версия основана на открытом NagramX поверх официального DrKLO/Telegram (НЕ на проприетарном exteraGram), с поддержкой формата .plugin и открытых наработок AyuGram. Desktop-версия основана на открытом exDesktop для Windows, macOS и Linux."
+          "text": "MoltenGram — открытый кастомный клиент Telegram без аналитики и трекеров. Android-версия основана на открытом NagramX поверх официального DrKLO/Telegram (НЕ на exteraGram), с поддержкой формата .plugin и открытых наработок AyuGram. Desktop-версия основана на открытом exDesktop для Windows, macOS и Linux."
         }
       },
       {
@@ -2159,9 +2174,536 @@
       .sm\:text-5xl { font-size: 3rem; line-height: 1; }
       .sm\:text-\[56px\] { font-size: 56px; }
     }
+  
+    /* === Monochrome MD3 Expressive Portal Splash Screen === */
+    html.mg-splashing,
+    html.mg-splashing body {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    #mgSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+      background: transparent;
+      contain: strict;
+    }
+    #mgSplash.is-revealing {
+      pointer-events: none;
+    }
+    #mgSplash svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #mgSplashBg {
+      fill: #000000;
+    }
+    #mgSplashShapePath {
+      fill: #ffffff;
+    }
+    html[data-theme="light"] #mgSplashBg {
+      fill: #ffffff;
+    }
+    html[data-theme="light"] #mgSplashShapePath {
+      fill: #000000;
+    }
+
   </style>
 </head>
 <body class="selection:bg-[var(--primary-container)] selection:text-[var(--on-primary-container)]">
+  <!-- Monochrome MD3 Expressive Splash Screen (morphs & punches open as portal) -->
+  <div id="mgSplash" aria-hidden="true">
+    <svg id="mgSplashSvg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <mask id="mgSplashHoleMask" maskUnits="userSpaceOnUse">
+          <rect id="mgSplashMaskRect" x="0" y="0" width="100%" height="100%" fill="#ffffff"></rect>
+          <g id="mgSplashHoleGroup" transform="translate(-9999,-9999) scale(0)">
+            <path id="mgSplashHolePath" fill="#000000"></path>
+          </g>
+        </mask>
+      </defs>
+      <rect id="mgSplashBg" x="0" y="0" width="100%" height="100%" mask="url(#mgSplashHoleMask)"></rect>
+      <g id="mgSplashShapeGroup">
+        <path id="mgSplashShapePath"></path>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const splash = document.getElementById('mgSplash');
+      const svg = document.getElementById('mgSplashSvg');
+      const maskRect = document.getElementById('mgSplashMaskRect');
+      const bgRect = document.getElementById('mgSplashBg');
+      const shapeGroup = document.getElementById('mgSplashShapeGroup');
+      const shapePath = document.getElementById('mgSplashShapePath');
+      const holeGroup = document.getElementById('mgSplashHoleGroup');
+      const holePath = document.getElementById('mgSplashHolePath');
+      if (!splash || !svg || !shapePath || !holePath) return;
+
+      const bootStartMs = performance.now();
+      const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      // Exact same 7-shape MD3 Expressive LoadingIndicator math as Pull-to-Refresh
+      const NUM_SAMPLES = 120;
+      const TWO_PI = Math.PI * 2;
+      const DEG_TO_RAD = Math.PI / 180;
+      const OUTER_RADIUS = 50.0;
+      const NUM_SHAPES = 7;
+      const STAGE_DURATION_MS = 4666.6667 / NUM_SHAPES;
+      const SUB_LOOP_MS = STAGE_DURATION_MS * NUM_SHAPES;
+      const GLOBAL_SPIN_DEG_PER_MS = 360 / SUB_LOOP_MS;
+      const STIFFNESS_MS2 = 165 / 1e6;
+      const DAMPING_MS = (2 * 0.52 * Math.sqrt(165)) / 1000;
+
+      function smoothPolarTable(table, passes, normalizePeak) {
+        let src = new Float64Array(table);
+        let dst = new Float64Array(NUM_SAMPLES);
+        for (let p = 0; p < passes; p++) {
+          for (let i = 0; i < NUM_SAMPLES; i++) {
+            const im2 = (i - 2 + NUM_SAMPLES) % NUM_SAMPLES;
+            const im1 = (i - 1 + NUM_SAMPLES) % NUM_SAMPLES;
+            const ip1 = (i + 1) % NUM_SAMPLES;
+            const ip2 = (i + 2) % NUM_SAMPLES;
+            dst[i] = (src[im2] + 4 * src[im1] + 6 * src[i] + 4 * src[ip1] + src[ip2]) / 16;
+          }
+          const tmp = src; src = dst; dst = tmp;
+        }
+        if (normalizePeak) {
+          let maxR = 0;
+          for (let i = 0; i < NUM_SAMPLES; i++) if (src[i] > maxR) maxR = src[i];
+          if (maxR > 1e-6) {
+            const s = OUTER_RADIUS / maxR;
+            for (let i = 0; i < NUM_SAMPLES; i++) src[i] *= s;
+          }
+        }
+        return src;
+      }
+
+      function buildRoundedPolygonPrimitives(vertices) {
+        const count = vertices.length;
+        const corners = new Array(count);
+        for (let i = 0; i < count; i++) {
+          const prev = vertices[(i - 1 + count) % count];
+          const curr = vertices[i];
+          const next = vertices[(i + 1) % count];
+          const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+          const len1 = Math.hypot(v1x, v1y);
+          const u1x = v1x / len1, u1y = v1y / len1;
+          const v2x = next.x - curr.x, v2y = next.y - curr.y;
+          const len2 = Math.hypot(v2x, v2y);
+          const u2x = v2x / len2, u2y = v2y / len2;
+          const dot = Math.max(-1, Math.min(1, u1x * u2x + u1y * u2y));
+          const halfAlpha = Math.acos(dot) * 0.5;
+          const tanHalf = Math.tan(halfAlpha);
+          const sinHalf = Math.sin(halfAlpha);
+          const maxOffset = 0.49 * Math.min(len1, len2);
+          let radius = curr.r || 0;
+          let offset = tanHalf > 1e-6 ? radius / tanHalf : 0;
+          if (offset > maxOffset) {
+            offset = maxOffset;
+            radius = offset * tanHalf;
+          }
+          const t1x = curr.x + u1x * offset, t1y = curr.y + u1y * offset;
+          const t2x = curr.x + u2x * offset, t2y = curr.y + u2y * offset;
+          let bx = u1x + u2x, by = u1y + u2y;
+          const bLen = Math.hypot(bx, by) || 1;
+          bx /= bLen; by /= bLen;
+          const cDist = sinHalf > 1e-6 ? radius / sinHalf : 0;
+          const cx = curr.x + bx * cDist, cy = curr.y + by * cDist;
+          let a1 = Math.atan2(t1y - cy, t1x - cx);
+          let a2 = Math.atan2(t2y - cy, t2x - cx);
+          let da = a2 - a1;
+          while (da <= -Math.PI) da += TWO_PI;
+          while (da > Math.PI) da -= TWO_PI;
+          corners[i] = { t1x, t1y, t2x, t2y, cx, cy, r: radius, a1, da };
+        }
+        const segments = [];
+        const arcs = [];
+        for (let i = 0; i < count; i++) {
+          const c = corners[i];
+          const next = corners[(i + 1) % count];
+          if (c.r > 0.01) arcs.push(c);
+          segments.push({ x1: c.t2x, y1: c.t2y, x2: next.t1x, y2: next.t1y });
+        }
+        return { segments, arcs };
+      }
+
+      function rayIntersectSegment(dx, dy, s) {
+        const sx = s.x2 - s.x1, sy = s.y2 - s.y1;
+        const denom = dx * sy - dy * sx;
+        if (Math.abs(denom) < 1e-9) return -1;
+        const t = (s.x1 * sy - s.y1 * sx) / denom;
+        const u = (s.x1 * dy - s.y1 * dx) / denom;
+        if (t > 0 && u >= -1e-5 && u <= 1 + 1e-5) return t;
+        return -1;
+      }
+
+      function angleInArc(angle, a1, da) {
+        let diff = angle - a1;
+        while (diff < -Math.PI) diff += TWO_PI;
+        while (diff > Math.PI) diff -= TWO_PI;
+        if (da >= 0) {
+          if (diff < -1e-4) diff += TWO_PI;
+          return diff >= -1e-4 && diff <= da + 1e-4;
+        } else {
+          if (diff > 1e-4) diff -= TWO_PI;
+          return diff <= 1e-4 && diff >= da - 1e-4;
+        }
+      }
+
+      function rayIntersectArc(dx, dy, arc) {
+        const b = -(dx * arc.cx + dy * arc.cy);
+        const c = arc.cx * arc.cx + arc.cy * arc.cy - arc.r * arc.r;
+        const disc = b * b - c;
+        if (disc < 0) return -1;
+        const sq = Math.sqrt(disc);
+        let best = -1;
+        const t1 = -b - sq, t2 = -b + sq;
+        if (t1 > 0 && angleInArc(Math.atan2(t1 * dy - arc.cy, t1 * dx - arc.cx), arc.a1, arc.da)) best = Math.max(best, t1);
+        if (t2 > 0 && angleInArc(Math.atan2(t2 * dy - arc.cy, t2 * dx - arc.cx), arc.a1, arc.da)) best = Math.max(best, t2);
+        return best;
+      }
+
+      function samplePolygonTable(vertices) {
+        const prim = buildRoundedPolygonPrimitives(vertices);
+        const table = new Float64Array(NUM_SAMPLES);
+        for (let i = 0; i < NUM_SAMPLES; i++) {
+          const theta = (i * TWO_PI) / NUM_SAMPLES;
+          const dx = Math.cos(theta), dy = Math.sin(theta);
+          let best = 0;
+          for (let j = 0; j < prim.segments.length; j++) {
+            const t = rayIntersectSegment(dx, dy, prim.segments[j]);
+            if (t > best) best = t;
+          }
+          for (let j = 0; j < prim.arcs.length; j++) {
+            const t = rayIntersectArc(dx, dy, prim.arcs[j]);
+            if (t > best) best = t;
+          }
+          table[i] = best > 0 ? best : OUTER_RADIUS * 0.5;
+        }
+        return table;
+      }
+
+      function createStarTable(lobes, innerRatio, outerRound, innerRound, smoothPasses, startInner) {
+        const total = lobes * 2;
+        const verts = [];
+        for (let k = 0; k < total; k++) {
+          const angle = (-90 + k * (360 / total)) * DEG_TO_RAD;
+          const isInner = startInner ? (k % 2 === 0) : (k % 2 !== 0);
+          const r = isInner ? OUTER_RADIUS * innerRatio : OUTER_RADIUS;
+          verts.push({ x: Math.cos(angle) * r, y: Math.sin(angle) * r, r: OUTER_RADIUS * (isInner ? innerRound : outerRound) });
+        }
+        return smoothPolarTable(samplePolygonTable(verts), smoothPasses, true);
+      }
+
+      function createOvalTable() {
+        const rx = OUTER_RADIUS * 0.74, ry = OUTER_RADIUS * 0.99;
+        const table = new Float64Array(NUM_SAMPLES);
+        for (let i = 0; i < NUM_SAMPLES; i++) {
+          const theta = (i * TWO_PI) / NUM_SAMPLES;
+          table[i] = (rx * ry) / Math.hypot(ry * Math.cos(theta), rx * Math.sin(theta));
+        }
+        return table;
+      }
+
+      function createPentagonTable() {
+        const verts = [];
+        for (let k = 0; k < 5; k++) {
+          const angle = (-90 + k * 72) * DEG_TO_RAD;
+          verts.push({ x: Math.cos(angle) * OUTER_RADIUS, y: Math.sin(angle) * OUTER_RADIUS, r: OUTER_RADIUS * 0.34 });
+        }
+        return smoothPolarTable(samplePolygonTable(verts), 2, true);
+      }
+
+      function createPillTable() {
+        const hw = OUTER_RADIUS * 0.96, hh = OUTER_RADIUS * 0.76;
+        return smoothPolarTable(samplePolygonTable([
+          { x: -hw, y: -hh, r: hh }, { x: hw, y: -hh, r: hh },
+          { x: hw, y: hh, r: hh }, { x: -hw, y: hh, r: hh }
+        ]), 2, true);
+      }
+
+      const SHAPES = [
+        createStarTable(10, 0.71, 0.16, 0.14, 1, true),
+        createStarTable(9, 0.80, 0.48, 0.18, 2, false),
+        createPentagonTable(),
+        createPillTable(),
+        createOvalTable(),
+        createStarTable(4, 0.69, 0.48, 0.36, 4, false),
+        createStarTable(8, 0.80, 0.48, 0.18, 2, true)
+      ];
+
+      const COS_TABLE = new Float64Array(NUM_SAMPLES);
+      const SIN_TABLE = new Float64Array(NUM_SAMPLES);
+      for (let i = 0; i < NUM_SAMPLES; i++) {
+        const theta = (i * TWO_PI) / NUM_SAMPLES;
+        COS_TABLE[i] = Math.cos(theta);
+        SIN_TABLE[i] = Math.sin(theta);
+      }
+      const px = new Float64Array(NUM_SAMPLES);
+      const py = new Float64Array(NUM_SAMPLES);
+
+      function buildCenteredSvgPath() {
+        const n = NUM_SAMPLES;
+        const parts = new Array(n + 2);
+        parts[0] = `M${px[0].toFixed(2)} ${py[0].toFixed(2)}`;
+        for (let i = 0; i < n; i++) {
+          const iPrev = (i - 1 + n) % n;
+          const iNext = (i + 1) % n;
+          const iNext2 = (i + 2) % n;
+          const p1x = px[i], p1y = py[i], p2x = px[iNext], p2y = py[iNext];
+          const cp1x = p1x + (p2x - px[iPrev]) / 6;
+          const cp1y = p1y + (p2y - py[iPrev]) / 6;
+          const cp2x = p2x - (px[iNext2] - p1x) / 6;
+          const cp2y = p2y - (py[iNext2] - p1y) / 6;
+          parts[i + 1] = `C${cp1x.toFixed(2)} ${cp1y.toFixed(2)},${cp2x.toFixed(2)} ${cp2y.toFixed(2)},${p2x.toFixed(2)} ${p2y.toFixed(2)}`;
+        }
+        parts[n + 1] = 'Z';
+        return parts.join('');
+      }
+
+      // Viewport metrics
+      let vw = window.innerWidth || 1024;
+      let vh = window.innerHeight || 768;
+      let cx = vw * 0.5;
+      let cy = vh * 0.5;
+      const BASE_SCALE = 0.72; // ~72px diameter morphing indicator in center
+
+      function syncViewport() {
+        vw = window.innerWidth || 1024;
+        vh = window.innerHeight || 768;
+        cx = vw * 0.5;
+        cy = vh * 0.5;
+        svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+        maskRect.setAttribute('width', vw);
+        maskRect.setAttribute('height', vh);
+        bgRect.setAttribute('width', vw);
+        bgRect.setAttribute('height', vh);
+      }
+      syncViewport();
+      window.addEventListener('resize', syncViewport, { passive: true });
+
+      // Spring morph simulation
+      let shapeIdx = 0;
+      let fromTable = new Float64Array(SHAPES[0]);
+      let targetTable = SHAPES[0];
+      const curTable = new Float64Array(SHAPES[0]);
+      const morphSpring = { value: 1, velocity: 0, target: 1 };
+      const turnSpring = { value: 0, velocity: 0, target: 0 };
+      let simTimeMs = 0;
+      let nextStageMs = 180; // trigger first morph quickly so it feels alive right away
+      let lastNowMs = null;
+
+      let phase = 'loading'; // 'loading' -> 'revealing' -> 'done'
+      let revealStartMs = 0;
+      let frozenRotDeg = 0;
+      let frozenPathD = '';
+      let rafId = 0;
+
+      function stepSpring(sp, dtMs) {
+        const subSteps = Math.max(1, Math.ceil(dtMs / 4));
+        const h = dtMs / subSteps;
+        for (let s = 0; s < subSteps; s++) {
+          const force = STIFFNESS_MS2 * (sp.target - sp.value) - DAMPING_MS * sp.velocity;
+          sp.velocity += force * h;
+          sp.value += sp.velocity * h;
+        }
+      }
+
+      function renderCurrentMorphPath() {
+        const m = morphSpring.value;
+        for (let i = 0; i < NUM_SAMPLES; i++) {
+          const r = fromTable[i] + (targetTable[i] - fromTable[i]) * m;
+          curTable[i] = r;
+          px[i] = r * COS_TABLE[i];
+          py[i] = r * SIN_TABLE[i];
+        }
+        return buildCenteredSvgPath();
+      }
+
+      function easeInOutQuart(t) {
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
+      function finishSplash() {
+        if (phase === 'done') return;
+        phase = 'done';
+        cancelAnimationFrame(rafId);
+        window.removeEventListener('resize', syncViewport);
+        document.documentElement.classList.remove('mg-splashing');
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) {
+          const th = document.documentElement.getAttribute('data-theme');
+          meta.setAttribute('content', th === 'light' ? '#fff4f3' : '#360910');
+        }
+        splash.remove();
+      }
+
+      function startRevealPortal() {
+        if (phase !== 'loading') return;
+        if (prefersReduced) {
+          finishSplash();
+          return;
+        }
+        phase = 'revealing';
+        revealStartMs = performance.now();
+        splash.classList.add('is-revealing');
+        document.documentElement.classList.remove('mg-splashing');
+
+        // Restore real theme-color as the portal opens
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) {
+          const th = document.documentElement.getAttribute('data-theme');
+          meta.setAttribute('content', th === 'light' ? '#fff4f3' : '#360910');
+        }
+
+        // Freeze the exact current morphing silhouette and hand it off to the cutout mask
+        frozenPathD = shapePath.getAttribute('d') || renderCurrentMorphPath();
+        frozenRotDeg = simTimeMs * GLOBAL_SPIN_DEG_PER_MS + turnSpring.value;
+        holePath.setAttribute('d', frozenPathD);
+        holeGroup.setAttribute('transform', `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${frozenRotDeg.toFixed(2)}) scale(${BASE_SCALE.toFixed(4)})`);
+      }
+
+      function tick(now) {
+        if (phase === 'done') return;
+        rafId = requestAnimationFrame(tick);
+
+        if (phase === 'loading') {
+          const dt = lastNowMs === null ? 16 : Math.min(32, Math.max(0, now - lastNowMs));
+          lastNowMs = now;
+          simTimeMs += dt;
+
+          if (simTimeMs >= nextStageMs) {
+            nextStageMs += STAGE_DURATION_MS;
+            fromTable.set(curTable);
+            shapeIdx = (shapeIdx + 1) % NUM_SHAPES;
+            targetTable = SHAPES[shapeIdx];
+            morphSpring.value = 0;
+            morphSpring.velocity = 0;
+            morphSpring.target = 1;
+            turnSpring.target += 90;
+          }
+
+          stepSpring(morphSpring, dt);
+          stepSpring(turnSpring, dt);
+
+          const d = renderCurrentMorphPath();
+          const rotDeg = simTimeMs * GLOBAL_SPIN_DEG_PER_MS + turnSpring.value;
+          shapePath.setAttribute('d', d);
+          shapeGroup.setAttribute('transform', `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${rotDeg.toFixed(2)}) scale(${BASE_SCALE})`);
+        } else if (phase === 'revealing') {
+          const elapsed = now - revealStartMs;
+          const totalDuration = 680;
+          const p = Math.min(1, elapsed / totalDuration);
+
+          // First 120ms: the solid inverted shape dissolves cleanly into the exact cutout hole underneath
+          const shapeFade = Math.max(0, 1 - elapsed / 115);
+          shapeGroup.style.opacity = shapeFade.toFixed(3);
+
+          // Expand the hole from BASE_SCALE to clear the farthest viewport corner
+          const maxDist = Math.hypot(vw * 0.5, vh * 0.5);
+          // Account for inner lobes (~0.68 * OUTER_RADIUS = 34px) so even concave valleys clear corners
+          const targetScale = (maxDist / 31) * 1.15;
+          const eased = easeInOutQuart(p);
+          const curScale = BASE_SCALE + (targetScale - BASE_SCALE) * eased;
+          const curRot = frozenRotDeg + 52 * eased;
+
+          holeGroup.setAttribute('transform', `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${curRot.toFixed(2)}) scale(${curScale.toFixed(4)})`);
+          if (shapeFade > 0) {
+            shapeGroup.setAttribute('transform', `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${curRot.toFixed(2)}) scale(${curScale.toFixed(4)})`);
+          }
+
+          if (p >= 1) {
+            finishSplash();
+          }
+        }
+      }
+
+      // Draw frame 0 immediately so center indicator is visible on first paint
+      shapePath.setAttribute('d', renderCurrentMorphPath());
+      shapeGroup.setAttribute('transform', `translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${BASE_SCALE})`);
+      rafId = requestAnimationFrame(tick);
+
+      // --- Real Preloader: Fonts + ALL DOM Images (all 20 icons + hero + logos, decoded) + Live Releases/Downloads ---
+      function waitForImg(img) {
+        return new Promise((resolve) => {
+          if (!img || !img.getAttribute('src')) return resolve();
+          img.loading = 'eager';
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            resolve();
+          };
+          const decodeAndFinish = () => {
+            if (typeof img.decode === 'function') {
+              img.decode().then(finish, finish);
+            } else {
+              finish();
+            }
+          };
+          if (img.complete && img.naturalWidth > 0) {
+            decodeAndFinish();
+            return;
+          }
+          let retries = 0;
+          img.addEventListener('load', decodeAndFinish, { once: true });
+          img.addEventListener('error', () => {
+            // Allow onerror fallback src to load before settling
+            retries++;
+            if (retries >= 2 || img.style.display === 'none') finish();
+            else setTimeout(() => { if (!settled && img.complete) finish(); }, 900);
+          });
+        });
+      }
+
+      function waitForRealAssets() {
+        // Yield 1 microtask so inline scripts that build the 20-icon carousel DOM finish first
+        setTimeout(() => {
+          const tasks = [];
+
+          // 1. Fonts ready
+          if (document.fonts && document.fonts.ready) {
+            tasks.push(document.fonts.ready.catch(() => {}));
+          }
+
+          // 2. Every real <img> in the DOM (hero emblem, header icon, AltSquad logos & all 20 carousel icons)
+          const domImgs = Array.from(document.querySelectorAll('img')).filter((im) => im.getAttribute('src'));
+          tasks.push(Promise.all(domImgs.map(waitForImg)));
+
+          // 3. Live GitHub releases + download counter (uncached)
+          if (window.__mgInitialReleasesPromise) {
+            tasks.push(Promise.resolve(window.__mgInitialReleasesPromise).catch(() => {}));
+          }
+
+          const minBeat = new Promise((resolve) => {
+            const rem = Math.max(0, 560 - (performance.now() - bootStartMs));
+            setTimeout(resolve, rem);
+          });
+
+          const maxCap = new Promise((resolve) => setTimeout(resolve, 6500));
+
+          Promise.race([
+            Promise.all([Promise.all(tasks), minBeat]),
+            maxCap
+          ]).then(startRevealPortal, startRevealPortal);
+        }, 0);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', waitForRealAssets, { once: true });
+      } else {
+        waitForRealAssets();
+      }
+      // Hard failsafe
+      setTimeout(startRevealPortal, 7500);
+    })();
+  </script>
+
 
   <!-- MD3 Expressive Pull-to-Refresh Indicator -->
   <div id="m3PtrIndicator" class="m3-ptr-container" aria-hidden="true">
@@ -2500,7 +3042,7 @@
       <div class="m3-top-dock-inner max-w-xl mx-auto flex items-center justify-between gap-3">
         <a href="#/AltSquadMembership" onclick="event.preventDefault()" class="flex items-center gap-2.5">
           <img src="https://www.moltenstar.space/icons/altsqdlogo_nobg.png"
-               loading="lazy"
+               loading="eager"
                decoding="async"
                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo_nobg.png';}"
                alt="AltSquad"
@@ -2522,7 +3064,7 @@
       <section class="text-center mb-8">
         <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-5 rounded-[34px] overflow-hidden bg-[#20242d]">
           <img src="https://www.moltenstar.space/icons/altsqdlogo.png"
-               loading="lazy"
+               loading="eager"
                decoding="async"
                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png';}"
                alt="AltSquad {.\}"
@@ -3107,7 +3649,11 @@
       safeStorageSet(localStorage, 'mg_theme_v3', theme);
       const tip = document.getElementById('themeIconPath'); if (tip) tip.setAttribute('d', theme === 'dark' ? 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z' : 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
       if (metaThemeColor) {
-        metaThemeColor.setAttribute('content', theme === 'dark' ? '#360910' : '#fff4f3');
+        if (!htmlEl.classList.contains('mg-splashing')) {
+          metaThemeColor.setAttribute('content', theme === 'dark' ? '#360910' : '#fff4f3');
+        } else {
+          metaThemeColor.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
+        }
       }
     }
 
@@ -3301,7 +3847,7 @@
           img.alt = '';
           img.draggable = false;
           img.decoding = 'async';
-          img.loading = i < 3 ? 'eager' : 'lazy';
+          img.loading = 'eager';
           img.onerror = function() {
             if (!this.dataset.fb && item.rawUrl && this.src !== item.rawUrl) {
               this.dataset.fb = '1';
@@ -5203,7 +5749,7 @@
         window.history.replaceState(null, '', nextPath);
       } catch (e) {}
       applyPlatformUiDefaults(currentOs);
-      resolveLatestBuildForOs(currentOs);
+      window.__mgInitialReleasesPromise = resolveLatestBuildForOs(currentOs);
       if (archiveModal && archiveModal.classList.contains('open')) {
         fetchArchiveReleases();
       }
