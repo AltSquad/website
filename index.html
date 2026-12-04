@@ -36,7 +36,7 @@
   <meta property="og:url" content="https://www.moltenstar.space/">
   <meta property="og:title" content="MoltenGram • Telegram в стиле Material 3 Expressive">
   <meta property="og:description" content="Свободный Android-клиент Telegram в стиле Material Design 3. 0% трекеров.">
-  <meta property="og:image" content="https://www.moltenstar.space/icons/Icon-512.png?v=3">
+  <meta property="og:image" content="https://www.moltenstar.space/icons/Icon-512.png?v=4">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -2755,7 +2755,7 @@
           <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
           <img src="https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png"
                decoding="async"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/AltSquad/website/main/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
                alt="MoltenGram"
                class="absolute inset-0 w-full h-full object-cover">
         </span>
@@ -2802,7 +2802,7 @@
           <img src="https://www.moltenstar.space/assets/exterams_md3.png"
                fetchpriority="high"
                decoding="async"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/assets/exterams_md3.png';}else{this.style.display='none';}"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/AltSquad/website/main/assets/exterams_md3.png';}else{this.style.display='none';}"
                alt="MoltenGram Logo">
         </div>
       </div>
@@ -3077,7 +3077,7 @@
           <img src="https://www.moltenstar.space/icons/altsqdlogo_nobg.png"
                loading="eager"
                decoding="async"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo_nobg.png';}"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/AltSquad/website/main/icons/altsqdlogo_nobg.png';}"
                alt="AltSquad"
                class="w-9 h-9 object-contain">
           <span class="as-font-heavy text-lg as-text-gradient">AltSquad</span>
@@ -3099,7 +3099,7 @@
           <img src="https://www.moltenstar.space/icons/altsqdlogo.png"
                loading="eager"
                decoding="async"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/altsqdlogo.png';}"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/AltSquad/website/main/icons/altsqdlogo.png';}"
                alt="AltSquad {.\}"
                class="w-full h-full object-cover">
         </div>
@@ -3757,7 +3757,7 @@
     }
 
     // -------------------------------------------------------------
-    // 4. Material 3 Multi-browse Carousel (All 20 App Icons + GitHub Sync)
+    // 4. Material 3 Multi-browse Carousel (All 23 App Icons + GitHub Sync)
     // -------------------------------------------------------------
     (function initAppIconsM3Carousel() {
       const viewport = document.getElementById('m3CarouselViewport');
@@ -3767,54 +3767,60 @@
       if (!viewport || !track || !dotsWrap) return;
 
       const LOCAL_ICONS_BASE = 'https://www.moltenstar.space/icons/appicons/';
-      const RAW_GITHUB_BASE = 'https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/';
-      const CONTENTS_API_URL = 'https://api.github.com/repos/XtraDamage/moltenstar/contents/icons/appicons';
+      const RAW_GITHUB_BASE = 'https://raw.githubusercontent.com/AltSquad/website/main/icons/appicons/';
+      const CONTENTS_API_URL = 'https://api.github.com/repos/AltSquad/website/contents/icons/appicons';
       const IMAGE_EXT_REGEX = /\.(png|jpe?g|webp|gif|svg)$/i;
 
       const TITLE_OVERRIDES = {
-        'main': 'MoltenGram',
-        'coral': 'Coral',
+        'main': 'MoltenGram Dark',
+        'moltengram_light': 'MoltenGram Light',
+        'altsquad_light': 'AltSquad',
+        'blueprint_dark': 'Blueprint Dark',
+        'blueprint_light': 'Blueprint Light',
         'magma': 'Magma',
-        'burning': 'Burning',
-        'nothing': 'Nothing OS',
+        'mono_dark': 'Mono Dark',
+        'mono_light': 'Mono Light',
+        'nothing_dark': 'Nothing Dark',
+        'nothing_light': 'Nothing Light',
         'google': 'Google',
         'proton': 'Proton',
-        'toxic': 'Toxic',
-        'sunshine': 'Sunshine',
-        'still_life': 'Still Life',
-        'another_chance': 'Another Chance',
-        'coffee_break': 'Coffee Break',
-        'glacier': 'Glacier',
-        'schizophrenia': 'Schizophrenia',
-        'childhood': 'Childhood',
-        'damaged_file': 'Damaged File',
+        'exteragram_light': 'exteraGram',
+        'coffee_dark': 'Coffee Dark',
+        'coffee_light': 'Coffee Light',
+        'damaged_file_dark': 'Damaged File Dark',
+        'damaged_file_light': 'Damaged File Light',
+        'frutiger_aero': 'Frutiger Aero',
+        'frutiger_aqua': 'Frutiger Aqua',
         'dreams': 'Dreams',
-        'fruitiger_aero_glassy': 'Frutiger Aero Glassy',
-        'fruitiger_aero_solid': 'Frutiger Aero Solid',
-        'fruitiger_aqua': 'Frutiger Aqua'
+        'childhood': 'Childhood',
+        'schizophrenia': 'Schizophrenia',
+        'winter': 'Winter'
       };
 
       const BASE_ICONS = [
-        { file: 'main.webp', bg: '#8F1E0A', fg: '#FFDAD2' },
-        { file: 'coral.webp', bg: '#B53822', fg: '#FFE0D8' },
+        { file: 'main.webp', bg: '#2A120D', fg: '#FFDAD2' },
+        { file: 'moltengram_light.webp', bg: '#8F1E0A', fg: '#FFDAD2' },
+        { file: 'altsquad_light.webp', bg: '#263238', fg: '#ECEFF1' },
+        { file: 'blueprint_dark.webp', bg: '#0D2B52', fg: '#D6E8FF' },
+        { file: 'blueprint_light.webp', bg: '#1A4E8A', fg: '#E3F2FD' },
         { file: 'magma.webp', bg: '#6E1809', fg: '#FF8A70' },
-        { file: 'burning.webp', bg: '#A6340C', fg: '#FFDDB2' },
-        { file: 'nothing.webp', bg: '#1E1E1E', fg: '#F5F5F5' },
+        { file: 'mono_dark.webp', bg: '#1A1A1A', fg: '#F0F0F0' },
+        { file: 'mono_light.webp', bg: '#424242', fg: '#FAFAFA' },
+        { file: 'nothing_dark.webp', bg: '#1E1E1E', fg: '#F5F5F5' },
+        { file: 'nothing_light.webp', bg: '#3A3A3A', fg: '#F5F5F5' },
         { file: 'google.webp', bg: '#004A88', fg: '#D3E8FF' },
         { file: 'proton.webp', bg: '#493388', fg: '#E6DEFF' },
-        { file: 'toxic.webp', bg: '#2B5E1A', fg: '#C8F7BE' },
-        { file: 'sunshine.webp', bg: '#7A5900', fg: '#FFE89E' },
-        { file: 'still life.webp', bg: '#573F38', fg: '#F2E0DC' },
-        { file: 'another chance .webp', bg: '#2D455C', fg: '#D5E9FA' },
-        { file: 'coffee break.webp', bg: '#54382A', fg: '#F5E0D5' },
-        { file: 'glacier.webp', bg: '#155469', fg: '#C7F0FF' },
-        { file: 'schizophrenia.webp', bg: '#472647', fg: '#F5D4F5' },
+        { file: 'exteragram_light.webp', bg: '#8C1D18', fg: '#FFDAD6' },
+        { file: 'coffee_dark.webp', bg: '#3E2723', fg: '#F5E0D5' },
+        { file: 'coffee_light.webp', bg: '#6D4C41', fg: '#FFF3E0' },
+        { file: 'damaged_file_dark.webp', bg: '#262221', fg: '#E0D6D3' },
+        { file: 'damaged_file_light.webp', bg: '#4A4341', fg: '#F5ECE9' },
+        { file: 'frutiger_aero.webp', bg: '#12647D', fg: '#C7F5FF' },
+        { file: 'frutiger_aqua.webp', bg: '#144F85', fg: '#CCE8FF' },
+        { file: 'dreams.webp', bg: '#382E6B', fg: '#E0D8FF' },
         { file: 'childhood.webp', bg: '#804D24', fg: '#FFE3CC' },
-        { file: 'damaged file.webp', bg: '#332E2D', fg: '#E0D6D3' },
-        { file: 'dreams .webp', bg: '#382E6B', fg: '#E0D8FF' },
-        { file: 'fruitiger aero glassy.webp', bg: '#12647D', fg: '#C7F5FF' },
-        { file: 'fruitiger aero solid.webp', bg: '#1B6E4E', fg: '#CCF7E3' },
-        { file: 'fruitiger aqua.webp', bg: '#144F85', fg: '#CCE8FF' }
+        { file: 'schizophrenia.webp', bg: '#472647', fg: '#F5D4F5' },
+        { file: 'winter.webp', bg: '#155469', fg: '#C7F0FF' }
       ];
 
       function normalizeIconStem(filename) {

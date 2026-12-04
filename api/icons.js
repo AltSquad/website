@@ -1,4 +1,4 @@
-// /api/icons.js - Auto-discovers launcher icons from XtraDamage/moltenstar and MoltenSt4r/MoltenGram
+// /api/icons.js - Auto-discovers launcher icons from AltSquad/website and AltSquad/MoltenGram
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
@@ -44,8 +44,8 @@ module.exports = async (req, res) => {
 
   try {
     const [siteRes, appRes] = await Promise.allSettled([
-      fetch('https://api.github.com/repos/XtraDamage/moltenstar/contents/icons/appicons', { headers }),
-      fetch('https://api.github.com/repos/MoltenSt4r/MoltenGram/contents/TMessagesProj/src/main/res/mipmap-xxxhdpi?ref=main', { headers })
+      fetch('https://api.github.com/repos/AltSquad/website/contents/icons/appicons', { headers }),
+      fetch('https://api.github.com/repos/AltSquad/MoltenGram/contents/TMessagesProj/src/main/res/mipmap-xxxhdpi?ref=canary', { headers })
     ]);
 
     if (siteRes.status === 'fulfilled' && siteRes.value.ok) {
@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
           .filter(item => item && item.type === 'file' && IMAGE_EXT.test(item.name))
           .forEach(item => addEntry(
             item.name,
-            item.download_url || `https://raw.githubusercontent.com/XtraDamage/moltenstar/main/icons/appicons/${encodeURIComponent(item.name)}`,
+            item.download_url || `https://raw.githubusercontent.com/AltSquad/website/main/icons/appicons/${encodeURIComponent(item.name)}`,
             false
           ));
       }
@@ -71,7 +71,7 @@ module.exports = async (req, res) => {
             const displayFile = shortName ? `${shortName}icon.png` : 'mainicon.png';
             addEntry(
               displayFile,
-              item.download_url || `https://raw.githubusercontent.com/MoltenSt4r/MoltenGram/main/TMessagesProj/src/main/res/mipmap-xxxhdpi/${encodeURIComponent(item.name)}`,
+              item.download_url || `https://raw.githubusercontent.com/AltSquad/MoltenGram/canary/TMessagesProj/src/main/res/mipmap-xxxhdpi/${encodeURIComponent(item.name)}`,
               true
             );
           });
