@@ -16,9 +16,20 @@
         if (saved === 'light' || saved === 'dark') th = saved;
         else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) th = 'light';
       } catch (e) {}
+      var host = (window.location.hostname || '').toLowerCase();
+      var params = new URLSearchParams(window.location.search);
+      var qCh = (params.get('channel') || '').toLowerCase();
+      var qBr = (params.get('branch') || '').toLowerCase();
+      var ch = 'release';
+      if (qCh === 'canary' || host.startsWith('canary.') || qBr.indexOf('canary') !== -1 || qBr.indexOf('nightly') !== -1) ch = 'canary';
+      else if (qCh === 'beta' || host.startsWith('beta.') || qBr.indexOf('beta') !== -1) ch = 'beta';
+      document.documentElement.setAttribute('data-channel', ch);
       document.documentElement.setAttribute('data-theme', th);
       var meta = document.getElementById('theme-color-meta');
-      if (meta) meta.setAttribute('content', th === 'light' ? '#fff4f3' : '#360910');
+      if (meta) {
+        var bg = ch === 'beta' ? (th === 'light' ? '#f4f8ff' : '#0a1f38') : (ch === 'canary' ? (th === 'light' ? '#fffaf0' : '#2e2306') : (th === 'light' ? '#fff4f3' : '#360910'));
+        meta.setAttribute('content', bg);
+      }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +125,128 @@
       --syn-num: #9a5200;
       --syn-ann: #6a1b9a;
       --syn-tag: #00695c;
+    }
+
+    /* Channel: Beta — Android 16 Vibrant Electric Blue */
+    html[data-channel="beta"][data-theme="dark"] {
+      --surface: #0a1f38;
+      --surface-container-lowest: #041326;
+      --surface-container-low: #041326;
+      --surface-container: #132f52;
+      --surface-container-high: #1a3b66;
+      --surface-container-highest: #254d80;
+
+      --primary: #82c4ff;
+      --on-primary: #002e59;
+      --primary-container: #0e4c8c;
+      --on-primary-container: #d4eaff;
+
+      --secondary: #b4cdf0;
+      --on-secondary: #153152;
+      --secondary-container: #1a3b66;
+      --on-secondary-container: #d6e6ff;
+
+      --tertiary: #c9b8ff;
+      --on-tertiary: #301c6e;
+      --tertiary-container: #49338a;
+      --on-tertiary-container: #e7deff;
+
+      --on-surface: #e8f2ff;
+      --on-surface-variant: #bad0eb;
+      --outline: #839ec2;
+      --outline-variant: #274a75;
+    }
+
+    html[data-channel="beta"][data-theme="light"] {
+      --surface: #f4f8ff;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #e8f1ff;
+      --surface-container: #dce9ff;
+      --surface-container-high: #cfe1ff;
+      --surface-container-highest: #c1d8ff;
+
+      --primary: #005cba;
+      --on-primary: #ffffff;
+      --primary-container: #d4eaff;
+      --on-primary-container: #003e7d;
+
+      --secondary: #435c82;
+      --on-secondary: #ffffff;
+      --secondary-container: #d6e6ff;
+      --on-secondary-container: #243d61;
+
+      --tertiary: #6049a3;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #e7deff;
+      --on-tertiary-container: #422b82;
+
+      --on-surface: #0c1b2e;
+      --on-surface-variant: #3a4f6b;
+      --outline: #6c82a1;
+      --outline-variant: #c0d2eb;
+    }
+
+    /* Channel: Canary — Android 16 Vibrant Gold + inverted blueprint logo */
+    html[data-channel="canary"] #repoHeaderLogo {
+      filter: invert(1);
+    }
+
+    html[data-channel="canary"][data-theme="dark"] {
+      --surface: #2e2306;
+      --surface-container-lowest: #1e1602;
+      --surface-container-low: #1e1602;
+      --surface-container: #42330c;
+      --surface-container-high: #4f3d10;
+      --surface-container-highest: #634d17;
+
+      --primary: #ffd03b;
+      --on-primary: #3f2d00;
+      --primary-container: #6e5000;
+      --on-primary-container: #ffe9a3;
+
+      --secondary: #ebd18a;
+      --on-secondary: #3f3006;
+      --secondary-container: #4f3d10;
+      --on-secondary-container: #ffebad;
+
+      --tertiary: #c4e06e;
+      --on-tertiary: #293800;
+      --tertiary-container: #3e5200;
+      --on-tertiary-container: #dffa89;
+
+      --on-surface: #fcf3dc;
+      --on-surface-variant: #dfd2b0;
+      --outline: #ab9c78;
+      --outline-variant: #614e1d;
+    }
+
+    html[data-channel="canary"][data-theme="light"] {
+      --surface: #fffaf0;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #fff2d6;
+      --surface-container: #ffeac0;
+      --surface-container-high: #ffe1a8;
+      --surface-container-highest: #ffd88f;
+
+      --primary: #8a6400;
+      --on-primary: #ffffff;
+      --primary-container: #ffe9a3;
+      --on-primary-container: #5c4200;
+
+      --secondary: #6e5d28;
+      --on-secondary: #ffffff;
+      --secondary-container: #ffebad;
+      --on-secondary-container: #4f4010;
+
+      --tertiary: #526e00;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #dffa89;
+      --on-tertiary-container: #364a00;
+
+      --on-surface: #241b05;
+      --on-surface-variant: #574824;
+      --outline: #8c7b52;
+      --outline-variant: #e0cfa8;
     }
 
     *, *::before, *::after {
@@ -1515,7 +1648,7 @@
                  alt="MoltenGram">
           </span>
           <span id="brandTitle">MoltenGram</span>
-          <span class="m3-repo-tag">Repo</span>
+          <span class="m3-repo-tag" id="repoChannelTag">Repo</span>
         </a>
       </div>
 
@@ -1700,7 +1833,7 @@
     <footer>
       <div><strong>MoltenGram</strong> · altsquad@proton.me</div>
       <div class="footer-links">
-        <a href="https://www.moltenstar.space/" data-i18n="footer.home">Главная</a>
+        <a id="footerHomeLink" href="https://www.moltenstar.space/" data-i18n="footer.home">Главная</a>
         <a href="https://github.com/AltSquad" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://t.me/MoltenGram" target="_blank" rel="noopener noreferrer">@MoltenGram ↗</a>
       </div>
@@ -1867,7 +2000,8 @@
       let currentTab = ['readme', 'files', 'releases', 'actions', 'commits', 'issues'].includes(urlParams.get('tab'))
         ? urlParams.get('tab')
         : 'readme';
-      let currentBranch = urlParams.get('branch') || '';
+      let activeChannel = htmlEl.getAttribute('data-channel') || 'release';
+      let currentBranch = urlParams.get('branch') || (activeChannel === 'beta' ? 'beta' : (activeChannel === 'canary' ? 'canary' : ''));
       let defaultBranch = 'main';
       let currentFilePath = urlParams.get('path') || '';
       let currentViewingFile = null;
@@ -1906,6 +2040,58 @@
         syncBanner.classList.add('is-visible');
       }
 
+      function channelFromBranch(br) {
+        const s = String(br || '').toLowerCase();
+        if (s.includes('canary') || s.includes('nightly')) return 'canary';
+        if (s.includes('beta') || s.includes('alpha') || s.includes('staging')) return 'beta';
+        return 'release';
+      }
+
+      function syncRepoChannelBranding(ch, theme) {
+        activeChannel = ch || 'release';
+        htmlEl.setAttribute('data-channel', activeChannel);
+        const isDark = theme !== 'light';
+        if (metaThemeColor) {
+          const bg = activeChannel === 'beta'
+            ? (isDark ? '#0a1f38' : '#f4f8ff')
+            : (activeChannel === 'canary'
+              ? (isDark ? '#2e2306' : '#fffaf0')
+              : (isDark ? '#360910' : '#fff4f3'));
+          metaThemeColor.setAttribute('content', bg);
+        }
+        const tagEl = document.getElementById('repoChannelTag');
+        if (tagEl) {
+          tagEl.textContent = activeChannel === 'beta' ? 'Beta' : (activeChannel === 'canary' ? 'Canary' : 'Repo');
+        }
+        const homeHref = activeChannel === 'beta'
+          ? 'https://beta.moltenstar.space/'
+          : (activeChannel === 'canary' ? 'https://canary.moltenstar.space/' : 'https://www.moltenstar.space/');
+        ['topBackBtn', 'backHomeLink', 'footerHomeLink'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = homeHref;
+        });
+        const hdrLogo = document.getElementById('repoHeaderLogo');
+        if (hdrLogo) {
+          let nextSrc, fbSrc;
+          if (activeChannel === 'beta') {
+            nextSrc = isDark ? 'https://www.moltenstar.space/icons/appicons/blueprint_light.webp' : 'https://www.moltenstar.space/icons/appicons/blueprint_dark.webp';
+            fbSrc = isDark ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_light.png' : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_dark.png';
+          } else if (activeChannel === 'canary') {
+            nextSrc = isDark ? 'https://www.moltenstar.space/icons/appicons/blueprint_dark.webp' : 'https://www.moltenstar.space/icons/appicons/blueprint_light.webp';
+            fbSrc = isDark ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_dark.png' : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_light.png';
+          } else {
+            nextSrc = isDark ? 'https://www.moltenstar.space/icons/appicons/moltengram_light.webp' : 'https://www.moltenstar.space/icons/appicons/main.webp';
+            fbSrc = isDark ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_light.png' : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png';
+          }
+          hdrLogo.dataset.fallbackSrc = fbSrc;
+          if (hdrLogo.getAttribute('src') !== nextSrc) {
+            delete hdrLogo.dataset.fb;
+            hdrLogo.style.display = '';
+            hdrLogo.setAttribute('src', nextSrc);
+          }
+        }
+      }
+
       function applyTheme(theme) {
         htmlEl.setAttribute('data-theme', theme);
         safeSet(localStorage, 'mg_theme_v3', theme);
@@ -1915,14 +2101,7 @@
             ? 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z'
             : 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
         }
-        if (metaThemeColor) metaThemeColor.setAttribute('content', theme === 'dark' ? '#360910' : '#fff4f3');
-        const hdrLogo = document.getElementById('repoHeaderLogo');
-        if (hdrLogo) {
-          const isDark = theme !== 'light';
-          const nextSrc = isDark ? 'https://www.moltenstar.space/icons/appicons/moltengram_light.webp' : 'https://www.moltenstar.space/icons/appicons/main.webp';
-          hdrLogo.dataset.fallbackSrc = isDark ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_light.png' : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png';
-          if (hdrLogo.getAttribute('src') !== nextSrc) { delete hdrLogo.dataset.fb; hdrLogo.style.display = ''; hdrLogo.setAttribute('src', nextSrc); }
-        }
+        syncRepoChannelBranding(activeChannel, theme);
         syncReadmeThemeImages(theme);
       }
 
@@ -2332,7 +2511,9 @@
           ? branches.map((b) => b.name)
           : [defaultBranch];
         if (!branchList.includes(defaultBranch)) branchList.unshift(defaultBranch);
-        if (currentBranch && !branchList.includes(currentBranch)) branchList.unshift(currentBranch);
+        if (currentBranch && !branchList.includes(currentBranch)) {
+          currentBranch = defaultBranch;
+        }
         branchSelect.innerHTML = branchList.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
         branchSelect.value = getActiveRef();
       }
@@ -3398,6 +3579,14 @@
       branchSelect.addEventListener('change', () => {
         const nextBranch = branchSelect.value;
         currentFilePath = '';
+        const nextCh = channelFromBranch(nextBranch);
+        syncRepoChannelBranding(nextCh, htmlEl.getAttribute('data-theme') || 'dark');
+        try {
+          const u = new URL(location.href);
+          if (nextBranch && nextBranch !== defaultBranch) u.searchParams.set('branch', nextBranch);
+          else u.searchParams.delete('branch');
+          history.replaceState(null, '', u.toString());
+        } catch (e) {}
         loadRepo(currentRepoKey, false, nextBranch);
       });
 
