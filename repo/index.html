@@ -979,9 +979,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 16px;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 18px;
       background: var(--surface-container-high);
       text-decoration: none;
       color: var(--on-surface);
@@ -989,29 +989,81 @@
     }
     .asset-row:hover { background: var(--surface-container-highest); }
     .asset-row:active { transform: scale(0.99); }
+    .asset-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
     .asset-name {
       font-size: 0.82rem;
       font-weight: 700;
-      word-break: break-all;
+      word-break: break-word;
+      line-height: 1.3;
     }
     .asset-meta {
       font-size: 0.72rem;
       color: var(--on-surface-variant);
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-top: 2px;
     }
     .asset-dl-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
-      background: var(--primary);
-      color: var(--on-primary);
-      font-size: 0.74rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.76rem;
       font-weight: 700;
       flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.22s var(--spring-expressive), border-radius 0.18s ease;
+    }
+    .asset-row:hover .asset-dl-pill {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .asset-row:active .asset-dl-pill {
+      transform: scale(0.94);
+      border-radius: 12px;
+    }
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.22s var(--spring-expressive);
+    }
+    .source-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .source-chip:active { transform: scale(0.95); }
+    .release-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* === Actions / CI Run Cards === */
@@ -1109,19 +1161,78 @@
     }
     .crumb-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
 
-    .file-search {
-      height: 34px;
-      padding: 0 13px;
+    .m3-search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 12px 0 16px;
       border-radius: 999px;
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container-low);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 340px;
+      transition: background 0.2s ease, box-shadow 0.22s var(--spring-smooth);
+    }
+    .m3-search-bar:focus-within {
+      background: var(--surface-container-highest);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 55%, transparent);
+    }
+    .m3-search-icon {
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .file-search {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      background: transparent;
       color: var(--on-surface);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.86rem;
+      font-weight: 500;
       outline: none;
-      min-width: 170px;
+      padding: 0;
     }
-    .file-search:focus { border-color: var(--primary); }
+    .file-search::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 0.82;
+    }
+    .file-search::-webkit-search-decoration,
+    .file-search::-webkit-search-cancel-button,
+    .file-search::-webkit-search-results-button,
+    .file-search::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+    .m3-search-clear {
+      appearance: none;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--on-surface) 12%, transparent);
+      color: var(--on-surface);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--spring-expressive), background 0.16s ease;
+    }
+    .m3-search-clear.is-visible { display: inline-flex; }
+    .m3-search-clear:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .m3-search-clear:active { transform: scale(0.88); }
 
     .file-viewer-card {
       background: var(--surface-container);
@@ -1371,7 +1482,7 @@
       .tab-btn { padding: 8px 10px; font-size: 0.77rem; gap: 4px; }
       .tab-badge { font-size: 0.65rem; padding: 1px 6px; }
       .release-card { padding: 16px; border-radius: 24px; }
-      .file-search { width: 100%; }
+      .m3-search-bar { width: 100%; max-width: none; }
       .run-top { flex-direction: column; }
     }
   </style>
@@ -1389,24 +1500,26 @@
   <!-- MD3 Top App Bar -->
   <header class="m3-top-dock" id="topAppBar">
     <div class="m3-top-inner">
-      <a href="https://www.moltenstar.space/" class="m3-brand-link" id="backHomeLink" title="На главную MoltenGram">
-        <span class="m3-brand-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
-          <img src="https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png"
-               decoding="async"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/AltSquad/website/main/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
-               alt="MoltenGram">
-        </span>
-        <span id="brandTitle">MoltenGram</span>
-        <span class="m3-repo-tag">Repo</span>
-      </a>
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <a href="https://www.moltenstar.space/" class="m3-icon-btn" id="topBackBtn" title="На главную" aria-label="Назад на главную">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </a>
+        <a href="https://www.moltenstar.space/" class="m3-brand-link" id="backHomeLink" title="На главную MoltenGram">
+          <span class="m3-brand-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
+            <img src="https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png"
+                 decoding="async"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/AltSquad/website/main/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
+                 alt="MoltenGram">
+          </span>
+          <span id="brandTitle">MoltenGram</span>
+          <span class="m3-repo-tag">Repo</span>
+        </a>
+      </div>
 
       <div class="m3-top-actions">
-        <button id="refreshBtn" type="button" class="m3-icon-btn" title="Обновить" aria-label="Обновить данные">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
-            <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
-          </svg>
-        </button>
         <button id="langToggleBtn" type="button" class="m3-icon-btn" title="Язык" aria-label="Переключить язык">RU</button>
         <button id="themeToggleBtn" type="button" class="m3-icon-btn" title="Тема" aria-label="Сменить тему">
           <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -1739,7 +1852,6 @@
       const metaThemeColor = document.getElementById('theme-color-meta');
       const langToggleBtn = document.getElementById('langToggleBtn');
       const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const refreshBtn = document.getElementById('refreshBtn');
       const branchSelect = document.getElementById('branchSelect');
       const themeIcon = document.getElementById('themeIcon');
       const toastEl = document.getElementById('toast');
@@ -2099,6 +2211,9 @@
           const abs = /^https?:\/\//i.test(url) ? url : `https://github.com/${owner}/${name}/blob/${branch}/${url.replace(/^\.?\//, '')}`;
           return `<a href="${abs}" target="_blank" rel="noopener noreferrer">${text}</a>`;
         });
+        html = html.replace(/(^|[\s>])(https?:\/\/[^\s<]+)/g, (_, lead, url) => {
+          return `${lead}<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+        });
         html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
         html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
@@ -2328,6 +2443,13 @@
           const notesHtml = rel.body ? renderMarkdown(rel.body, cfg.owner, cfg.name, rel.tag_name || defaultBranch) : '';
           const longNotes = (rel.body || '').length > 420;
 
+          const dlIconSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>';
+          const zipIconSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-4 10h-2v-2h2v2zm0-4h-2v-2h2v2zm-2-2h-2V8h2v2zm2 4h2v2h-2v-2z"/></svg>';
+          const pkgIconSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
+          const tagEnc = encodeURIComponent(rel.tag_name || '');
+          const zipUrl = rel.zipball_url || (tagEnc ? `https://github.com/${cfg.owner}/${cfg.name}/archive/refs/tags/${tagEnc}.zip` : '');
+          const tarUrl = rel.tarball_url || (tagEnc ? `https://github.com/${cfg.owner}/${cfg.name}/archive/refs/tags/${tagEnc}.tar.gz` : '');
+
           card.innerHTML = `
             <div class="release-head">
               <div style="min-width:0;">
@@ -2335,7 +2457,7 @@
                   <span class="pill-tag is-primary">${escapeHtml(rel.tag_name || '')}</span>
                   <span class="pill-tag ${chBadgeClass}">${chLabel}</span>
                   ${isLatest ? '<span class="pill-tag is-ok">Latest</span>' : ''}
-                  ${totalDl > 0 ? `<span class="pill-tag">⬇ ${escapeHtml(formatCompactNum(totalDl))} ${escapeHtml(t('downloads'))}</span>` : ''}
+                  ${totalDl > 0 ? `<span class="pill-tag">${dlIconSvg} ${escapeHtml(formatCompactNum(totalDl))}</span>` : ''}
                 </div>
                 <h3 class="release-title">${escapeHtml(rel.name || rel.tag_name || 'Release')}</h3>
                 <div class="row-sub">
@@ -2352,17 +2474,26 @@
               <div class="release-assets">
                 ${assets.map((a) => `
                   <a href="${a.browser_download_url}" class="asset-row" target="_blank" rel="noopener noreferrer">
-                    <div style="min-width:0;">
-                      <div class="asset-name">${escapeHtml(a.name)}</div>
-                      <div class="asset-meta">
-                        <span>${escapeHtml(formatSize(a.size))}</span>
-                        <span>·</span>
-                        <span>${escapeHtml(formatCompactNum(a.download_count || 0))} ${escapeHtml(t('downloads'))}</span>
+                    <div class="asset-left">
+                      <span class="row-icon-box" style="width:32px;height:32px;border-radius:10px;">${pkgIconSvg}</span>
+                      <div style="min-width:0;">
+                        <div class="asset-name">${escapeHtml(a.name)}</div>
+                        <div class="asset-meta">
+                          <span>${escapeHtml(formatSize(a.size))}</span>
+                          <span>·</span>
+                          <span>${escapeHtml(formatCompactNum(a.download_count || 0))} ${escapeHtml(t('downloads'))}</span>
+                        </div>
                       </div>
                     </div>
-                    <span class="asset-dl-pill">⬇ ${escapeHtml(t('download'))}</span>
+                    <span class="asset-dl-pill">${dlIconSvg}<span>${escapeHtml(t('download'))}</span></span>
                   </a>
                 `).join('')}
+              </div>
+            ` : ''}
+            ${(zipUrl || tarUrl) ? `
+              <div class="source-row">
+                ${zipUrl ? `<a href="${zipUrl}" class="source-chip" target="_blank" rel="noopener noreferrer">${zipIconSvg}<span>Source code (zip)</span></a>` : ''}
+                ${tarUrl ? `<a href="${tarUrl}" class="source-chip" target="_blank" rel="noopener noreferrer">${zipIconSvg}<span>Source code (tar.gz)</span></a>` : ''}
               </div>
             ` : ''}
           `;
@@ -2797,16 +2928,41 @@
         toolbar.className = 'files-toolbar';
         toolbar.appendChild(buildBreadcrumbsEl(currentFilePath, false));
 
+        const searchWrap = document.createElement('div');
+        searchWrap.className = 'm3-search-bar';
+        searchWrap.innerHTML = `
+          <span class="m3-search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+          </span>
+        `;
         const searchInput = document.createElement('input');
         searchInput.type = 'search';
         searchInput.className = 'file-search';
         searchInput.placeholder = t('searchFiles');
         searchInput.value = fileFilterQuery;
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'm3-search-clear' + (fileFilterQuery ? ' is-visible' : '');
+        clearBtn.setAttribute('aria-label', 'Clear');
+        clearBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+
         searchInput.addEventListener('input', (e) => {
           fileFilterQuery = e.target.value;
+          clearBtn.classList.toggle('is-visible', !!fileFilterQuery);
           renderDirectoryListOnly(listWrap);
         });
-        toolbar.appendChild(searchInput);
+        clearBtn.addEventListener('click', () => {
+          fileFilterQuery = '';
+          searchInput.value = '';
+          clearBtn.classList.remove('is-visible');
+          searchInput.focus();
+          renderDirectoryListOnly(listWrap);
+        });
+        searchWrap.appendChild(searchInput);
+        searchWrap.appendChild(clearBtn);
+        toolbar.appendChild(searchWrap);
         panel.appendChild(toolbar);
 
         const listWrap = document.createElement('div');
@@ -3143,7 +3299,6 @@
           });
         }
 
-        refreshBtn.classList.add('is-spinning');
         try {
           const params = { repo: currentRepoKey, action: 'overview' };
           if (currentBranch) params.ref = currentBranch;
@@ -3165,8 +3320,6 @@
           setSyncNotice(t('staleNotice'));
           if (currentTab === 'files' && !filesLoadedKey) loadDirectory(currentFilePath, false);
           else if (currentTab === 'readme' && !readmeLoadedKey) loadReadme(false);
-        } finally {
-          refreshBtn.classList.remove('is-spinning');
         }
       }
 
@@ -3207,10 +3360,6 @@
         applyLang(currentLang === 'ru' ? 'en' : 'ru');
         if (latestOverview) paintOverview(latestOverview, REPOS[currentRepoKey]);
         if (currentTab === 'files' && !currentViewingFile && currentDirItems.length) renderDirectoryView();
-      });
-
-      refreshBtn.addEventListener('click', () => {
-        loadRepo(currentRepoKey, true, currentBranch).then(() => showToast(t('refreshed')));
       });
 
       document.getElementById('syncRetryBtn').addEventListener('click', () => {
