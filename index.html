@@ -13,6 +13,11 @@
         else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) th = 'light';
       } catch (e) {}
       var root = document.documentElement;
+      var host = (window.location.hostname || '').toLowerCase();
+      var qCh = '';
+      try { qCh = new URLSearchParams(window.location.search).get('channel') || ''; } catch (e) {}
+      var ch = (qCh === 'beta' || host.startsWith('beta.')) ? 'beta' : ((qCh === 'canary' || host.startsWith('canary.')) ? 'canary' : 'release');
+      root.setAttribute('data-channel', ch);
       root.setAttribute('data-theme', th);
       root.classList.add('mg-splashing');
       var meta = document.getElementById('theme-color-meta');
@@ -274,6 +279,12 @@
       --on-surface-variant: #3a4f6b;
       --outline: #6c82a1;
       --outline-variant: #c0d2eb;
+    }
+
+    /* Channel: Canary — inverted blueprint logo */
+    html[data-channel="canary"] #headerBrandLogo,
+    html[data-channel="canary"] #heroBrandLogo {
+      filter: invert(1);
     }
 
     /* Channel: Canary — Android 16 Vibrant Gold */
@@ -2753,9 +2764,10 @@
       <a href="#top" class="flex items-center gap-2 text-[var(--on-surface)] no-underline shrink-0">
         <span class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-[11px] overflow-hidden bg-[var(--primary)] text-[var(--on-primary)] flex items-center justify-center shrink-0">
           <svg class="inline-block shrink-0 fill-current" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
-          <img src="https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png"
+          <img id="headerBrandLogo"
+               src="https://www.moltenstar.space/icons/appicons/main.webp"
                decoding="async"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/AltSquad/website/main/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallbackSrc||'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
                alt="MoltenGram"
                class="absolute inset-0 w-full h-full object-cover">
         </span>
@@ -2799,10 +2811,11 @@
         </svg>
         <div class="hero-emblem-icon">
           <svg class="inline-block shrink-0 fill-current" style="width:36px;height:36px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
-          <img src="https://www.moltenstar.space/assets/exterams_md3.png"
+          <img id="heroBrandLogo"
+               src="https://www.moltenstar.space/icons/appicons/main.webp"
                fetchpriority="high"
                decoding="async"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://www.moltenstar.space/icons/appicons/main.webp';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://raw.githubusercontent.com/AltSquad/website/main/assets/exterams_md3.png';}else{this.style.display='none';}"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallbackSrc||'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png';}else{this.style.display='none';}"
                alt="MoltenGram Logo">
         </div>
       </div>
@@ -3677,13 +3690,59 @@
     const themeIcon = document.getElementById('themeIcon');
     const metaThemeColor = document.getElementById('theme-color-meta');
 
+    function syncBrandLogos(theme) {
+      const ch = htmlEl.getAttribute('data-channel') || 'release';
+      const isDark = theme !== 'light';
+      let primarySrc, fallbackSrc;
+      if (ch === 'beta') {
+        primarySrc = isDark
+          ? 'https://www.moltenstar.space/icons/appicons/blueprint_dark.webp'
+          : 'https://www.moltenstar.space/icons/appicons/blueprint_light.webp';
+        fallbackSrc = isDark
+          ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_dark.png'
+          : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_light.png';
+      } else if (ch === 'canary') {
+        // Inverted blueprint: blueprint_light inverted is deeper gold (for dark theme), blueprint_dark inverted is brighter gold (for light theme)
+        primarySrc = isDark
+          ? 'https://www.moltenstar.space/icons/appicons/blueprint_light.webp'
+          : 'https://www.moltenstar.space/icons/appicons/blueprint_dark.webp';
+        fallbackSrc = isDark
+          ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_light.png'
+          : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_dark.png';
+      } else {
+        primarySrc = isDark
+          ? 'https://www.moltenstar.space/icons/appicons/main.webp'
+          : 'https://www.moltenstar.space/icons/appicons/moltengram_light.webp';
+        fallbackSrc = isDark
+          ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png'
+          : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_light.png';
+      }
+      ['headerBrandLogo', 'heroBrandLogo'].forEach((id) => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.dataset.fallbackSrc = fallbackSrc;
+        if (img.getAttribute('src') !== primarySrc) {
+          delete img.dataset.fb;
+          img.style.display = '';
+          img.setAttribute('src', primarySrc);
+        }
+      });
+    }
+
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
       safeStorageSet(localStorage, 'mg_theme_v3', theme);
       const tip = document.getElementById('themeIconPath'); if (tip) tip.setAttribute('d', theme === 'dark' ? 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z' : 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
+      syncBrandLogos(theme);
       if (metaThemeColor) {
         if (!htmlEl.classList.contains('mg-splashing')) {
-          metaThemeColor.setAttribute('content', theme === 'dark' ? '#360910' : '#fff4f3');
+          const ch = htmlEl.getAttribute('data-channel') || 'release';
+          const bg = ch === 'beta'
+            ? (theme === 'dark' ? '#0a1f38' : '#f4f8ff')
+            : (ch === 'canary'
+              ? (theme === 'dark' ? '#2e2306' : '#fffaf0')
+              : (theme === 'dark' ? '#360910' : '#fff4f3'));
+          metaThemeColor.setAttribute('content', bg);
         } else {
           metaThemeColor.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
         }
@@ -5663,6 +5722,7 @@
       return 'release';
     })();
     document.documentElement.setAttribute('data-channel', activeChannel);
+    if (typeof syncBrandLogos === 'function') syncBrandLogos(htmlEl.getAttribute('data-theme') || 'dark');
 
     function detectLocalOs() {
       const pathOs = (window.location.pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
