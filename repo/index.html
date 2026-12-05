@@ -1919,8 +1919,8 @@
         const hdrLogo = document.getElementById('repoHeaderLogo');
         if (hdrLogo) {
           const isDark = theme !== 'light';
-          const nextSrc = isDark ? 'https://www.moltenstar.space/icons/appicons/main.webp' : 'https://www.moltenstar.space/icons/appicons/moltengram_light.webp';
-          hdrLogo.dataset.fallbackSrc = isDark ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png' : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_light.png';
+          const nextSrc = isDark ? 'https://www.moltenstar.space/icons/appicons/moltengram_light.webp' : 'https://www.moltenstar.space/icons/appicons/main.webp';
+          hdrLogo.dataset.fallbackSrc = isDark ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_light.png' : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png';
           if (hdrLogo.getAttribute('src') !== nextSrc) { delete hdrLogo.dataset.fb; hdrLogo.style.display = ''; hdrLogo.setAttribute('src', nextSrc); }
         }
         syncReadmeThemeImages(theme);

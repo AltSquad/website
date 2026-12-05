@@ -3695,27 +3695,28 @@
       const isDark = theme !== 'light';
       let primarySrc, fallbackSrc;
       if (ch === 'beta') {
-        primarySrc = isDark
-          ? 'https://www.moltenstar.space/icons/appicons/blueprint_dark.webp'
-          : 'https://www.moltenstar.space/icons/appicons/blueprint_light.webp';
-        fallbackSrc = isDark
-          ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_dark.png'
-          : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_light.png';
-      } else if (ch === 'canary') {
-        // Inverted blueprint: blueprint_light inverted is deeper gold (for dark theme), blueprint_dark inverted is brighter gold (for light theme)
+        // High-contrast pairing: light logo on dark theme, dark logo on light theme
         primarySrc = isDark
           ? 'https://www.moltenstar.space/icons/appicons/blueprint_light.webp'
           : 'https://www.moltenstar.space/icons/appicons/blueprint_dark.webp';
         fallbackSrc = isDark
           ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_light.png'
           : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_dark.png';
+      } else if (ch === 'canary') {
+        // Inverted blueprint: blueprint_dark inverted is bright gold (pops on dark theme), blueprint_light inverted is deeper gold (pops on light theme)
+        primarySrc = isDark
+          ? 'https://www.moltenstar.space/icons/appicons/blueprint_dark.webp'
+          : 'https://www.moltenstar.space/icons/appicons/blueprint_light.webp';
+        fallbackSrc = isDark
+          ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_dark.png'
+          : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_blueprint_light.png';
       } else {
         primarySrc = isDark
-          ? 'https://www.moltenstar.space/icons/appicons/main.webp'
-          : 'https://www.moltenstar.space/icons/appicons/moltengram_light.webp';
+          ? 'https://www.moltenstar.space/icons/appicons/moltengram_light.webp'
+          : 'https://www.moltenstar.space/icons/appicons/main.webp';
         fallbackSrc = isDark
-          ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png'
-          : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_light.png';
+          ? 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram_light.png'
+          : 'https://www.moltenstar.space/assets/icons/ic_launcher_moltengram.png';
       }
       ['headerBrandLogo', 'heroBrandLogo'].forEach((id) => {
         const img = document.getElementById(id);
