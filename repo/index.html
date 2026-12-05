@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>MoltenGram • GitHub Repository</title>
-  <meta name="description" content="Живая витрина открытых репозиториев AltSquad/MoltenGram и AltSquad/MoltenGram-Desktop в стиле Material 3 Expressive.">
+  <meta name="description" content="Живая витрина открытых репозиториев AltSquad/MoltenGram и AltSquad/MoltenGram-Desktop: релизы, просмотр файлов, активные CI-сборки, коммиты и Issues.">
   <meta name="theme-color" content="#360910" id="theme-color-meta">
   <link rel="icon" type="image/x-icon" href="https://www.moltenstar.space/favicon.ico">
   <link rel="icon" type="image/png" sizes="48x48" href="https://www.moltenstar.space/favicon-48x48.png">
@@ -54,6 +54,20 @@
       --outline: #b38381;
       --outline-variant: #61262e;
 
+      --ok-bg: #1e462d;
+      --ok-fg: #a6f2be;
+      --err-bg: #6b1a23;
+      --err-fg: #ffb4ab;
+      --run-bg: #5c4312;
+      --run-fg: #ffe08a;
+
+      --syn-kw: #ff8a80;
+      --syn-str: #a5d6a7;
+      --syn-com: #a1797c;
+      --syn-num: #ffd180;
+      --syn-ann: #ce93d8;
+      --syn-tag: #80cbc4;
+
       --spring-expressive: cubic-bezier(0.34, 1.42, 0.64, 1);
       --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --dock-wing-size: 24px;
@@ -86,6 +100,20 @@
       --on-surface-variant: #5b3f40;
       --outline: #8d6e6e;
       --outline-variant: #e2bdbc;
+
+      --ok-bg: #d4f4dd;
+      --ok-fg: #115226;
+      --err-bg: #ffd9d6;
+      --err-fg: #8c101e;
+      --run-bg: #ffebc2;
+      --run-fg: #6b4800;
+
+      --syn-kw: #9e1b2d;
+      --syn-str: #1b6b35;
+      --syn-com: #8d6e6e;
+      --syn-num: #9a5200;
+      --syn-ann: #6a1b9a;
+      --syn-tag: #00695c;
     }
 
     *, *::before, *::after {
@@ -114,7 +142,7 @@
 
     a { color: inherit; }
 
-    /* === MD3 Expressive Pull-to-Refresh (identical to main site) === */
+    /* === MD3 Expressive Pull-to-Refresh === */
     .m3-ptr-container {
       position: fixed;
       top: 0;
@@ -140,9 +168,7 @@
       justify-content: center;
       transition: transform 0.3s var(--spring-expressive);
     }
-    .m3-ptr-container.is-armed .m3-ptr-pill {
-      transform: scale(1.06);
-    }
+    .m3-ptr-container.is-armed .m3-ptr-pill { transform: scale(1.06); }
     .m3-ptr-shape-svg {
       width: 30px;
       height: 30px;
@@ -151,11 +177,9 @@
       shape-rendering: geometricPrecision;
       will-change: transform;
     }
-    main.ptr-animating {
-      transition: transform 0.42s var(--spring-expressive);
-    }
+    main.ptr-animating { transition: transform 0.42s var(--spring-expressive); }
 
-    /* === MD3 Top App Bar with Concave Wings (identical to main site) === */
+    /* === MD3 Top App Bar with Concave Wings === */
     .m3-top-dock {
       position: sticky;
       top: 0;
@@ -172,10 +196,7 @@
         100% calc(100% - var(--dock-wing-size)),
         var(--dock-wing-size) var(--dock-wing-size),
         var(--dock-wing-size) var(--dock-wing-size);
-      -webkit-mask-position:
-        top left,
-        bottom left,
-        bottom right;
+      -webkit-mask-position: top left, bottom left, bottom right;
       -webkit-mask-repeat: no-repeat;
       mask-image:
         linear-gradient(#000, #000),
@@ -185,22 +206,15 @@
         100% calc(100% - var(--dock-wing-size)),
         var(--dock-wing-size) var(--dock-wing-size),
         var(--dock-wing-size) var(--dock-wing-size);
-      mask-position:
-        top left,
-        bottom left,
-        bottom right;
+      mask-position: top left, bottom left, bottom right;
       mask-repeat: no-repeat;
       pointer-events: none;
       transition: background-color 0.32s var(--spring-smooth);
     }
-    .m3-top-dock.scrolled {
-      background-color: var(--surface-container);
-    }
+    .m3-top-dock.scrolled { background-color: var(--surface-container); }
     .m3-dock-arch-border {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       height: var(--dock-wing-size);
       border-top: 1px solid var(--outline-variant);
       border-top-left-radius: var(--dock-wing-size);
@@ -209,12 +223,10 @@
       opacity: 0;
       transition: opacity 0.3s ease;
     }
-    .m3-top-dock.scrolled .m3-dock-arch-border {
-      opacity: 0.7;
-    }
+    .m3-top-dock.scrolled .m3-dock-arch-border { opacity: 0.7; }
     .m3-top-inner {
       pointer-events: auto;
-      max-width: 672px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -293,28 +305,43 @@
       transform: scale(0.9);
       border-radius: 12px;
     }
-    .theme-spin {
-      animation: themeIconSpin 0.42s var(--spring-expressive);
+    .m3-icon-btn.is-spinning svg {
+      animation: spin360 0.85s linear infinite;
     }
+    .theme-spin { animation: themeIconSpin 0.42s var(--spring-expressive); }
     @keyframes themeIconSpin {
       0% { transform: rotate(-90deg) scale(0.75); }
       100% { transform: rotate(0deg) scale(1); }
     }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 0.55; }
+    }
 
     /* === Main Container === */
     main {
-      max-width: 720px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 14px 16px 40px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    /* === Repo Switcher (MD3 Expressive Connected Pill Toggle) === */
+    /* === Repo Switcher === */
+    .top-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .repo-switcher {
       display: inline-flex;
-      align-self: center;
       gap: 4px;
       padding: 5px;
       border-radius: 999px;
@@ -345,6 +372,90 @@
       border-radius: 14px;
     }
 
+    /* Sync status pill (only shown when stale / offline / retrying) */
+    .sync-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .sync-banner.is-visible { display: flex; }
+    .sync-retry-btn {
+      appearance: none;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* === Live Active CI Banner === */
+    .live-ci-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 24px;
+      background: var(--run-bg);
+      color: var(--run-fg);
+      cursor: pointer;
+      transition: transform 0.22s var(--spring-expressive), filter 0.16s ease;
+    }
+    .live-ci-banner.is-visible { display: flex; }
+    .live-ci-banner:hover { filter: brightness(1.06); }
+    .live-ci-banner:active { transform: scale(0.99); }
+    .live-ci-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .live-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+    .live-ci-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .live-ci-sub {
+      font-size: 0.74rem;
+      opacity: 0.88;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .live-ci-cta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, currentColor 16%, transparent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* === Hero Repo Card === */
     .repo-hero {
       background: var(--surface-container);
@@ -352,7 +463,7 @@
       padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
     .repo-hero-top {
       display: flex;
@@ -379,12 +490,7 @@
       align-items: center;
       justify-content: center;
     }
-    .repo-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .repo-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .repo-owner {
       font-size: 0.78rem;
       font-weight: 600;
@@ -392,7 +498,7 @@
       letter-spacing: 0.01em;
     }
     .repo-name {
-      font-size: 1.4rem;
+      font-size: 1.42rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
@@ -400,17 +506,41 @@
       color: var(--on-surface);
       word-break: break-word;
     }
+    .branch-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .branch-select {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      padding-right: 4px;
+    }
+    .branch-select option {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
     .repo-desc {
       margin: 0;
       font-size: 0.92rem;
       line-height: 1.5;
       color: var(--on-surface-variant);
     }
-    .repo-topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .repo-topics { display: flex; flex-wrap: wrap; gap: 6px; }
     .topic-pill {
       padding: 4px 11px;
       border-radius: 10px;
@@ -421,24 +551,19 @@
     }
 
     /* Action Row + Clone Pill */
-    .repo-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .repo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .m3-btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      height: 42px;
-      padding: 0 20px;
+      height: 40px;
+      padding: 0 18px;
       border-radius: 999px;
       border: none;
       background: var(--primary);
       color: var(--on-primary);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -451,14 +576,14 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      height: 42px;
-      padding: 0 16px;
+      height: 40px;
+      padding: 0 15px;
       border-radius: 999px;
       border: none;
       background: var(--primary-container);
       color: var(--on-primary-container);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -467,32 +592,31 @@
     .m3-btn-tonal:hover { filter: brightness(1.08); }
     .m3-btn-tonal:active { transform: scale(0.94); border-radius: 14px; }
 
+    .m3-btn-sm {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 0.76rem;
+    }
+
     .clone-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      height: 42px;
+      height: 40px;
       padding: 0 14px;
       border-radius: 999px;
       border: none;
       background: var(--surface-container-lowest);
       color: var(--on-surface-variant);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       cursor: pointer;
       max-width: 100%;
       overflow: hidden;
       transition: transform 0.22s var(--spring-expressive), background 0.16s ease, color 0.16s ease;
     }
-    .clone-pill span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .clone-pill:hover {
-      background: var(--surface-container-high);
-      color: var(--on-surface);
-    }
+    .clone-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .clone-pill:hover { background: var(--surface-container-high); color: var(--on-surface); }
     .clone-pill:active { transform: scale(0.96); }
 
     /* === Stats Bento Grid === */
@@ -504,7 +628,7 @@
     .stat-card {
       background: var(--surface-container);
       border-radius: 24px;
-      padding: 15px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -518,14 +642,14 @@
       gap: 5px;
     }
     .stat-val {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--on-surface);
       line-height: 1.15;
     }
 
-    /* === Languages Bar & Contributors Strip === */
+    /* === Languages & Contributors === */
     .meta-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -548,44 +672,13 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .lang-bar {
-      display: flex;
-      gap: 4px;
-      height: 12px;
-      width: 100%;
-    }
-    .lang-seg {
-      height: 100%;
-      border-radius: 999px;
-      min-width: 8px;
-      transition: transform 0.25s var(--spring-expressive);
-    }
-    .lang-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      font-size: 0.76rem;
-      color: var(--on-surface-variant);
-    }
-    .lang-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-    .lang-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .lang-bar { display: flex; gap: 4px; height: 12px; width: 100%; }
+    .lang-seg { height: 100%; border-radius: 999px; min-width: 8px; transition: transform 0.25s var(--spring-expressive); }
+    .lang-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.76rem; color: var(--on-surface-variant); }
+    .lang-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .lang-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-    .contrib-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .contrib-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .contrib-chip {
       display: inline-flex;
       align-items: center;
@@ -599,28 +692,14 @@
       font-weight: 600;
       transition: transform 0.22s var(--spring-expressive), background 0.16s ease;
     }
-    .contrib-chip:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      transform: translateY(-1px);
-    }
-    .contrib-chip img {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background: var(--surface-container-lowest);
-    }
-    .contrib-cnt {
-      opacity: 0.72;
-      font-size: 0.7rem;
-    }
+    .contrib-chip:hover { background: var(--primary-container); color: var(--on-primary-container); transform: translateY(-1px); }
+    .contrib-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; background: var(--surface-container-lowest); }
+    .contrib-cnt { opacity: 0.72; font-size: 0.7rem; }
 
     /* === Expressive Section Tabs === */
     .tabs-bar {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       padding: 5px;
       border-radius: 999px;
       background: var(--surface-container);
@@ -635,9 +714,9 @@
       background: transparent;
       color: var(--on-surface-variant);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -653,7 +732,7 @@
     }
     .tab-btn:active { transform: scale(0.95); }
     .tab-badge {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       padding: 1px 7px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--on-surface) 12%, transparent);
@@ -661,12 +740,54 @@
     .tab-btn.is-active .tab-badge {
       background: color-mix(in srgb, var(--on-primary-container) 16%, transparent);
     }
+    .tab-live-dot {
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--run-fg);
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+    .tab-live-dot.is-active { display: inline-block; }
 
-    /* === Tab Content Lists (MD3 Expressive Grouped Cards) === */
+    /* === Filter Chips Row === */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 6px;
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-chip {
+      appearance: none;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.2s var(--spring-expressive);
+    }
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .filter-chip:active { transform: scale(0.94); }
+
+    /* === Tab Panels & List Rows === */
     .tab-panel {
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       animation: panelFade 0.24s var(--spring-smooth) both;
     }
     .tab-panel.is-active { display: flex; }
@@ -675,6 +796,11 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    .list-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
     .list-row {
       display: flex;
       align-items: center;
@@ -685,13 +811,18 @@
       border-radius: 14px;
       text-decoration: none;
       color: var(--on-surface);
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
       transition: background 0.16s ease, transform 0.2s var(--spring-expressive);
     }
+    .list-row.is-clickable { cursor: pointer; }
     .list-row:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
     .list-row:last-child { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
     .list-row:only-child { border-radius: 26px; }
     .list-row:hover { background: var(--surface-container-high); }
-    .list-row:active { transform: scale(0.99); }
+    .list-row:active { transform: scale(0.992); }
 
     .row-main {
       display: flex;
@@ -720,10 +851,13 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .row-text {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
+    .row-icon-box.is-folder { background: var(--primary-container); color: var(--on-primary-container); }
+    .row-icon-box.is-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .row-icon-box.is-err { background: var(--err-bg); color: var(--err-fg); }
+    .row-icon-box.is-run { background: var(--run-bg); color: var(--run-fg); }
+    .row-icon-box.is-run svg { animation: spin360 1.4s linear infinite; }
+
+    .row-text { min-width: 0; flex: 1 1 auto; }
     .row-title {
       font-size: 0.9rem;
       font-weight: 600;
@@ -748,44 +882,215 @@
       background: var(--surface-container-highest);
       color: var(--on-surface);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
       transition: transform 0.2s var(--spring-expressive), background 0.16s ease;
     }
-    .sha-btn:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
+    .sha-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
     .sha-btn:active { transform: scale(0.92); }
 
-    .issue-label {
+    .pill-tag {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.69rem;
       font-weight: 700;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+      background: var(--surface-container-highest);
+      color: var(--on-surface);
     }
-    .pr-tag {
-      padding: 2px 7px;
-      border-radius: 8px;
-      font-size: 0.68rem;
+    .pill-tag.is-primary { background: var(--primary-container); color: var(--on-primary-container); }
+    .pill-tag.is-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .pill-tag.is-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-tag.is-err { background: var(--err-bg); color: var(--err-fg); }
+    .pill-tag.is-run { background: var(--run-bg); color: var(--run-fg); }
+
+    /* === Releases Cards === */
+    .release-card {
+      background: var(--surface-container);
+      border-radius: 28px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .release-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .release-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 4px 0 0;
+      color: var(--on-surface);
+    }
+    .release-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .release-notes {
+      background: var(--surface-container-low);
+      border-radius: 20px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.56;
+      color: var(--on-surface-variant);
+      overflow-wrap: anywhere;
+    }
+    .release-notes.is-clamped {
+      max-height: 220px;
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+    }
+    .release-notes h1, .release-notes h2, .release-notes h3 {
+      margin: 0.7em 0 0.35em;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+    .release-notes h1:first-child, .release-notes h2:first-child, .release-notes h3:first-child { margin-top: 0; }
+    .release-notes p { margin: 0.4em 0; }
+    .release-notes ul { padding-left: 1.3em; margin: 0.4em 0; }
+    .release-notes a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .release-notes a:hover { text-decoration: underline; }
+    .release-notes code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .release-assets {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .asset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--surface-container-high);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background 0.16s ease, transform 0.2s var(--spring-expressive);
+    }
+    .asset-row:hover { background: var(--surface-container-highest); }
+    .asset-row:active { transform: scale(0.99); }
+    .asset-name {
+      font-size: 0.82rem;
       font-weight: 700;
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
+      word-break: break-all;
+    }
+    .asset-meta {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .asset-dl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
-    /* Breadcrumbs for Files tab */
+    /* === Actions / CI Run Cards === */
+    .run-card {
+      background: var(--surface-container);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.16s ease;
+    }
+    .run-card:hover { background: var(--surface-container-high); }
+    .run-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .run-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .jobs-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+    }
+    .jobs-drawer.is-open { display: flex; }
+    .job-item {
+      background: var(--surface-container-low);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .job-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-left: 6px;
+    }
+    .step-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+    .step-line.is-err { color: var(--err-fg); font-weight: 700; }
+    .step-line.is-run { color: var(--run-fg); font-weight: 700; }
+
+    /* === File Explorer & Inline File Viewer === */
+    .files-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px 6px;
+    }
     .file-crumbs {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 4px;
-      padding: 4px 6px 8px;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--on-surface-variant);
@@ -795,16 +1100,130 @@
       border: none;
       background: var(--surface-container-high);
       color: var(--on-surface);
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .crumb-btn:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+    .crumb-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .file-search {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.78rem;
+      outline: none;
+      min-width: 170px;
+    }
+    .file-search:focus { border-color: var(--primary); }
+
+    .file-viewer-card {
+      background: var(--surface-container);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .fv-header {
+      padding: 14px 16px;
+      background: var(--surface-container-high);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fv-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .fv-filename {
+      font-size: 0.92rem;
+      font-weight: 800;
+      word-break: break-all;
+    }
+    .fv-meta {
+      font-size: 0.73rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .fv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .code-scroll {
+      background: var(--surface-container-lowest);
+      overflow-x: auto;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+    .code-table td { padding: 0 12px; vertical-align: top; }
+    .code-ln {
+      user-select: none;
+      text-align: right;
+      color: var(--outline);
+      opacity: 0.65;
+      width: 1%;
+      white-space: nowrap;
+      padding-right: 10px !important;
+      border-right: 1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);
+    }
+    .code-src {
+      white-space: pre;
+      color: var(--on-surface);
+    }
+    .code-table.is-wrapped .code-src {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .syn-kw { color: var(--syn-kw); font-weight: 600; }
+    .syn-str { color: var(--syn-str); }
+    .syn-com { color: var(--syn-com); font-style: italic; }
+    .syn-num { color: var(--syn-num); }
+    .syn-ann { color: var(--syn-ann); }
+    .syn-tag { color: var(--syn-tag); }
+
+    .img-preview-box {
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background-image:
+        linear-gradient(45deg, color-mix(in srgb, var(--on-surface) 6%, transparent) 25%, transparent 25%),
+        linear-gradient(-45deg, color-mix(in srgb, var(--on-surface) 6%, transparent) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--on-surface) 6%, transparent) 75%),
+        linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--on-surface) 6%, transparent) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .img-preview-box img {
+      max-width: 100%;
+      max-height: 62vh;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     /* README Card */
@@ -830,18 +1249,9 @@
     .readme-card p { margin: 0.55em 0; color: var(--on-surface-variant); }
     .readme-card a { color: var(--primary); font-weight: 600; text-decoration: none; }
     .readme-card a:hover { text-decoration: underline; }
-    .readme-card img {
-      max-width: 100%;
-      vertical-align: top;
-      border-radius: 0;
-    }
-    .readme-card img:not([height]) {
-      height: auto;
-    }
-    .readme-card img[height] {
-      width: auto;
-      object-fit: contain;
-    }
+    .readme-card img { max-width: 100%; vertical-align: top; border-radius: 0; }
+    .readme-card img:not([height]) { height: auto; }
+    .readme-card img[height] { width: auto; object-fit: contain; }
     .readme-card code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.82em;
@@ -857,17 +1267,8 @@
       overflow-x: auto;
       margin: 0.8em 0;
     }
-    .readme-card pre code {
-      background: transparent;
-      padding: 0;
-      font-size: 0.8rem;
-      line-height: 1.5;
-    }
-    .readme-card ul, .readme-card ol {
-      padding-left: 1.35em;
-      margin: 0.5em 0;
-      color: var(--on-surface-variant);
-    }
+    .readme-card pre code { background: transparent; padding: 0; font-size: 0.8rem; line-height: 1.5; }
+    .readme-card ul, .readme-card ol { padding-left: 1.35em; margin: 0.5em 0; color: var(--on-surface-variant); }
     .readme-card blockquote {
       margin: 0.8em 0;
       padding: 10px 14px;
@@ -875,89 +1276,22 @@
       background: var(--surface-container-high);
       color: var(--on-surface-variant);
     }
-    .readme-card themed-picture,
-    .readme-card picture {
-      display: contents;
-    }
-    .readme-card p.readme-img-strip {
-      font-size: 0;
-      line-height: 0;
-      margin: 0;
-      white-space: nowrap;
-    }
-    .readme-card p.readme-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .readme-card p.readme-btn-row a {
-      display: inline-flex;
-      align-items: center;
-    }
-    .readme-card img[width="100%"] {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 14px 0;
-    }
-    .readme-card img.readme-hero-attached {
-      margin-bottom: 0;
-    }
-    .readme-card a.readme-block-link {
-      display: block;
-      margin: 14px 0;
-    }
-    .readme-card a.readme-block-link img[width="100%"] {
-      margin: 0;
-    }
-    .readme-card div[align="center"],
-    .readme-card p[align="center"] {
-      text-align: center;
-    }
-    .readme-card a.anchor,
-    .readme-card .octicon-link {
-      display: none !important;
-    }
-    .readme-card details {
-      background: var(--surface-container-high);
-      border-radius: 18px;
-      padding: 10px 14px;
-      margin: 0.7em 0;
-      text-align: left;
-    }
-    .readme-card summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--on-surface);
-    }
-    .readme-card table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0.9em 0;
-      font-size: 0.84rem;
-      display: block;
-      overflow-x: auto;
-    }
-    .readme-card th,
-    .readme-card td {
-      padding: 8px 10px;
-      text-align: left;
-      border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
-    }
-    .readme-card th {
-      color: var(--on-surface);
-      font-weight: 700;
-      background: var(--surface-container-high);
-    }
-    .readme-card hr {
-      border: none;
-      height: 1px;
-      margin: 1.2em 0;
-      background: color-mix(in srgb, var(--outline-variant) 50%, transparent);
-    }
+    .readme-card themed-picture, .readme-card picture { display: contents; }
+    .readme-card p.readme-img-strip { font-size: 0; line-height: 0; margin: 0; white-space: nowrap; }
+    .readme-card p.readme-btn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 14px 0; }
+    .readme-card p.readme-btn-row a { display: inline-flex; align-items: center; }
+    .readme-card img[width="100%"] { display: block; width: 100%; height: auto; margin: 14px 0; }
+    .readme-card img.readme-hero-attached { margin-bottom: 0; }
+    .readme-card a.readme-block-link { display: block; margin: 14px 0; }
+    .readme-card a.readme-block-link img[width="100%"] { margin: 0; }
+    .readme-card div[align="center"], .readme-card p[align="center"] { text-align: center; }
+    .readme-card a.anchor, .readme-card .octicon-link { display: none !important; }
+    .readme-card details { background: var(--surface-container-high); border-radius: 18px; padding: 10px 14px; margin: 0.7em 0; text-align: left; }
+    .readme-card summary { cursor: pointer; font-weight: 700; color: var(--on-surface); }
+    .readme-card table { width: 100%; border-collapse: collapse; margin: 0.9em 0; font-size: 0.84rem; display: block; overflow-x: auto; }
+    .readme-card th, .readme-card td { padding: 8px 10px; text-align: left; border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent); }
+    .readme-card th { color: var(--on-surface); font-weight: 700; background: var(--surface-container-high); }
+    .readme-card hr { border: none; height: 1px; margin: 1.2em 0; background: color-mix(in srgb, var(--outline-variant) 50%, transparent); }
 
     /* Empty / Loading / Error states */
     .state-box {
@@ -984,7 +1318,7 @@
       100% { background-position: -200% 0; }
     }
 
-    /* Authentic MD3 Expressive Animated Wavy Divider */
+    /* Animated Wavy Divider */
     .m3-wavy-divider {
       width: 100%;
       height: 14px;
@@ -992,12 +1326,7 @@
       color: color-mix(in srgb, var(--primary) 38%, var(--outline-variant));
       overflow: visible;
     }
-    .m3-wavy-divider svg {
-      width: 100%;
-      height: 14px;
-      display: block;
-      overflow: visible;
-    }
+    .m3-wavy-divider svg { width: 100%; height: 14px; display: block; overflow: visible; }
 
     footer {
       text-align: center;
@@ -1008,18 +1337,8 @@
       gap: 8px;
       padding-bottom: 12px;
     }
-    .footer-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .footer-links a {
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--on-surface);
-    }
+    .footer-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .footer-links a { text-decoration: none; font-weight: 600; color: var(--on-surface); }
     .footer-links a:hover { color: var(--primary); }
 
     /* Toast */
@@ -1040,20 +1359,20 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
       transition: opacity 0.2s ease, transform 0.3s var(--spring-expressive);
     }
-    #toast.show {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0) scale(1);
-    }
+    #toast.show { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .meta-split { grid-template-columns: 1fr; }
       .repo-hero { padding: 18px; border-radius: 28px; }
       .repo-name { font-size: 1.24rem; }
       .readme-card { padding: 14px; }
       .tabs-bar { gap: 4px; padding: 4px; }
-      .tab-btn { padding: 9px 10px; font-size: 0.78rem; gap: 4px; }
-      .tab-badge { font-size: 0.66rem; padding: 1px 6px; }
+      .tab-btn { padding: 8px 10px; font-size: 0.77rem; gap: 4px; }
+      .tab-badge { font-size: 0.65rem; padding: 1px 6px; }
+      .release-card { padding: 16px; border-radius: 24px; }
+      .file-search { width: 100%; }
+      .run-top { flex-direction: column; }
     }
   </style>
 </head>
@@ -1067,7 +1386,7 @@
     </div>
   </div>
 
-  <!-- MD3 Top App Bar with Concave Wings -->
+  <!-- MD3 Top App Bar -->
   <header class="m3-top-dock" id="topAppBar">
     <div class="m3-top-inner">
       <a href="https://www.moltenstar.space/" class="m3-brand-link" id="backHomeLink" title="На главную MoltenGram">
@@ -1083,6 +1402,11 @@
       </a>
 
       <div class="m3-top-actions">
+        <button id="refreshBtn" type="button" class="m3-icon-btn" title="Обновить" aria-label="Обновить данные">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+            <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+          </svg>
+        </button>
         <button id="langToggleBtn" type="button" class="m3-icon-btn" title="Язык" aria-label="Переключить язык">RU</button>
         <button id="themeToggleBtn" type="button" class="m3-icon-btn" title="Тема" aria-label="Сменить тему">
           <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -1095,23 +1419,43 @@
   </header>
 
   <main>
-    <!-- Android / Desktop Repository Switcher -->
-    <div class="repo-switcher" role="tablist" aria-label="Репозиторий">
-      <button type="button" class="repo-switch-btn is-active" data-repo="android" role="tab" aria-selected="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.75 2.5 13.09 2.5 15.8h19c0-2.71-1.58-5.05-3.9-6.32zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
-        </svg>
-        <span>Android</span>
-      </button>
-      <button type="button" class="repo-switch-btn" data-repo="desktop" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
-        </svg>
-        <span>Desktop</span>
-      </button>
+    <!-- Android / Desktop Switcher -->
+    <div class="top-controls-row">
+      <div class="repo-switcher" role="tablist" aria-label="Репозиторий">
+        <button type="button" class="repo-switch-btn is-active" data-repo="android" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.75 2.5 13.09 2.5 15.8h19c0-2.71-1.58-5.05-3.9-6.32zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+          </svg>
+          <span>Android</span>
+        </button>
+        <button type="button" class="repo-switch-btn" data-repo="desktop" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+          </svg>
+          <span>Desktop</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Hero Repository Overview Card -->
+    <!-- Non-intrusive Sync/Cache Notice -->
+    <div class="sync-banner" id="syncBanner" role="status">
+      <span id="syncBannerText"></span>
+      <button type="button" class="sync-retry-btn" id="syncRetryBtn" data-i18n="retry">Повторить</button>
+    </div>
+
+    <!-- Live Active CI Build Banner -->
+    <div class="live-ci-banner" id="liveRunsBanner" role="button" tabindex="0">
+      <div class="live-ci-left">
+        <span class="live-pulse" aria-hidden="true"></span>
+        <div style="min-width:0;">
+          <div class="live-ci-title" id="liveRunsTitle">Сборка выполняется...</div>
+          <div class="live-ci-sub" id="liveRunsSub"></div>
+        </div>
+      </div>
+      <span class="live-ci-cta" data-i18n="viewRuns">Смотреть →</span>
+    </div>
+
+    <!-- Hero Repository Card -->
     <section class="repo-hero" id="repoHero">
       <div class="repo-hero-top">
         <div class="repo-id-wrap">
@@ -1123,9 +1467,16 @@
             <h1 class="repo-name" id="repoName">MoltenGram</h1>
           </div>
         </div>
+
+        <label class="branch-select-wrap" title="Ветка">
+          <span aria-hidden="true">⎇</span>
+          <select id="branchSelect" class="branch-select" aria-label="Ветка репозитория">
+            <option value="main">main</option>
+          </select>
+        </label>
       </div>
 
-      <p class="repo-desc" id="repoDesc">Загрузка данных репозитория с GitHub...</p>
+      <p class="repo-desc" id="repoDesc">Загрузка данных репозитория...</p>
       <div class="repo-topics" id="repoTopics"></div>
 
       <div class="repo-actions">
@@ -1162,8 +1513,8 @@
         <div class="stat-val" id="statIssues">—</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label" data-i18n="stat.branch">⎇ Ветка</div>
-        <div class="stat-val" id="statBranch" style="font-size:1.05rem;padding-top:3px;">—</div>
+        <div class="stat-label" data-i18n="stat.releases">⬇ Релизы</div>
+        <div class="stat-val" id="statReleases">—</div>
       </div>
     </section>
 
@@ -1199,6 +1550,15 @@
       <button type="button" class="tab-btn" data-tab="files" role="tab" aria-selected="false">
         <span data-i18n="tab.files">Файлы</span>
       </button>
+      <button type="button" class="tab-btn" data-tab="releases" role="tab" aria-selected="false">
+        <span data-i18n="tab.releases">Релизы</span>
+        <span class="tab-badge" id="badgeReleases">…</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="actions" role="tab" aria-selected="false">
+        <span class="tab-live-dot" id="tabActionsLiveDot"></span>
+        <span data-i18n="tab.actions">Сборки</span>
+        <span class="tab-badge" id="badgeActions">…</span>
+      </button>
       <button type="button" class="tab-btn" data-tab="commits" role="tab" aria-selected="false">
         <span data-i18n="tab.commits">Коммиты</span>
         <span class="tab-badge" id="badgeCommits">…</span>
@@ -1212,10 +1572,12 @@
     <!-- Panels -->
     <section class="tab-panel is-active" id="panel-readme"></section>
     <section class="tab-panel" id="panel-files"></section>
+    <section class="tab-panel" id="panel-releases"></section>
+    <section class="tab-panel" id="panel-actions"></section>
     <section class="tab-panel" id="panel-commits"></section>
     <section class="tab-panel" id="panel-issues"></section>
 
-    <!-- Authentic MD3 Expressive Animated Wavy Divider -->
+    <!-- Animated Wavy Divider -->
     <div class="m3-wavy-divider" id="m3WavyDivider" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg">
         <path id="m3WavyDividerPath" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1242,70 +1604,134 @@
       };
 
       const LANG_COLORS = {
-        Java: '#e07a5f',
-        Kotlin: '#a97bff',
-        'C++': '#f34b7d',
-        C: '#8b949e',
-        CMake: '#da3434',
-        Python: '#4b8bbe',
-        Shell: '#89e051',
-        JavaScript: '#f1e05a',
-        TypeScript: '#3178c6',
-        HTML: '#e34c26',
-        CSS: '#663399',
-        'Objective-C': '#438eff',
-        'Objective-C++': '#6866fb',
-        Rust: '#dea584',
-        Go: '#00add8',
-        QML: '#44a51c'
+        Java: '#e07a5f', Kotlin: '#a97bff', 'C++': '#f34b7d', C: '#8b949e',
+        CMake: '#da3434', Python: '#4b8bbe', Shell: '#89e051', JavaScript: '#f1e05a',
+        TypeScript: '#3178c6', HTML: '#e34c26', CSS: '#663399', 'Objective-C': '#438eff',
+        'Objective-C++': '#6866fb', Rust: '#dea584', Go: '#00add8', QML: '#44a51c'
       };
 
       const I18N = {
         ru: {
           openGithub: 'Открыть на GitHub',
           newIssue: 'Новый Issue ↗',
+          retry: 'Повторить',
+          viewRuns: 'Смотреть →',
           'stat.stars': '★ Звёзды',
           'stat.forks': '⑂ Форки',
           'stat.issues': '◎ Issues',
-          'stat.branch': '⎇ Ветка',
+          'stat.releases': '⬇ Релизы',
           'langs.title': 'Языки кода',
           'contrib.title': 'Контрибьюторы',
-          'tab.commits': 'Коммиты',
           'tab.files': 'Файлы',
+          'tab.releases': 'Релизы',
+          'tab.actions': 'Сборки',
+          'tab.commits': 'Коммиты',
           'tab.issues': 'Issues',
           'footer.home': 'Главная',
-          loading: 'Загружаем данные с GitHub...',
+          loading: 'Загружаем данные...',
           emptyIssues: 'Открытых Issues пока нет — всё чисто!',
           emptyCommits: 'Коммиты не найдены.',
           emptyReadme: 'README.md не найден.',
-          rateLimit: 'Лимит публичного GitHub API (60 req/h) исчерпан или нет сети. Открой репозиторий напрямую на GitHub.',
+          emptyReleases: 'Релизов пока нет.',
+          emptyRuns: 'Запусков GitHub Actions не найдено.',
+          emptyDir: 'Папка пуста или ничего не найдено по фильтру.',
+          staleNotice: 'Показаны сохранённые данные — GitHub временно ограничил запросы.',
           copiedClone: 'Команда git clone скопирована',
           copiedSha: 'Хеш коммита скопирован',
+          copiedCode: 'Код скопирован в буфер',
           refreshed: 'Данные обновлены',
-          noDesc: 'Открытый клиент Telegram в стиле Material 3 Expressive.'
+          noDesc: 'Открытый клиент Telegram в стиле Material 3 Expressive.',
+          filterAll: 'Все',
+          filterStable: 'Stable',
+          filterBeta: 'Beta',
+          filterCanary: 'Canary',
+          filterActive: 'Активные',
+          filterSuccess: 'Успешные',
+          filterFailed: 'Ошибки',
+          downloads: 'скачиваний',
+          download: 'Скачать',
+          showMore: 'Показать полностью',
+          showLess: 'Свернуть',
+          back: '← Назад',
+          copy: 'Копировать',
+          wrap: 'Перенос',
+          preview: 'Превью',
+          source: 'Код',
+          lines: 'строк',
+          binaryNotice: 'Бинарный файл — просмотр текста недоступен.',
+          truncatedNotice: 'Файл обрезан до 512 КБ для быстрого просмотра.',
+          searchFiles: 'Фильтр файлов...',
+          jobs: 'Задачи',
+          loadingJobs: 'Загружаем задачи...',
+          noJobs: 'Нет данных по задачам.',
+          activeRunsCount: 'Активных сборок',
+          runInProgress: 'Выполняется',
+          runQueued: 'В очереди',
+          runSuccess: 'Успешно',
+          runFailure: 'Ошибка',
+          runCancelled: 'Отменено',
+          autoRefreshOn: 'Автообновление 25с'
         },
         en: {
           openGithub: 'Open on GitHub',
           newIssue: 'New Issue ↗',
+          retry: 'Retry',
+          viewRuns: 'View →',
           'stat.stars': '★ Stars',
           'stat.forks': '⑂ Forks',
           'stat.issues': '◎ Issues',
-          'stat.branch': '⎇ Branch',
+          'stat.releases': '⬇ Releases',
           'langs.title': 'Languages',
           'contrib.title': 'Contributors',
-          'tab.commits': 'Commits',
           'tab.files': 'Files',
+          'tab.releases': 'Releases',
+          'tab.actions': 'Actions',
+          'tab.commits': 'Commits',
           'tab.issues': 'Issues',
           'footer.home': 'Home',
-          loading: 'Loading live data from GitHub...',
+          loading: 'Loading repository data...',
           emptyIssues: 'No open issues — looking clean!',
           emptyCommits: 'No commits found.',
           emptyReadme: 'README.md not found.',
-          rateLimit: 'GitHub public API rate limit reached or offline. Open the repository directly on GitHub.',
+          emptyReleases: 'No releases published yet.',
+          emptyRuns: 'No GitHub Actions runs found.',
+          emptyDir: 'Directory is empty or no matches.',
+          staleNotice: 'Showing cached snapshot — GitHub temporarily rate-limited requests.',
           copiedClone: 'git clone command copied',
           copiedSha: 'Commit SHA copied',
+          copiedCode: 'Code copied to clipboard',
           refreshed: 'Repository data refreshed',
-          noDesc: 'Open-source Telegram client styled in Material 3 Expressive.'
+          noDesc: 'Open-source Telegram client styled in Material 3 Expressive.',
+          filterAll: 'All',
+          filterStable: 'Stable',
+          filterBeta: 'Beta',
+          filterCanary: 'Canary',
+          filterActive: 'Active',
+          filterSuccess: 'Success',
+          filterFailed: 'Failed',
+          downloads: 'downloads',
+          download: 'Download',
+          showMore: 'Show more',
+          showLess: 'Show less',
+          back: '← Back',
+          copy: 'Copy',
+          wrap: 'Wrap',
+          preview: 'Preview',
+          source: 'Source',
+          lines: 'lines',
+          binaryNotice: 'Binary file — text preview is not available.',
+          truncatedNotice: 'File truncated to 512 KB for fast preview.',
+          searchFiles: 'Filter files...',
+          jobs: 'Jobs',
+          loadingJobs: 'Loading jobs...',
+          noJobs: 'No job details available.',
+          activeRunsCount: 'Active builds',
+          runInProgress: 'In progress',
+          runQueued: 'Queued',
+          runSuccess: 'Success',
+          runFailure: 'Failed',
+          runCancelled: 'Cancelled',
+          autoRefreshOn: 'Auto-refresh 25s'
         }
       };
 
@@ -1313,22 +1739,40 @@
       const metaThemeColor = document.getElementById('theme-color-meta');
       const langToggleBtn = document.getElementById('langToggleBtn');
       const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const branchSelect = document.getElementById('branchSelect');
       const themeIcon = document.getElementById('themeIcon');
       const toastEl = document.getElementById('toast');
+      const syncBanner = document.getElementById('syncBanner');
+      const syncBannerText = document.getElementById('syncBannerText');
 
-      function safeGet(storage, key) {
-        try { return storage.getItem(key); } catch (e) { return null; }
-      }
-      function safeSet(storage, key, val) {
-        try { storage.setItem(key, val); } catch (e) {}
-      }
+      function safeGet(storage, key) { try { return storage.getItem(key); } catch (e) { return null; } }
+      function safeSet(storage, key, val) { try { storage.setItem(key, val); } catch (e) {} }
 
+      const urlParams = new URLSearchParams(location.search);
       let currentLang = safeGet(localStorage, 'mg_lang_v1') === 'en' ? 'en' : 'ru';
-      let currentRepoKey = (location.hash === '#desktop' || new URLSearchParams(location.search).get('r') === 'desktop') ? 'desktop' : 'android';
-      let currentTab = 'readme';
-      let currentFilePath = '';
+      let currentRepoKey = (location.hash === '#desktop' || urlParams.get('r') === 'desktop') ? 'desktop' : 'android';
+      let currentTab = ['readme', 'files', 'releases', 'actions', 'commits', 'issues'].includes(urlParams.get('tab'))
+        ? urlParams.get('tab')
+        : 'readme';
+      let currentBranch = urlParams.get('branch') || '';
       let defaultBranch = 'main';
+      let currentFilePath = urlParams.get('path') || '';
+      let currentViewingFile = null;
+      let currentDirItems = [];
+      let fileFilterQuery = '';
+      let codeWrapEnabled = false;
+      let mdPreviewMode = true;
+
+      let releaseFilter = 'all';
+      let runFilter = 'all';
+      let latestOverview = null;
+      let activeRunsPollTimer = null;
+      let liveDurationTimer = null;
       let toastTimer = null;
+      let filesLoadedKey = '';
+      let readmeLoadedKey = '';
+      let expandedJobsCache = new Map();
 
       function t(key) {
         return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key;
@@ -1339,6 +1783,15 @@
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function setSyncNotice(msg) {
+        if (!msg) {
+          syncBanner.classList.remove('is-visible');
+          return;
+        }
+        syncBannerText.textContent = msg;
+        syncBanner.classList.add('is-visible');
       }
 
       function applyTheme(theme) {
@@ -1367,72 +1820,152 @@
       applyTheme(htmlEl.getAttribute('data-theme') || 'dark');
       applyLang(currentLang);
 
-      themeToggleBtn.addEventListener('click', () => {
-        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        htmlEl.classList.add('theme-instant');
-        applyTheme(next);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            htmlEl.classList.remove('theme-instant');
-            themeIcon.classList.remove('theme-spin');
-            void themeIcon.offsetWidth;
-            themeIcon.classList.add('theme-spin');
-          });
-        });
-      });
+      // === Persistent SWR Cache + Resilient Proxy Fetch ===
+      const SWR_PREFIX = 'mg_repo_swr_v2_';
+      const SWR_MAX_AGE = 60 * 60 * 1000; // 1 hour usable fallback
+      const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
 
-      langToggleBtn.addEventListener('click', () => {
-        applyLang(currentLang === 'ru' ? 'en' : 'ru');
-        loadRepo(currentRepoKey, false);
-      });
-
-      // --- Session cache (5 min TTL) to respect GitHub 60 req/h public limit ---
-      const CACHE_TTL_MS = 5 * 60 * 1000;
-      async function fetchGitHub(url, force) {
-        const key = 'mg_gh_cache_' + url;
-        if (!force) {
-          const raw = safeGet(sessionStorage, key);
-          if (raw) {
-            try {
-              const parsed = JSON.parse(raw);
-              if (Date.now() - parsed.ts < CACHE_TTL_MS) return parsed.data;
-            } catch (e) {}
-          }
-        }
-        const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        safeSet(sessionStorage, key, JSON.stringify({ ts: Date.now(), data }));
-        return data;
+      function readSwr(key) {
+        const raw = safeGet(localStorage, SWR_PREFIX + key);
+        if (!raw) return null;
+        try {
+          const parsed = JSON.parse(raw);
+          if (Date.now() - parsed.ts < SWR_MAX_AGE) return parsed.data;
+        } catch (e) {}
+        return null;
       }
 
-      async function fetchGitHubHtml(url, force) {
-        const key = 'mg_gh_html_' + url;
-        if (!force) {
-          const raw = safeGet(sessionStorage, key);
-          if (raw) {
-            try {
-              const parsed = JSON.parse(raw);
-              if (Date.now() - parsed.ts < CACHE_TTL_MS) return parsed.html;
-            } catch (e) {}
-          }
-        }
-        const res = await fetch(url, { headers: { Accept: 'application/vnd.github.html+json' } });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const html = await res.text();
-        safeSet(sessionStorage, key, JSON.stringify({ ts: Date.now(), html }));
-        return html;
+      function writeSwr(key, data) {
+        safeSet(localStorage, SWR_PREFIX + key, JSON.stringify({ ts: Date.now(), data }));
       }
 
+      async function fetchJsonWithRetry(url, opts, retries = 1) {
+        let lastErr;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            const res = await fetch(url, opts);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return await res.json();
+          } catch (e) {
+            lastErr = e;
+            if (attempt < retries) await new Promise((r) => setTimeout(r, 450 * (attempt + 1)));
+          }
+        }
+        throw lastErr;
+      }
+
+      async function apiCall(params, directFallbackFn) {
+        if (isHttpOrigin) {
+          const qs = new URLSearchParams(params).toString();
+          try {
+            return await fetchJsonWithRetry('/api/repo?' + qs, { cache: 'default' }, 1);
+          } catch (proxyErr) {
+            if (directFallbackFn) return await directFallbackFn();
+            throw proxyErr;
+          }
+        }
+        if (directFallbackFn) return await directFallbackFn();
+        throw new Error('No API endpoint');
+      }
+
+      // Direct GitHub fallback when /api/repo is unavailable (e.g. local file preview)
+      async function directOverviewFallback(repoKey, ref) {
+        const cfg = REPOS[repoKey];
+        const base = `https://api.github.com/repos/${cfg.owner}/${cfg.name}`;
+        const h = { headers: { Accept: 'application/vnd.github+json' } };
+        const get = (u) => fetch(u, h).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        const [repo, languages, contributors, commits, issues, releases, runsObj, branches] = await Promise.all([
+          get(base),
+          get(base + '/languages'),
+          get(base + '/contributors?per_page=12'),
+          get(base + '/commits?per_page=20' + (ref ? '&sha=' + encodeURIComponent(ref) : '')),
+          get(base + '/issues?state=open&per_page=25'),
+          get(base + '/releases?per_page=25'),
+          get(base + '/actions/runs?per_page=25'),
+          get(base + '/branches?per_page=25')
+        ]);
+        return {
+          repoKey,
+          owner: cfg.owner,
+          name: cfg.name,
+          fetchedAt: Date.now(),
+          stale: !repo,
+          rateLimited: !repo,
+          repo,
+          languages: languages || {},
+          contributors: Array.isArray(contributors) ? contributors : [],
+          commits: Array.isArray(commits) ? commits : [],
+          issues: Array.isArray(issues) ? issues : [],
+          releases: Array.isArray(releases) ? releases : [],
+          runs: (runsObj && Array.isArray(runsObj.workflow_runs)) ? runsObj.workflow_runs : [],
+          branches: Array.isArray(branches) ? branches : []
+        };
+      }
+
+      // === Formatting Helpers ===
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function formatRelDate(iso) {
+        if (!iso) return '';
+        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        const rtf = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat
+          ? new Intl.RelativeTimeFormat(currentLang, { numeric: 'auto' })
+          : null;
+        if (!rtf) return new Date(iso).toLocaleDateString(currentLang);
+        if (diffSec < 60) return rtf.format(-diffSec, 'second');
+        const min = Math.floor(diffSec / 60);
+        if (min < 60) return rtf.format(-min, 'minute');
+        const hr = Math.floor(min / 60);
+        if (hr < 24) return rtf.format(-hr, 'hour');
+        const days = Math.floor(hr / 24);
+        if (days < 30) return rtf.format(-days, 'day');
+        const months = Math.floor(days / 30);
+        if (months < 12) return rtf.format(-months, 'month');
+        return rtf.format(-Math.floor(days / 365), 'year');
+      }
+
+      function formatDuration(startIso, endIso) {
+        if (!startIso) return '';
+        const start = new Date(startIso).getTime();
+        const end = endIso ? new Date(endIso).getTime() : Date.now();
+        const sec = Math.max(0, Math.floor((end - start) / 1000));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        if (m >= 60) {
+          const h = Math.floor(m / 60);
+          return `${h}ч ${m % 60}м`;
+        }
+        return m > 0 ? `${m}м ${String(s).padStart(2, '0')}с` : `${s}с`;
+      }
+
+      function formatSize(bytes) {
+        if (bytes == null) return '';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function formatCompactNum(n) {
+        const num = Number(n) || 0;
+        if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+        return String(num);
+      }
+
+      function getActiveRef() {
+        return currentBranch || defaultBranch || 'main';
+      }
+
+      // === README & Markdown Renderer ===
       function syncReadmeThemeImages(theme) {
         const isDark = theme === 'dark';
         document.querySelectorAll('.readme-card img[data-dark-src], .readme-card img[data-light-src]').forEach((img) => {
           const next = isDark
             ? (img.getAttribute('data-dark-src') || img.getAttribute('data-light-src'))
             : (img.getAttribute('data-light-src') || img.getAttribute('data-dark-src'));
-          if (next && img.getAttribute('src') !== next) {
-            img.setAttribute('src', next);
-          }
+          if (next && img.getAttribute('src') !== next) img.setAttribute('src', next);
         });
       }
 
@@ -1465,15 +1998,13 @@
             }
           });
         });
-
         root.querySelectorAll('a.anchor').forEach((a) => a.remove());
 
         const isDarkNow = htmlEl.getAttribute('data-theme') !== 'light';
         root.querySelectorAll('picture').forEach((pic) => {
           const img = pic.querySelector('img');
           if (!img) return;
-          let darkSrc = '';
-          let lightSrc = '';
+          let darkSrc = '', lightSrc = '';
           pic.querySelectorAll('source').forEach((srcEl) => {
             const media = (srcEl.getAttribute('media') || '').toLowerCase();
             const srcset = (srcEl.getAttribute('srcset') || '').split(',')[0].trim().split(/\s+/)[0];
@@ -1498,7 +2029,6 @@
           if (src) img.setAttribute('src', resolveRepoAssetUrl(src, owner, name, branch, true));
           img.setAttribute('loading', 'lazy');
         });
-        // Unwrap <themed-picture> and <picture> to plain theme-synced <img> for rock-solid layout
         root.querySelectorAll('picture').forEach((pic) => {
           const img = pic.querySelector('img');
           if (img && pic.parentNode) pic.parentNode.replaceChild(img, pic);
@@ -1508,7 +2038,6 @@
           while (tp.firstChild) tp.parentNode.insertBefore(tp.firstChild, tp);
           tp.remove();
         });
-
         root.querySelectorAll('a[href]').forEach((a) => {
           const href = a.getAttribute('href') || '';
           if (href.startsWith('#')) return;
@@ -1516,136 +2045,70 @@
           a.setAttribute('target', '_blank');
           a.setAttribute('rel', 'noopener noreferrer');
         });
-
-        // Detect stitched percentage-width image strips vs button/pill rows
         root.querySelectorAll('p').forEach((pEl) => {
           const imgs = Array.from(pEl.querySelectorAll('img'));
           if (imgs.length < 2) return;
-          const plainText = (pEl.textContent || '').replace(/ /g, '').trim();
+          const plainText = (pEl.textContent || '').replace(/\u00a0/g, '').trim();
           if (plainText) return;
           const allPct = imgs.every((im) => /%$/.test((im.getAttribute('width') || '').trim()));
           if (allPct) {
             pEl.classList.add('readme-img-strip');
           } else if (imgs.every((im) => im.hasAttribute('height'))) {
             pEl.classList.add('readme-btn-row');
-            // Remove nbsp text nodes so flexbox gap handles spacing cleanly
             Array.from(pEl.childNodes).forEach((n) => {
-              if (n.nodeType === 3 && !n.nodeValue.replace(/ /g, '').trim()) n.remove();
+              if (n.nodeType === 3 && !n.nodeValue.replace(/\u00a0/g, '').trim()) n.remove();
             });
           }
         });
-
-        // Clean spacing for stacked full-width SVG cards & links
         root.querySelectorAll('a > img[width="100%"]').forEach((im) => {
-          if (im.parentElement && im.parentElement.tagName === 'A') {
-            im.parentElement.classList.add('readme-block-link');
-          }
+          if (im.parentElement && im.parentElement.tagName === 'A') im.parentElement.classList.add('readme-block-link');
         });
         root.querySelectorAll('p.readme-img-strip').forEach((strip) => {
           let prev = strip.previousElementSibling;
           while (prev && prev.tagName === 'BR') {
-            const toDel = prev;
-            prev = prev.previousElementSibling;
-            toDel.remove();
+            const toDel = prev; prev = prev.previousElementSibling; toDel.remove();
           }
-          if (prev && prev.tagName === 'IMG' && prev.getAttribute('width') === '100%') {
-            prev.classList.add('readme-hero-attached');
-          }
+          if (prev && prev.tagName === 'IMG' && prev.getAttribute('width') === '100%') prev.classList.add('readme-hero-attached');
         });
-        // Remove redundant <br> directly adjacent to block SVG cards, pill rows, or details
         root.querySelectorAll('br').forEach((br) => {
-          const prev = br.previousElementSibling;
-          const next = br.nextElementSibling;
+          const prev = br.previousElementSibling, next = br.nextElementSibling;
           const isBlocky = (el) => el && (
             (el.tagName === 'IMG' && el.getAttribute('width') === '100%') ||
-            el.classList.contains('readme-block-link') ||
-            el.classList.contains('readme-btn-row') ||
-            el.classList.contains('readme-img-strip') ||
-            el.tagName === 'DETAILS'
+            el.classList.contains('readme-block-link') || el.classList.contains('readme-btn-row') ||
+            el.classList.contains('readme-img-strip') || el.tagName === 'DETAILS'
           );
           if (isBlocky(prev) || isBlocky(next)) br.remove();
         });
-
         return root.innerHTML;
-      }
-
-      function formatRelDate(iso) {
-        if (!iso) return '';
-        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-        const rtf = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat
-          ? new Intl.RelativeTimeFormat(currentLang, { numeric: 'auto' })
-          : null;
-        if (!rtf) return new Date(iso).toLocaleDateString(currentLang);
-        if (diffSec < 60) return rtf.format(-diffSec, 'second');
-        const min = Math.floor(diffSec / 60);
-        if (min < 60) return rtf.format(-min, 'minute');
-        const hr = Math.floor(min / 60);
-        if (hr < 24) return rtf.format(-hr, 'hour');
-        const days = Math.floor(hr / 24);
-        if (days < 30) return rtf.format(-days, 'day');
-        const months = Math.floor(days / 30);
-        if (months < 12) return rtf.format(-months, 'month');
-        return rtf.format(-Math.floor(days / 365), 'year');
-      }
-
-      function formatSize(bytes) {
-        if (bytes == null) return '';
-        if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-      }
-
-      function escapeHtml(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      function decodeBase64Utf8(b64) {
-        const clean = (b64 || '').replace(/\s+/g, '');
-        const bin = atob(clean);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return new TextDecoder('utf-8').decode(bytes);
       }
 
       function renderMarkdown(md, owner, name, branch) {
         const rawBase = `https://raw.githubusercontent.com/${owner}/${name}/${branch}/`;
-        let html = escapeHtml(md);
-
-        // Fenced code blocks
+        let html = escapeHtml(md || '');
         const codeBlocks = [];
         html = html.replace(/```[a-z0-9_-]*\n([\s\S]*?)```/gi, (_, code) => {
           const idx = codeBlocks.length;
           codeBlocks.push(`<pre><code>${code.trim()}</code></pre>`);
           return `@@CODE_${idx}@@`;
         });
-
-        // Images ![alt](url)
         html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, alt, url) => {
           const abs = /^https?:\/\//i.test(url) ? url : rawBase + url.replace(/^\.?\//, '');
           return `<img src="${abs}" alt="${alt}" loading="lazy">`;
         });
-
-        // Links [text](url)
         html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, url) => {
           const abs = /^https?:\/\//i.test(url) ? url : `https://github.com/${owner}/${name}/blob/${branch}/${url.replace(/^\.?\//, '')}`;
           return `<a href="${abs}" target="_blank" rel="noopener noreferrer">${text}</a>`;
         });
-
-        // Inline code, bold, italic
         html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
         html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
-        // Line-by-line block formatting
         const lines = html.split('\n');
         const out = [];
         let inList = false;
         for (const rawLine of lines) {
           const line = rawLine.trim();
-          if (!line) {
-            if (inList) { out.push('</ul>'); inList = false; }
-            continue;
-          }
+          if (!line) { if (inList) { out.push('</ul>'); inList = false; } continue; }
           if (/^@@CODE_\d+@@$/.test(line)) {
             if (inList) { out.push('</ul>'); inList = false; }
             out.push(line);
@@ -1661,51 +2124,95 @@
           } else if (line.startsWith('&gt; ')) {
             if (inList) { out.push('</ul>'); inList = false; }
             out.push(`<blockquote>${line.slice(5)}</blockquote>`);
-          } else if (/^[-*+]\s+/.test(line)) {
+          } else if (/^[-*+•]\s+/.test(line)) {
             if (!inList) { out.push('<ul>'); inList = true; }
-            out.push(`<li>${line.replace(/^[-*+]\s+/, '')}</li>`);
+            out.push(`<li>${line.replace(/^[-*+•]\s+/, '')}</li>`);
           } else {
             if (inList) { out.push('</ul>'); inList = false; }
             out.push(`<p>${line}</p>`);
           }
         }
         if (inList) out.push('</ul>');
-
         let joined = out.join('\n');
-        codeBlocks.forEach((blk, i) => {
-          joined = joined.replace(`@@CODE_${i}@@`, blk);
-        });
+        codeBlocks.forEach((blk, i) => { joined = joined.replace(`@@CODE_${i}@@`, blk); });
         return joined;
       }
 
-      // --- Renderers ---
-      function renderRepoMeta(repo, cfg) {
-        defaultBranch = repo.default_branch || 'main';
-        document.getElementById('repoOwner').textContent = cfg.owner;
-        document.getElementById('repoName').textContent = cfg.name;
-        document.getElementById('repoDesc').textContent = repo.description || t('noDesc');
-        document.getElementById('openGithubBtn').href = repo.html_url || `https://github.com/${cfg.owner}/${cfg.name}`;
-        document.getElementById('newIssueBtn').href = `https://github.com/${cfg.owner}/${cfg.name}/issues/new`;
-        document.getElementById('cloneText').textContent = `git clone https://github.com/${cfg.owner}/${cfg.name}.git`;
+      // === Lightweight Syntax Highlighter for Inline Code Viewer ===
+      const CODE_KEYWORDS = /\b(public|private|protected|class|interface|enum|extends|implements|import|package|return|if|else|for|while|do|switch|case|default|break|continue|try|catch|finally|throw|throws|new|this|super|static|final|void|boolean|int|long|float|double|char|byte|short|null|true|false|val|var|fun|object|override|suspend|data|sealed|companion|when|const|let|function|async|await|export|from|def|elif|pass|with|as|lambda|yield|struct|typedef|namespace|template|typename|auto|constexpr|nullptr|include|define|ifdef|endif|module|uses|runs-on|steps|jobs|name|on|env|needs|if)\b/g;
 
-        if (repo.owner && repo.owner.avatar_url) {
-          document.getElementById('repoAvatar').innerHTML = `<img src="${repo.owner.avatar_url}" alt="${cfg.owner}">`;
+      function highlightLine(rawLine, ext) {
+        const escaped = escapeHtml(rawLine);
+        if (!escaped) return '&nbsp;';
+        const tokens = [];
+        const stash = (cls, txt) => {
+          const id = `\u0001${tokens.length}\u0002`;
+          tokens.push(`<span class="${cls}">${txt}</span>`);
+          return id;
+        };
+        let s = escaped;
+        if (ext === 'xml' || ext === 'html' || ext === 'svg') {
+          s = s.replace(/(&lt;!--[\s\S]*?--&gt;)/g, (m) => stash('syn-com', m));
+          s = s.replace(/(&quot;[^&]*?&quot;)/g, (m) => stash('syn-str', m));
+          s = s.replace(/(&lt;\/?[a-zA-Z0-9:_-]+)/g, (m) => stash('syn-tag', m));
+        } else {
+          // Comments
+          s = s.replace(/(\/\/.*$|\/\*.*?\*\/)/g, (m) => stash('syn-com', m));
+          if (ext === 'py' || ext === 'sh' || ext === 'yml' || ext === 'yaml' || ext === 'toml' || ext === 'properties' || ext === 'cmake') {
+            s = s.replace(/(#.*$)/g, (m) => stash('syn-com', m));
+          }
+          // Strings
+          s = s.replace(/(&quot;(?:\\.|[^&\\])*?&quot;|&#39;(?:\\.|[^&\\])*?&#39;|'(?:\\.|[^'\\])*?')/g, (m) => stash('syn-str', m));
+          // Annotations
+          s = s.replace(/(@[A-Za-z_][A-Za-z0-9_]*)/g, (m) => stash('syn-ann', m));
+          // Keywords & numbers
+          s = s.replace(CODE_KEYWORDS, (m) => stash('syn-kw', m));
+          s = s.replace(/\b(0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/g, (m) => stash('syn-num', m));
+        }
+        return s.replace(/\u0001(\d+)\u0002/g, (_, idx) => tokens[Number(idx)] || '');
+      }
+
+      // === Renderers ===
+      function renderRepoMeta(repo, cfg, branches, releases) {
+        if (repo) {
+          defaultBranch = repo.default_branch || 'main';
+          if (!currentBranch) currentBranch = defaultBranch;
+          document.getElementById('repoOwner').textContent = cfg.owner;
+          document.getElementById('repoName').textContent = cfg.name;
+          document.getElementById('repoDesc').textContent = repo.description || t('noDesc');
+          document.getElementById('openGithubBtn').href = repo.html_url || `https://github.com/${cfg.owner}/${cfg.name}`;
+          document.getElementById('newIssueBtn').href = `https://github.com/${cfg.owner}/${cfg.name}/issues/new`;
+          document.getElementById('cloneText').textContent = `git clone https://github.com/${cfg.owner}/${cfg.name}.git`;
+
+          if (repo.owner && repo.owner.avatar_url) {
+            document.getElementById('repoAvatar').innerHTML = `<img src="${repo.owner.avatar_url}" alt="${cfg.owner}">`;
+          }
+          document.getElementById('statStars').textContent = (repo.stargazers_count ?? 0).toLocaleString(currentLang);
+          document.getElementById('statForks').textContent = (repo.forks_count ?? 0).toLocaleString(currentLang);
+          document.getElementById('statIssues').textContent = (repo.open_issues_count ?? 0).toLocaleString(currentLang);
+          document.getElementById('repoLicense').textContent = (repo.license && repo.license.spdx_id) ? repo.license.spdx_id : '';
+
+          const topicsEl = document.getElementById('repoTopics');
+          topicsEl.innerHTML = '';
+          (repo.topics || []).slice(0, 8).forEach((topic) => {
+            const span = document.createElement('span');
+            span.className = 'topic-pill';
+            span.textContent = '#' + topic;
+            topicsEl.appendChild(span);
+          });
         }
 
-        document.getElementById('statStars').textContent = (repo.stargazers_count ?? 0).toLocaleString(currentLang);
-        document.getElementById('statForks').textContent = (repo.forks_count ?? 0).toLocaleString(currentLang);
-        document.getElementById('statIssues').textContent = (repo.open_issues_count ?? 0).toLocaleString(currentLang);
-        document.getElementById('statBranch').textContent = defaultBranch;
-        document.getElementById('repoLicense').textContent = (repo.license && repo.license.spdx_id) ? repo.license.spdx_id : '';
+        const relCount = Array.isArray(releases) ? releases.length : 0;
+        document.getElementById('statReleases').textContent = relCount ? String(relCount) : '0';
 
-        const topicsEl = document.getElementById('repoTopics');
-        topicsEl.innerHTML = '';
-        (repo.topics || []).slice(0, 8).forEach((topic) => {
-          const span = document.createElement('span');
-          span.className = 'topic-pill';
-          span.textContent = '#' + topic;
-          topicsEl.appendChild(span);
-        });
+        // Populate branch switcher
+        const branchList = Array.isArray(branches) && branches.length
+          ? branches.map((b) => b.name)
+          : [defaultBranch];
+        if (!branchList.includes(defaultBranch)) branchList.unshift(defaultBranch);
+        if (currentBranch && !branchList.includes(currentBranch)) branchList.unshift(currentBranch);
+        branchSelect.innerHTML = branchList.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        branchSelect.value = getActiveRef();
       }
 
       function renderLanguages(langs) {
@@ -1713,11 +2220,7 @@
         const legend = document.getElementById('langLegend');
         const entries = Object.entries(langs || {});
         const total = entries.reduce((s, [, v]) => s + v, 0);
-        if (!total) {
-          bar.innerHTML = '';
-          legend.textContent = '—';
-          return;
-        }
+        if (!total) { bar.innerHTML = ''; legend.textContent = '—'; return; }
         entries.sort((a, b) => b[1] - a[1]);
         const top = entries.slice(0, 5);
         bar.innerHTML = '';
@@ -1745,10 +2248,7 @@
         const items = Array.isArray(list) ? list : [];
         cntEl.textContent = items.length ? String(items.length) : '';
         row.innerHTML = '';
-        if (!items.length) {
-          row.textContent = '—';
-          return;
-        }
+        if (!items.length) { row.textContent = '—'; return; }
         items.slice(0, 8).forEach((u) => {
           const a = document.createElement('a');
           a.className = 'contrib-chip';
@@ -1760,6 +2260,396 @@
         });
       }
 
+      // === Releases Renderer ===
+      function classifyReleaseChannel(rel) {
+        const str = ((rel.tag_name || '') + ' ' + (rel.name || '')).toLowerCase();
+        if (str.includes('canary') || str.includes('nightly')) return 'canary';
+        if (str.includes('beta') || str.includes('alpha') || str.includes('rc') || rel.prerelease) return 'beta';
+        return 'stable';
+      }
+
+      function renderReleases(releases) {
+        const panel = document.getElementById('panel-releases');
+        const cfg = REPOS[currentRepoKey];
+        const list = Array.isArray(releases) ? releases : [];
+        document.getElementById('badgeReleases').textContent = String(list.length);
+        panel.innerHTML = '';
+
+        if (!list.length) {
+          panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyReleases'))}</div>`;
+          return;
+        }
+
+        const channelsPresent = new Set(list.map(classifyReleaseChannel));
+        if (channelsPresent.size > 1) {
+          const filterBar = document.createElement('div');
+          filterBar.className = 'filter-row';
+          const chips = document.createElement('div');
+          chips.className = 'filter-chips';
+          const defs = [
+            ['all', t('filterAll')],
+            ['stable', t('filterStable')],
+            ['beta', t('filterBeta')],
+            ['canary', t('filterCanary')]
+          ].filter(([k]) => k === 'all' || channelsPresent.has(k));
+
+          defs.forEach(([key, label]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'filter-chip' + (releaseFilter === key ? ' is-active' : '');
+            b.textContent = label;
+            b.addEventListener('click', () => {
+              releaseFilter = key;
+              renderReleases(list);
+            });
+            chips.appendChild(b);
+          });
+          filterBar.appendChild(chips);
+          panel.appendChild(filterBar);
+        }
+
+        const filtered = releaseFilter === 'all' ? list : list.filter((r) => classifyReleaseChannel(r) === releaseFilter);
+        if (!filtered.length) {
+          panel.innerHTML += `<div class="state-box">${escapeHtml(t('emptyReleases'))}</div>`;
+          return;
+        }
+
+        filtered.forEach((rel, idx) => {
+          const ch = classifyReleaseChannel(rel);
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const totalDl = assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+          const isLatest = idx === 0 && releaseFilter === 'all';
+          const chBadgeClass = ch === 'stable' ? 'is-ok' : (ch === 'canary' ? 'is-tertiary' : 'is-primary');
+          const chLabel = ch === 'stable' ? 'Stable' : (ch === 'canary' ? 'Canary' : 'Beta');
+
+          const card = document.createElement('article');
+          card.className = 'release-card';
+
+          const notesHtml = rel.body ? renderMarkdown(rel.body, cfg.owner, cfg.name, rel.tag_name || defaultBranch) : '';
+          const longNotes = (rel.body || '').length > 420;
+
+          card.innerHTML = `
+            <div class="release-head">
+              <div style="min-width:0;">
+                <div class="release-badges">
+                  <span class="pill-tag is-primary">${escapeHtml(rel.tag_name || '')}</span>
+                  <span class="pill-tag ${chBadgeClass}">${chLabel}</span>
+                  ${isLatest ? '<span class="pill-tag is-ok">Latest</span>' : ''}
+                  ${totalDl > 0 ? `<span class="pill-tag">⬇ ${escapeHtml(formatCompactNum(totalDl))} ${escapeHtml(t('downloads'))}</span>` : ''}
+                </div>
+                <h3 class="release-title">${escapeHtml(rel.name || rel.tag_name || 'Release')}</h3>
+                <div class="row-sub">
+                  <span>${escapeHtml((rel.author && rel.author.login) || cfg.owner)}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(formatRelDate(rel.published_at || rel.created_at))}</span>
+                </div>
+              </div>
+              <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer" class="m3-btn-tonal m3-btn-sm">GitHub ↗</a>
+            </div>
+            ${notesHtml ? `<div class="release-notes ${longNotes ? 'is-clamped' : ''}">${notesHtml}</div>` : ''}
+            ${longNotes ? `<button type="button" class="filter-chip js-toggle-notes" style="align-self:flex-start;">${escapeHtml(t('showMore'))}</button>` : ''}
+            ${assets.length ? `
+              <div class="release-assets">
+                ${assets.map((a) => `
+                  <a href="${a.browser_download_url}" class="asset-row" target="_blank" rel="noopener noreferrer">
+                    <div style="min-width:0;">
+                      <div class="asset-name">${escapeHtml(a.name)}</div>
+                      <div class="asset-meta">
+                        <span>${escapeHtml(formatSize(a.size))}</span>
+                        <span>·</span>
+                        <span>${escapeHtml(formatCompactNum(a.download_count || 0))} ${escapeHtml(t('downloads'))}</span>
+                      </div>
+                    </div>
+                    <span class="asset-dl-pill">⬇ ${escapeHtml(t('download'))}</span>
+                  </a>
+                `).join('')}
+              </div>
+            ` : ''}
+          `;
+
+          const toggleBtn = card.querySelector('.js-toggle-notes');
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+              const notesEl = card.querySelector('.release-notes');
+              const clamped = notesEl.classList.toggle('is-clamped');
+              toggleBtn.textContent = clamped ? t('showMore') : t('showLess');
+            });
+          }
+          panel.appendChild(card);
+        });
+      }
+
+      // === CI / Actions Runs Renderer ===
+      function isRunActive(r) {
+        return r.status === 'in_progress' || r.status === 'queued' || r.status === 'waiting' || r.status === 'pending';
+      }
+
+      function getRunStatusMeta(r) {
+        if (isRunActive(r)) {
+          return {
+            cls: 'is-run',
+            label: r.status === 'queued' ? t('runQueued') : t('runInProgress'),
+            icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg>'
+          };
+        }
+        if (r.conclusion === 'success') {
+          return {
+            cls: 'is-ok',
+            label: t('runSuccess'),
+            icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
+          };
+        }
+        if (r.conclusion === 'failure' || r.conclusion === 'timed_out') {
+          return {
+            cls: 'is-err',
+            label: t('runFailure'),
+            icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>'
+          };
+        }
+        return {
+          cls: '',
+          label: r.conclusion || t('runCancelled'),
+          icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>'
+        };
+      }
+
+      function updateLiveRunsBanner(runs) {
+        const banner = document.getElementById('liveRunsBanner');
+        const liveDot = document.getElementById('tabActionsLiveDot');
+        const active = (Array.isArray(runs) ? runs : []).filter(isRunActive);
+
+        liveDot.classList.toggle('is-active', active.length > 0);
+        if (!active.length) {
+          banner.classList.remove('is-visible');
+          stopActiveRunsPolling();
+          return;
+        }
+
+        const first = active[0];
+        const titleEl = document.getElementById('liveRunsTitle');
+        const subEl = document.getElementById('liveRunsSub');
+        titleEl.textContent = active.length > 1
+          ? `${t('activeRunsCount')}: ${active.length} · ${first.name}`
+          : `${first.name} #${first.run_number || ''} — ${first.display_title || ''}`;
+        subEl.innerHTML = `
+          <span>⎇ ${escapeHtml(first.head_branch || '')}</span>
+          <span>·</span>
+          <span class="js-live-timer" data-start="${escapeHtml(first.run_started_at || first.created_at)}">${escapeHtml(formatDuration(first.run_started_at || first.created_at))}</span>
+        `;
+        banner.classList.add('is-visible');
+        startActiveRunsPolling();
+      }
+
+      function startActiveRunsPolling() {
+        if (!liveDurationTimer) {
+          liveDurationTimer = setInterval(() => {
+            document.querySelectorAll('.js-live-timer[data-start]').forEach((el) => {
+              el.textContent = formatDuration(el.getAttribute('data-start'));
+            });
+          }, 1000);
+        }
+        if (!activeRunsPollTimer) {
+          activeRunsPollTimer = setInterval(() => {
+            if (document.hidden) return;
+            refreshRunsOnly();
+          }, 25000);
+        }
+      }
+
+      function stopActiveRunsPolling() {
+        if (activeRunsPollTimer) { clearInterval(activeRunsPollTimer); activeRunsPollTimer = null; }
+        if (liveDurationTimer) { clearInterval(liveDurationTimer); liveDurationTimer = null; }
+      }
+
+      async function refreshRunsOnly() {
+        try {
+          const cfg = REPOS[currentRepoKey];
+          const res = await apiCall(
+            { repo: currentRepoKey, action: 'runs' },
+            async () => {
+              const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.name}/actions/runs?per_page=25`, {
+                headers: { Accept: 'application/vnd.github+json' }
+              });
+              const d = r.ok ? await r.json() : {};
+              return { runs: d.workflow_runs || [] };
+            }
+          );
+          if (res && Array.isArray(res.runs)) {
+            if (latestOverview) latestOverview.runs = res.runs;
+            updateLiveRunsBanner(res.runs);
+            renderActions(res.runs);
+          }
+        } catch (e) {}
+      }
+
+      async function loadRunJobs(runId, drawerEl) {
+        const cacheKey = `${currentRepoKey}:${runId}`;
+        if (expandedJobsCache.has(cacheKey)) {
+          renderJobsDrawer(expandedJobsCache.get(cacheKey), drawerEl);
+          return;
+        }
+        drawerEl.innerHTML = `<div style="font-size:0.78rem;color:var(--on-surface-variant);padding:4px 2px;">${escapeHtml(t('loadingJobs'))}</div>`;
+        try {
+          const cfg = REPOS[currentRepoKey];
+          const data = await apiCall(
+            { repo: currentRepoKey, action: 'runs', run_id: String(runId) },
+            async () => {
+              const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.name}/actions/runs/${runId}/jobs?per_page=30`, {
+                headers: { Accept: 'application/vnd.github+json' }
+              });
+              return r.ok ? await r.json() : { jobs: [] };
+            }
+          );
+          const jobs = Array.isArray(data.jobs) ? data.jobs : [];
+          expandedJobsCache.set(cacheKey, jobs);
+          renderJobsDrawer(jobs, drawerEl);
+        } catch (e) {
+          drawerEl.innerHTML = `<div style="font-size:0.78rem;color:var(--on-surface-variant);padding:4px 2px;">${escapeHtml(t('noJobs'))}</div>`;
+        }
+      }
+
+      function renderJobsDrawer(jobs, drawerEl) {
+        if (!jobs.length) {
+          drawerEl.innerHTML = `<div style="font-size:0.78rem;color:var(--on-surface-variant);padding:4px 2px;">${escapeHtml(t('noJobs'))}</div>`;
+          return;
+        }
+        drawerEl.innerHTML = jobs.map((j) => {
+          const st = getRunStatusMeta(j);
+          const dur = formatDuration(j.started_at, j.completed_at);
+          const interestingSteps = (j.steps || []).filter((s) => s.status !== 'completed' || s.conclusion === 'failure' || s.conclusion === 'success');
+          const shownSteps = interestingSteps.length > 10
+            ? interestingSteps.filter((s) => s.status !== 'completed' || s.conclusion === 'failure').concat(interestingSteps.slice(-4))
+            : interestingSteps;
+          const uniqueSteps = Array.from(new Map(shownSteps.map((s) => [s.number, s])).values()).sort((a, b) => a.number - b.number);
+          return `
+            <div class="job-item">
+              <div class="job-head">
+                <span>${escapeHtml(j.name)}</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  ${dur ? `<span style="font-size:0.72rem;color:var(--on-surface-variant);">${escapeHtml(dur)}</span>` : ''}
+                  <span class="pill-tag ${st.cls}">${escapeHtml(st.label)}</span>
+                </div>
+              </div>
+              ${uniqueSteps.length ? `
+                <div class="steps-list">
+                  ${uniqueSteps.map((s) => {
+                    const sCls = s.conclusion === 'failure' ? 'is-err' : (s.status === 'in_progress' ? 'is-run' : '');
+                    const mark = s.conclusion === 'failure' ? '✕' : (s.status === 'in_progress' ? '◌' : (s.conclusion === 'success' ? '✓' : '·'));
+                    return `<div class="step-line ${sCls}"><span>${mark}</span><span>${escapeHtml(s.name)}</span></div>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderActions(runs) {
+        const panel = document.getElementById('panel-actions');
+        const list = Array.isArray(runs) ? runs : [];
+        const activeCount = list.filter(isRunActive).length;
+        document.getElementById('badgeActions').textContent = activeCount > 0 ? `${activeCount} live` : String(list.length);
+        panel.innerHTML = '';
+
+        if (!list.length) {
+          panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyRuns'))}</div>`;
+          return;
+        }
+
+        const filterBar = document.createElement('div');
+        filterBar.className = 'filter-row';
+        const chips = document.createElement('div');
+        chips.className = 'filter-chips';
+        [
+          ['all', t('filterAll')],
+          ['active', t('filterActive') + (activeCount ? ` (${activeCount})` : '')],
+          ['success', t('filterSuccess')],
+          ['failed', t('filterFailed')]
+        ].forEach(([key, label]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'filter-chip' + (runFilter === key ? ' is-active' : '');
+          b.textContent = label;
+          b.addEventListener('click', () => { runFilter = key; renderActions(list); });
+          chips.appendChild(b);
+        });
+        filterBar.appendChild(chips);
+
+        const rightMeta = document.createElement('div');
+        rightMeta.style.display = 'flex';
+        rightMeta.style.alignItems = 'center';
+        rightMeta.style.gap = '6px';
+        if (activeCount > 0) {
+          rightMeta.innerHTML = `<span class="pill-tag is-run">● ${escapeHtml(t('autoRefreshOn'))}</span>`;
+        }
+        filterBar.appendChild(rightMeta);
+        panel.appendChild(filterBar);
+
+        const filtered = list.filter((r) => {
+          if (runFilter === 'active') return isRunActive(r);
+          if (runFilter === 'success') return r.conclusion === 'success';
+          if (runFilter === 'failed') return r.conclusion === 'failure' || r.conclusion === 'timed_out';
+          return true;
+        });
+
+        if (!filtered.length) {
+          panel.innerHTML += `<div class="state-box">${escapeHtml(t('emptyRuns'))}</div>`;
+          return;
+        }
+
+        filtered.forEach((r) => {
+          const st = getRunStatusMeta(r);
+          const active = isRunActive(r);
+          const sha = (r.head_sha || '').slice(0, 7);
+          const dur = formatDuration(r.run_started_at || r.created_at, active ? null : r.updated_at);
+
+          const card = document.createElement('div');
+          card.className = 'run-card';
+          card.innerHTML = `
+            <div class="run-top">
+              <div class="row-main">
+                <span class="row-icon-box ${st.cls}">${st.icon}</span>
+                <div class="row-text">
+                  <div class="row-title">${escapeHtml(r.display_title || r.name)}</div>
+                  <div class="row-sub">
+                    <span class="pill-tag ${st.cls}">${escapeHtml(st.label)}</span>
+                    <span>${escapeHtml(r.name)} #${r.run_number || ''}</span>
+                    ${r.head_branch ? `<span class="pill-tag">⎇ ${escapeHtml(r.head_branch)}</span>` : ''}
+                    ${r.actor ? `<span>${escapeHtml(r.actor.login)}</span>` : ''}
+                    <span>·</span>
+                    <span>${escapeHtml(formatRelDate(r.created_at))}</span>
+                    ${dur ? `<span>·</span><span class="${active ? 'js-live-timer' : ''}" ${active ? `data-start="${escapeHtml(r.run_started_at || r.created_at)}"` : ''}>⏱ ${escapeHtml(dur)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="run-actions">
+                ${sha ? `<button type="button" class="sha-btn js-copy-sha" data-sha="${escapeHtml(sha)}">${escapeHtml(sha)}</button>` : ''}
+                <button type="button" class="filter-chip js-jobs-btn">${escapeHtml(t('jobs'))} ▾</button>
+                <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="m3-btn-tonal m3-btn-sm">↗</a>
+              </div>
+            </div>
+            <div class="jobs-drawer"></div>
+          `;
+
+          const shaBtn = card.querySelector('.js-copy-sha');
+          if (shaBtn) {
+            shaBtn.addEventListener('click', () => {
+              if (navigator.clipboard) navigator.clipboard.writeText(sha).catch(() => {});
+              showToast(t('copiedSha') + ': ' + sha);
+            });
+          }
+          const jobsBtn = card.querySelector('.js-jobs-btn');
+          const drawer = card.querySelector('.jobs-drawer');
+          jobsBtn.addEventListener('click', () => {
+            const open = drawer.classList.toggle('is-open');
+            jobsBtn.textContent = t('jobs') + (open ? ' ▴' : ' ▾');
+            if (open) loadRunJobs(r.id, drawer);
+          });
+          panel.appendChild(card);
+        });
+      }
+
+      // === Commits & Issues Renderers ===
       function renderCommits(commits) {
         const panel = document.getElementById('panel-commits');
         const list = Array.isArray(commits) ? commits : [];
@@ -1769,6 +2659,8 @@
           panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyCommits'))}</div>`;
           return;
         }
+        const group = document.createElement('div');
+        group.className = 'list-group';
         list.forEach((c) => {
           const msg = ((c.commit && c.commit.message) || '').split('\n')[0];
           const author = (c.author && c.author.login) || (c.commit && c.commit.author && c.commit.author.name) || 'AltSquad';
@@ -1793,8 +2685,9 @@
             if (navigator.clipboard) navigator.clipboard.writeText(sha).catch(() => {});
             showToast(t('copiedSha') + ': ' + sha);
           });
-          panel.appendChild(row);
+          group.appendChild(row);
         });
+        panel.appendChild(group);
       }
 
       function renderIssues(issues) {
@@ -1806,21 +2699,23 @@
           panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyIssues'))}</div>`;
           return;
         }
+        const group = document.createElement('div');
+        group.className = 'list-group';
         list.forEach((iss) => {
           const isPr = !!iss.pull_request;
           const a = document.createElement('a');
-          a.className = 'list-row';
+          a.className = 'list-row is-clickable';
           a.href = iss.html_url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          const labelsHtml = (iss.labels || []).slice(0, 3).map((lb) => `<span class="issue-label">${escapeHtml(lb.name)}</span>`).join('');
+          const labelsHtml = (iss.labels || []).slice(0, 3).map((lb) => `<span class="pill-tag is-primary">${escapeHtml(lb.name)}</span>`).join('');
           a.innerHTML = `
             <div class="row-main">
               <span class="row-icon-box">${isPr ? '⑂' : '◎'}</span>
               <div class="row-text">
                 <div class="row-title">${escapeHtml(iss.title)}</div>
                 <div class="row-sub">
-                  ${isPr ? '<span class="pr-tag">PR</span>' : ''}
+                  ${isPr ? '<span class="pill-tag is-tertiary">PR</span>' : ''}
                   <span>#${iss.number}</span>
                   <span>·</span>
                   <span>${escapeHtml((iss.user && iss.user.login) || '')}</span>
@@ -1831,122 +2726,400 @@
               </div>
             </div>
           `;
-          panel.appendChild(a);
+          group.appendChild(a);
         });
+        panel.appendChild(group);
       }
 
-      async function loadFiles(path, force) {
+      // === Full File Browser + Inline File Viewer ===
+      function getFileIconSvg(item) {
+        if (item.type === 'dir') {
+          return '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>';
+        }
+        if (item.type === 'submodule') {
+          return '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2zm4 8v-2l4 3-4 3v-2H8v-2h6z"/></svg>';
+        }
+        const ext = (item.name.split('.').pop() || '').toLowerCase();
+        if (['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif', 'ico'].includes(ext)) {
+          return '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>';
+        }
+        if (['java', 'kt', 'cpp', 'c', 'h', 'js', 'ts', 'py', 'gradle', 'xml', 'json', 'yml', 'yaml', 'html', 'css', 'sh'].includes(ext)) {
+          return '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>';
+        }
+        return '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>';
+      }
+
+      function buildBreadcrumbsEl(pathStr, isFile) {
         const cfg = REPOS[currentRepoKey];
-        const panel = document.getElementById('panel-files');
-        currentFilePath = path || '';
-        panel.innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
-        try {
-          const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.name}/contents/${currentFilePath}`;
-          const items = await fetchGitHub(apiUrl, force);
-          const list = Array.isArray(items) ? items.slice() : [];
-          list.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : (a.type === 'dir' ? -1 : 1)));
+        const crumbs = document.createElement('div');
+        crumbs.className = 'file-crumbs';
+        const rootBtn = document.createElement('button');
+        rootBtn.type = 'button';
+        rootBtn.className = 'crumb-btn';
+        rootBtn.textContent = cfg.name;
+        rootBtn.addEventListener('click', () => loadDirectory('', false));
+        crumbs.appendChild(rootBtn);
 
-          panel.innerHTML = '';
-          const crumbs = document.createElement('div');
-          crumbs.className = 'file-crumbs';
-          const rootBtn = document.createElement('button');
-          rootBtn.type = 'button';
-          rootBtn.className = 'crumb-btn';
-          rootBtn.textContent = cfg.name;
-          rootBtn.addEventListener('click', () => loadFiles('', false));
-          crumbs.appendChild(rootBtn);
-
-          if (currentFilePath) {
-            const parts = currentFilePath.split('/').filter(Boolean);
-            let acc = '';
-            parts.forEach((seg) => {
-              acc = acc ? acc + '/' + seg : seg;
-              const target = acc;
-              const sep = document.createElement('span');
-              sep.textContent = '/';
-              crumbs.appendChild(sep);
+        if (pathStr) {
+          const parts = pathStr.split('/').filter(Boolean);
+          let acc = '';
+          parts.forEach((seg, idx) => {
+            acc = acc ? acc + '/' + seg : seg;
+            const target = acc;
+            const sep = document.createElement('span');
+            sep.textContent = '/';
+            crumbs.appendChild(sep);
+            const isLastFile = isFile && idx === parts.length - 1;
+            if (isLastFile) {
+              const span = document.createElement('span');
+              span.style.color = 'var(--on-surface)';
+              span.style.fontWeight = '700';
+              span.textContent = seg;
+              crumbs.appendChild(span);
+            } else {
               const b = document.createElement('button');
               b.type = 'button';
               b.className = 'crumb-btn';
               b.textContent = seg;
-              b.addEventListener('click', () => loadFiles(target, false));
+              b.addEventListener('click', () => loadDirectory(target, false));
               crumbs.appendChild(b);
+            }
+          });
+        }
+        return crumbs;
+      }
+
+      function renderDirectoryView() {
+        const panel = document.getElementById('panel-files');
+        panel.innerHTML = '';
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'files-toolbar';
+        toolbar.appendChild(buildBreadcrumbsEl(currentFilePath, false));
+
+        const searchInput = document.createElement('input');
+        searchInput.type = 'search';
+        searchInput.className = 'file-search';
+        searchInput.placeholder = t('searchFiles');
+        searchInput.value = fileFilterQuery;
+        searchInput.addEventListener('input', (e) => {
+          fileFilterQuery = e.target.value;
+          renderDirectoryListOnly(listWrap);
+        });
+        toolbar.appendChild(searchInput);
+        panel.appendChild(toolbar);
+
+        const listWrap = document.createElement('div');
+        listWrap.className = 'list-group';
+        panel.appendChild(listWrap);
+        renderDirectoryListOnly(listWrap);
+      }
+
+      function renderDirectoryListOnly(listWrap) {
+        listWrap.innerHTML = '';
+        const q = fileFilterQuery.trim().toLowerCase();
+        const items = q
+          ? currentDirItems.filter((it) => it.name.toLowerCase().includes(q))
+          : currentDirItems;
+
+        if (currentFilePath && !q) {
+          const parentPath = currentFilePath.includes('/') ? currentFilePath.split('/').slice(0, -1).join('/') : '';
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'list-row is-clickable';
+          upBtn.innerHTML = `
+            <div class="row-main" style="align-items:center;">
+              <span class="row-icon-box">↰</span>
+              <div class="row-text"><div class="row-title">..</div></div>
+            </div>
+          `;
+          upBtn.addEventListener('click', () => loadDirectory(parentPath, false));
+          listWrap.appendChild(upBtn);
+        }
+
+        if (!items.length) {
+          listWrap.innerHTML += `<div class="state-box">${escapeHtml(t('emptyDir'))}</div>`;
+          return;
+        }
+
+        items.forEach((item) => {
+          const isDir = item.type === 'dir';
+          const isSub = item.type === 'submodule';
+          const el = document.createElement(isSub ? 'a' : 'button');
+          el.className = 'list-row is-clickable';
+          if (isSub) {
+            el.href = item.html_url;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+          } else {
+            el.type = 'button';
+            el.addEventListener('click', () => {
+              if (isDir) loadDirectory(item.path, false);
+              else loadFilePreview(item.path);
             });
           }
-          panel.appendChild(crumbs);
+          el.innerHTML = `
+            <div class="row-main" style="align-items:center;">
+              <span class="row-icon-box ${isDir ? 'is-folder' : ''}">${getFileIconSvg(item)}</span>
+              <div class="row-text"><div class="row-title">${escapeHtml(item.name)}</div></div>
+            </div>
+            <span style="font-size:0.74rem;color:var(--on-surface-variant);flex-shrink:0;">
+              ${isDir ? '›' : (isSub ? 'submodule ↗' : escapeHtml(formatSize(item.size)))}
+            </span>
+          `;
+          listWrap.appendChild(el);
+        });
+      }
 
-          const group = document.createElement('div');
-          group.style.display = 'flex';
-          group.style.flexDirection = 'column';
-          group.style.gap = '6px';
+      async function loadDirectory(path, force) {
+        const cfg = REPOS[currentRepoKey];
+        const ref = getActiveRef();
+        const panel = document.getElementById('panel-files');
+        currentFilePath = path || '';
+        currentViewingFile = null;
+        fileFilterQuery = '';
+        filesLoadedKey = `${currentRepoKey}:${ref}`;
 
-          list.forEach((item) => {
-            const isDir = item.type === 'dir';
-            const el = document.createElement(isDir ? 'button' : 'a');
-            el.className = 'list-row';
-            if (isDir) {
-              el.type = 'button';
-              el.style.border = 'none';
-              el.style.width = '100%';
-              el.style.textAlign = 'left';
-              el.style.cursor = 'pointer';
-              el.style.fontFamily = 'inherit';
-              el.addEventListener('click', () => loadFiles(item.path, false));
-            } else {
-              el.href = item.html_url;
-              el.target = '_blank';
-              el.rel = 'noopener noreferrer';
+        const swrKey = `tree_${currentRepoKey}_${ref}_${currentFilePath}`;
+        const cached = !force ? readSwr(swrKey) : null;
+        if (cached && Array.isArray(cached.items)) {
+          currentDirItems = cached.items;
+          renderDirectoryView();
+        } else {
+          panel.innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+        }
+
+        try {
+          const data = await apiCall(
+            { repo: currentRepoKey, action: 'tree', path: currentFilePath, ref },
+            async () => {
+              const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.name}/contents/${currentFilePath}?ref=${encodeURIComponent(ref)}`;
+              const r = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              const arr = await r.json();
+              return { items: Array.isArray(arr) ? arr : [] };
             }
-            el.innerHTML = `
-              <div class="row-main" style="align-items:center;">
-                <span class="row-icon-box">
-                  ${isDir
-                    ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>'
-                    : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>'}
-                </span>
-                <div class="row-text">
-                  <div class="row-title">${escapeHtml(item.name)}</div>
+          );
+          const list = Array.isArray(data.items) ? data.items.slice() : [];
+          list.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : (a.type === 'dir' ? -1 : 1)));
+          currentDirItems = list;
+          writeSwr(swrKey, { items: list });
+          if (!currentViewingFile) renderDirectoryView();
+        } catch (e) {
+          if (!cached) {
+            panel.innerHTML = `
+              <div class="state-box">
+                <div>${escapeHtml(t('staleNotice'))}</div>
+                <button type="button" class="m3-btn-tonal m3-btn-sm" id="retryDirBtn">${escapeHtml(t('retry'))}</button>
+              </div>
+            `;
+            const rb = document.getElementById('retryDirBtn');
+            if (rb) rb.addEventListener('click', () => loadDirectory(currentFilePath, true));
+          }
+        }
+      }
+
+      async function loadFilePreview(filePath) {
+        const cfg = REPOS[currentRepoKey];
+        const ref = getActiveRef();
+        const panel = document.getElementById('panel-files');
+        currentViewingFile = filePath;
+        panel.innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+
+        try {
+          const data = await apiCall(
+            { repo: currentRepoKey, action: 'file', path: filePath, ref },
+            async () => {
+              const rawUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.name}/${encodeURIComponent(ref)}/${filePath}`;
+              const htmlUrl = `https://github.com/${cfg.owner}/${cfg.name}/blob/${encodeURIComponent(ref)}/${filePath}`;
+              const ext = (filePath.split('.').pop() || '').toLowerCase();
+              if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico'].includes(ext)) {
+                return { path: filePath, ref, ext, isImage: true, isBinary: false, rawUrl, htmlUrl };
+              }
+              const r = await fetch(rawUrl);
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              const text = await r.text();
+              return { path: filePath, ref, ext, size: text.length, isImage: false, isBinary: false, content: text, rawUrl, htmlUrl };
+            }
+          );
+          if (currentViewingFile !== filePath) return;
+          renderFileViewer(data);
+        } catch (e) {
+          const htmlUrl = `https://github.com/${cfg.owner}/${cfg.name}/blob/${encodeURIComponent(ref)}/${filePath}`;
+          panel.innerHTML = `
+            <div class="state-box">
+              <div>Не удалось загрузить файл: ${escapeHtml(filePath)}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <button type="button" class="m3-btn-tonal m3-btn-sm" id="backFromErr">${escapeHtml(t('back'))}</button>
+                <a href="${htmlUrl}" target="_blank" rel="noopener noreferrer" class="m3-btn-primary m3-btn-sm">GitHub ↗</a>
+              </div>
+            </div>
+          `;
+          const b = document.getElementById('backFromErr');
+          if (b) b.addEventListener('click', () => {
+            const parent = filePath.includes('/') ? filePath.split('/').slice(0, -1).join('/') : '';
+            loadDirectory(parent, false);
+          });
+        }
+      }
+
+      function renderFileViewer(file) {
+        const cfg = REPOS[currentRepoKey];
+        const panel = document.getElementById('panel-files');
+        const parentDir = file.path.includes('/') ? file.path.split('/').slice(0, -1).join('/') : '';
+        const fileName = file.path.split('/').pop() || file.path;
+        const isMd = file.ext === 'md' || file.ext === 'markdown';
+        const lines = !file.isImage && !file.isBinary ? String(file.content || '').split(/\r?\n/) : [];
+
+        panel.innerHTML = '';
+        const toolbar = document.createElement('div');
+        toolbar.className = 'files-toolbar';
+        toolbar.appendChild(buildBreadcrumbsEl(file.path, true));
+        panel.appendChild(toolbar);
+
+        const card = document.createElement('div');
+        card.className = 'file-viewer-card';
+
+        card.innerHTML = `
+          <div class="fv-header">
+            <div class="fv-title-wrap">
+              <button type="button" class="m3-btn-tonal m3-btn-sm js-fv-back">${escapeHtml(t('back'))}</button>
+              <div style="min-width:0;">
+                <div class="fv-filename">${escapeHtml(fileName)}</div>
+                <div class="fv-meta">
+                  ${file.size != null ? `<span>${escapeHtml(formatSize(file.size))}</span>` : ''}
+                  ${lines.length ? `<span>·</span><span>${lines.length} ${escapeHtml(t('lines'))}</span>` : ''}
+                  ${file.ext ? `<span class="pill-tag">${escapeHtml(file.ext.toUpperCase())}</span>` : ''}
                 </div>
               </div>
-              <span style="font-size:0.74rem;color:var(--on-surface-variant);flex-shrink:0;">${isDir ? '›' : escapeHtml(formatSize(item.size))}</span>
-            `;
-            group.appendChild(el);
-          });
-          panel.appendChild(group);
-        } catch (e) {
-          panel.innerHTML = `<div class="state-box">${escapeHtml(t('rateLimit'))}</div>`;
+            </div>
+            <div class="fv-actions">
+              ${isMd ? `<button type="button" class="filter-chip js-md-toggle">${escapeHtml(mdPreviewMode ? t('source') : t('preview'))}</button>` : ''}
+              ${(!file.isImage && !file.isBinary) ? `<button type="button" class="filter-chip ${codeWrapEnabled ? 'is-active' : ''} js-wrap-btn">${escapeHtml(t('wrap'))}</button>` : ''}
+              ${(!file.isImage && !file.isBinary) ? `<button type="button" class="m3-btn-tonal m3-btn-sm js-copy-code">${escapeHtml(t('copy'))}</button>` : ''}
+              <a href="${file.rawUrl}" target="_blank" rel="noopener noreferrer" class="m3-btn-tonal m3-btn-sm">Raw ↗</a>
+              <a href="${file.htmlUrl}" target="_blank" rel="noopener noreferrer" class="m3-btn-primary m3-btn-sm">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="fv-body"></div>
+        `;
+
+        card.querySelector('.js-fv-back').addEventListener('click', () => loadDirectory(parentDir, false));
+        const bodyEl = card.querySelector('.fv-body');
+
+        if (file.isImage) {
+          bodyEl.innerHTML = `
+            <div class="img-preview-box">
+              <img src="${file.rawUrl}" alt="${escapeHtml(fileName)}" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${file.fallbackUrl || ''}';">
+            </div>
+          `;
+        } else if (file.isBinary) {
+          bodyEl.innerHTML = `
+            <div class="state-box" style="border-radius:0;">
+              <div>${escapeHtml(t('binaryNotice'))}</div>
+              <a href="${file.rawUrl}" target="_blank" rel="noopener noreferrer" class="m3-btn-primary m3-btn-sm">⬇ ${escapeHtml(t('download'))}</a>
+            </div>
+          `;
+        } else if (isMd && mdPreviewMode) {
+          bodyEl.innerHTML = `<article class="readme-card" style="border-radius:0;">${renderMarkdown(file.content || '', cfg.owner, cfg.name, file.ref || getActiveRef())}</article>`;
+        } else {
+          const rowsHtml = lines.map((line, i) => `<tr><td class="code-ln">${i + 1}</td><td class="code-src">${highlightLine(line, file.ext)}</td></tr>`).join('');
+          bodyEl.innerHTML = `
+            ${file.truncated ? `<div style="padding:8px 14px;background:var(--tertiary-container);color:var(--on-tertiary-container);font-size:0.76rem;font-weight:600;">${escapeHtml(t('truncatedNotice'))}</div>` : ''}
+            <div class="code-scroll">
+              <table class="code-table ${codeWrapEnabled ? 'is-wrapped' : ''}"><tbody>${rowsHtml}</tbody></table>
+            </div>
+          `;
         }
+
+        const copyBtn = card.querySelector('.js-copy-code');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            if (navigator.clipboard) navigator.clipboard.writeText(file.content || '').catch(() => {});
+            showToast(t('copiedCode'));
+          });
+        }
+        const wrapBtn = card.querySelector('.js-wrap-btn');
+        if (wrapBtn) {
+          wrapBtn.addEventListener('click', () => {
+            codeWrapEnabled = !codeWrapEnabled;
+            wrapBtn.classList.toggle('is-active', codeWrapEnabled);
+            const tbl = card.querySelector('.code-table');
+            if (tbl) tbl.classList.toggle('is-wrapped', codeWrapEnabled);
+          });
+        }
+        const mdBtn = card.querySelector('.js-md-toggle');
+        if (mdBtn) {
+          mdBtn.addEventListener('click', () => {
+            mdPreviewMode = !mdPreviewMode;
+            renderFileViewer(file);
+          });
+        }
+
+        panel.appendChild(card);
       }
 
+      // === README Loader ===
       async function loadReadme(force) {
         const cfg = REPOS[currentRepoKey];
+        const ref = getActiveRef();
         const panel = document.getElementById('panel-readme');
-        panel.innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
-        try {
-          let rawHtml = '';
-          try {
-            rawHtml = await fetchGitHubHtml(`https://api.github.com/repos/${cfg.owner}/${cfg.name}/readme`, force);
-          } catch (apiErr) {
-            const rawRes = await fetch(`https://raw.githubusercontent.com/${cfg.owner}/${cfg.name}/${defaultBranch}/README.md`);
-            if (!rawRes.ok) throw apiErr;
-            rawHtml = await rawRes.text();
-          }
-          const rendered = prepareGitHubReadmeHtml(rawHtml, cfg.owner, cfg.name, defaultBranch);
-          panel.innerHTML = `<article class="readme-card">${rendered}</article>`;
+        readmeLoadedKey = `${currentRepoKey}:${ref}`;
+        const swrKey = `readme_${currentRepoKey}_${ref}`;
+        const cached = !force ? readSwr(swrKey) : null;
+
+        const paint = (res) => {
+          const html = res.format === 'html'
+            ? prepareGitHubReadmeHtml(res.content, cfg.owner, cfg.name, ref)
+            : renderMarkdown(res.content, cfg.owner, cfg.name, ref);
+          panel.innerHTML = `<article class="readme-card">${html}</article>`;
           syncReadmeThemeImages(htmlEl.getAttribute('data-theme') || 'dark');
+        };
+
+        if (cached && cached.content) paint(cached);
+        else panel.innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+
+        try {
+          const data = await apiCall(
+            { repo: currentRepoKey, action: 'readme', ref },
+            async () => {
+              const r = await fetch(`https://raw.githubusercontent.com/${cfg.owner}/${cfg.name}/${encodeURIComponent(ref)}/README.md`);
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return { format: 'markdown', content: await r.text(), ref };
+            }
+          );
+          if (data && data.content) {
+            writeSwr(swrKey, data);
+            paint(data);
+          }
         } catch (e) {
-          panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyReadme'))}</div>`;
+          if (!cached) panel.innerHTML = `<div class="state-box">${escapeHtml(t('emptyReadme'))}</div>`;
         }
       }
 
-      let filesLoadedFor = '';
-      let readmeLoadedFor = '';
+      // === Master Overview Loader (SWR + Edge Proxy) ===
+      function paintOverview(data, cfg) {
+        latestOverview = data;
+        renderRepoMeta(data.repo, cfg, data.branches, data.releases);
+        renderLanguages(data.languages);
+        renderContributors(data.contributors);
+        renderReleases(data.releases);
+        renderActions(data.runs);
+        updateLiveRunsBanner(data.runs);
+        renderCommits(data.commits);
+        renderIssues(data.issues);
+      }
 
-      async function loadRepo(key, force) {
+      async function loadRepo(key, force, branchOverride) {
         currentRepoKey = key === 'desktop' ? 'desktop' : 'android';
         const cfg = REPOS[currentRepoKey];
-        filesLoadedFor = '';
-        readmeLoadedFor = '';
+        if (branchOverride !== undefined) currentBranch = branchOverride;
+        else currentBranch = '';
+        filesLoadedKey = '';
+        readmeLoadedKey = '';
+        currentViewingFile = null;
+        expandedJobsCache.clear();
+        setSyncNotice('');
 
         document.querySelectorAll('.repo-switch-btn').forEach((b) => {
           const act = b.dataset.repo === currentRepoKey;
@@ -1959,77 +3132,124 @@
         document.getElementById('openGithubBtn').href = `https://github.com/${cfg.owner}/${cfg.name}`;
         document.getElementById('newIssueBtn').href = `https://github.com/${cfg.owner}/${cfg.name}/issues/new`;
         document.getElementById('cloneText').textContent = `git clone https://github.com/${cfg.owner}/${cfg.name}.git`;
-        document.getElementById('panel-commits').innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
-        document.getElementById('panel-issues').innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
 
-        const base = `https://api.github.com/repos/${cfg.owner}/${cfg.name}`;
+        const swrKey = `overview_${currentRepoKey}_${currentBranch || 'default'}`;
+        const cached = !force ? readSwr(swrKey) : null;
+        if (cached && cached.repo) {
+          paintOverview(cached, cfg);
+        } else {
+          ['panel-commits', 'panel-issues', 'panel-releases', 'panel-actions'].forEach((id) => {
+            document.getElementById(id).innerHTML = `<div class="state-box">${escapeHtml(t('loading'))}</div>`;
+          });
+        }
+
+        refreshBtn.classList.add('is-spinning');
         try {
-          const [repo, commits, langs, contribs, issues] = await Promise.all([
-            fetchGitHub(base, force),
-            fetchGitHub(base + '/commits?per_page=12', force).catch(() => []),
-            fetchGitHub(base + '/languages', force).catch(() => ({})),
-            fetchGitHub(base + '/contributors?per_page=10', force).catch(() => []),
-            fetchGitHub(base + '/issues?state=open&per_page=12', force).catch(() => [])
-          ]);
-          renderRepoMeta(repo, cfg);
-          renderLanguages(langs);
-          renderContributors(contribs);
-          renderCommits(commits);
-          renderIssues(issues);
+          const params = { repo: currentRepoKey, action: 'overview' };
+          if (currentBranch) params.ref = currentBranch;
+          const data = await apiCall(params, () => directOverviewFallback(currentRepoKey, currentBranch));
 
-          if (currentTab === 'files') {
-            filesLoadedFor = currentRepoKey;
-            loadFiles('', force);
-          } else if (currentTab === 'readme') {
-            readmeLoadedFor = currentRepoKey;
-            loadReadme(force);
+          if (data && (data.repo || (data.commits && data.commits.length) || (data.releases && data.releases.length))) {
+            paintOverview(data, cfg);
+            writeSwr(swrKey, data);
+            if (data.stale || data.rateLimited) setSyncNotice(t('staleNotice'));
+          } else if (cached) {
+            setSyncNotice(t('staleNotice'));
+          } else {
+            setSyncNotice(t('staleNotice'));
           }
+
+          if (currentTab === 'files') loadDirectory(currentFilePath, force);
+          else if (currentTab === 'readme') loadReadme(force);
         } catch (e) {
-          document.getElementById('repoDesc').textContent = t('rateLimit');
-          document.getElementById('panel-commits').innerHTML = `<div class="state-box">${escapeHtml(t('rateLimit'))}</div>`;
-          document.getElementById('panel-issues').innerHTML = `<div class="state-box">${escapeHtml(t('rateLimit'))}</div>`;
+          setSyncNotice(t('staleNotice'));
+          if (currentTab === 'files' && !filesLoadedKey) loadDirectory(currentFilePath, false);
+          else if (currentTab === 'readme' && !readmeLoadedKey) loadReadme(false);
+        } finally {
+          refreshBtn.classList.remove('is-spinning');
         }
       }
 
-      // Repo switcher clicks
+      function switchTab(tabName) {
+        currentTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const act = b.dataset.tab === currentTab;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('is-active', p.id === 'panel-' + currentTab);
+        });
+        const expectedKey = `${currentRepoKey}:${getActiveRef()}`;
+        if (currentTab === 'files' && filesLoadedKey !== expectedKey) {
+          loadDirectory(currentFilePath, false);
+        } else if (currentTab === 'readme' && readmeLoadedKey !== expectedKey) {
+          loadReadme(false);
+        }
+      }
+
+      // === Event Bindings ===
+      themeToggleBtn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.classList.add('theme-instant');
+        applyTheme(next);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            htmlEl.classList.remove('theme-instant');
+            themeIcon.classList.remove('theme-spin');
+            void themeIcon.offsetWidth;
+            themeIcon.classList.add('theme-spin');
+          });
+        });
+      });
+
+      langToggleBtn.addEventListener('click', () => {
+        applyLang(currentLang === 'ru' ? 'en' : 'ru');
+        if (latestOverview) paintOverview(latestOverview, REPOS[currentRepoKey]);
+        if (currentTab === 'files' && !currentViewingFile && currentDirItems.length) renderDirectoryView();
+      });
+
+      refreshBtn.addEventListener('click', () => {
+        loadRepo(currentRepoKey, true, currentBranch).then(() => showToast(t('refreshed')));
+      });
+
+      document.getElementById('syncRetryBtn').addEventListener('click', () => {
+        loadRepo(currentRepoKey, true, currentBranch);
+      });
+
+      document.getElementById('liveRunsBanner').addEventListener('click', () => {
+        switchTab('actions');
+        document.querySelector('.tabs-bar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      branchSelect.addEventListener('change', () => {
+        const nextBranch = branchSelect.value;
+        currentFilePath = '';
+        loadRepo(currentRepoKey, false, nextBranch);
+      });
+
       document.querySelectorAll('.repo-switch-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (btn.dataset.repo === currentRepoKey) return;
+          currentFilePath = '';
+          releaseFilter = 'all';
+          runFilter = 'all';
           try { history.replaceState(null, '', '#' + btn.dataset.repo); } catch (e) {}
           loadRepo(btn.dataset.repo, false);
         });
       });
 
-      // Tab switcher clicks
       document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentTab = btn.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach((b) => {
-            const act = b.dataset.tab === currentTab;
-            b.classList.toggle('is-active', act);
-            b.setAttribute('aria-selected', String(act));
-          });
-          document.querySelectorAll('.tab-panel').forEach((p) => {
-            p.classList.toggle('is-active', p.id === 'panel-' + currentTab);
-          });
-          if (currentTab === 'files' && filesLoadedFor !== currentRepoKey) {
-            filesLoadedFor = currentRepoKey;
-            loadFiles('', false);
-          } else if (currentTab === 'readme' && readmeLoadedFor !== currentRepoKey) {
-            readmeLoadedFor = currentRepoKey;
-            loadReadme(false);
-          }
-        });
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Copy git clone
       document.getElementById('cloneBtn').addEventListener('click', () => {
         const txt = document.getElementById('cloneText').textContent;
         if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
         showToast(t('copiedClone'));
       });
 
-      // Top App Bar scrolled state (identical to main site)
+      // Top App Bar scrolled state
       const topAppBar = document.getElementById('topAppBar');
       if (topAppBar) {
         const syncDockScroll = () => topAppBar.classList.toggle('scrolled', window.scrollY > 12);
@@ -2037,593 +3257,446 @@
         syncDockScroll();
       }
 
-      // MD3 Expressive Pull-to-Refresh (identical to main site, zero artificial delay)
-    (function initMd3ExpressivePullToRefresh() {
-      const container = document.getElementById('m3PtrIndicator');
-      const svgEl = document.getElementById('m3PtrSvg');
-      const pathEl = document.getElementById('m3PtrPath');
-      if (!container || !svgEl || !pathEl) return;
+      // MD3 Expressive Pull-to-Refresh
+      (function initMd3ExpressivePullToRefresh() {
+        const container = document.getElementById('m3PtrIndicator');
+        const svgEl = document.getElementById('m3PtrSvg');
+        const pathEl = document.getElementById('m3PtrPath');
+        if (!container || !svgEl || !pathEl) return;
 
-      const NUM_SAMPLES = 180;
-      const TWO_PI = Math.PI * 2;
-      const DEG_TO_RAD = Math.PI / 180;
-      const SVG_CENTER = 54;
-      const OUTER_RADIUS = 50.0;
+        const NUM_SAMPLES = 180;
+        const TWO_PI = Math.PI * 2;
+        const DEG_TO_RAD = Math.PI / 180;
+        const SVG_CENTER = 54;
+        const OUTER_RADIUS = 50.0;
+        const NUM_SHAPES = 7;
+        const STAGE_DURATION_MS = 4666.6667 / NUM_SHAPES;
+        const SUB_LOOP_MS = STAGE_DURATION_MS * NUM_SHAPES;
+        const GLOBAL_SPIN_DEG_PER_MS = 360 / SUB_LOOP_MS;
+        const STIFFNESS_MS2 = 165 / 1e6;
+        const DAMPING_MS = (2 * 0.52 * Math.sqrt(165)) / 1000;
 
-      const NUM_SHAPES = 7;
-      const STAGE_DURATION_MS = 4666.6667 / NUM_SHAPES;
-      const SUB_LOOP_MS = STAGE_DURATION_MS * NUM_SHAPES;
-      const GLOBAL_SPIN_DEG_PER_MS = 360 / SUB_LOOP_MS;
-
-      const STIFFNESS_MS2 = 165 / 1e6;
-      const DAMPING_MS = (2 * 0.52 * Math.sqrt(165)) / 1000;
-
-      function smoothPolarTable(table, passes, normalizePeak) {
-        let src = new Float64Array(table);
-        let dst = new Float64Array(NUM_SAMPLES);
-        for (let p = 0; p < passes; p++) {
-          for (let i = 0; i < NUM_SAMPLES; i++) {
-            const im2 = (i - 2 + NUM_SAMPLES) % NUM_SAMPLES;
-            const im1 = (i - 1 + NUM_SAMPLES) % NUM_SAMPLES;
-            const ip1 = (i + 1) % NUM_SAMPLES;
-            const ip2 = (i + 2) % NUM_SAMPLES;
-            dst[i] = (src[im2] + 4 * src[im1] + 6 * src[i] + 4 * src[ip1] + src[ip2]) / 16;
+        function smoothPolarTable(table, passes, normalizePeak) {
+          let src = new Float64Array(table);
+          let dst = new Float64Array(NUM_SAMPLES);
+          for (let p = 0; p < passes; p++) {
+            for (let i = 0; i < NUM_SAMPLES; i++) {
+              const im2 = (i - 2 + NUM_SAMPLES) % NUM_SAMPLES;
+              const im1 = (i - 1 + NUM_SAMPLES) % NUM_SAMPLES;
+              const ip1 = (i + 1) % NUM_SAMPLES;
+              const ip2 = (i + 2) % NUM_SAMPLES;
+              dst[i] = (src[im2] + 4 * src[im1] + 6 * src[i] + 4 * src[ip1] + src[ip2]) / 16;
+            }
+            const tmp = src; src = dst; dst = tmp;
           }
-          const tmp = src; src = dst; dst = tmp;
-        }
-        if (normalizePeak) {
-          let maxR = 0;
-          for (let i = 0; i < NUM_SAMPLES; i++) if (src[i] > maxR) maxR = src[i];
-          if (maxR > 1e-6) {
-            const scale = OUTER_RADIUS / maxR;
-            for (let i = 0; i < NUM_SAMPLES; i++) src[i] *= scale;
+          if (normalizePeak) {
+            let maxR = 0;
+            for (let i = 0; i < NUM_SAMPLES; i++) if (src[i] > maxR) maxR = src[i];
+            if (maxR > 1e-6) {
+              const scale = OUTER_RADIUS / maxR;
+              for (let i = 0; i < NUM_SAMPLES; i++) src[i] *= scale;
+            }
           }
+          return src;
         }
-        return src;
-      }
 
-      function buildRoundedPolygonPrimitives(vertices) {
-        const count = vertices.length;
-        const corners = new Array(count);
-        for (let i = 0; i < count; i++) {
-          const prev = vertices[(i - 1 + count) % count];
-          const curr = vertices[i];
-          const next = vertices[(i + 1) % count];
-          const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
-          const len1 = Math.hypot(v1x, v1y);
-          const u1x = v1x / len1, u1y = v1y / len1;
-          const v2x = next.x - curr.x, v2y = next.y - curr.y;
-          const len2 = Math.hypot(v2x, v2y);
-          const u2x = v2x / len2, u2y = v2y / len2;
-          const dot = Math.max(-1, Math.min(1, u1x * u2x + u1y * u2y));
-          const halfAlpha = Math.acos(dot) * 0.5;
-          const tanHalf = Math.tan(halfAlpha);
-          const sinHalf = Math.sin(halfAlpha);
-          const maxOffset = 0.49 * Math.min(len1, len2);
-          let distAlongEdge = tanHalf > 1e-6 ? curr.r / tanHalf : 0;
-          if (distAlongEdge > maxOffset) distAlongEdge = maxOffset;
-          const actualRadius = distAlongEdge * tanHalf;
-          const t1x = curr.x + u1x * distAlongEdge, t1y = curr.y + u1y * distAlongEdge;
-          const t2x = curr.x + u2x * distAlongEdge, t2y = curr.y + u2y * distAlongEdge;
-          let bx = u1x + u2x, by = u1y + u2y;
-          const bLen = Math.hypot(bx, by) || 1;
-          bx /= bLen; by /= bLen;
-          const distToCenter = sinHalf > 1e-6 ? actualRadius / sinHalf : 0;
-          const cx = curr.x + bx * distToCenter, cy = curr.y + by * distToCenter;
-          const a1 = Math.atan2(t1y - cy, t1x - cx);
-          const a2 = Math.atan2(t2y - cy, t2x - cx);
-          const cross = u1x * u2y - u1y * u2x;
-          let da = a2 - a1;
-          if (cross < 0) {
-            while (da <= 0) da += TWO_PI;
-            while (da > Math.PI + 1e-5) da -= TWO_PI;
+        function buildRoundedPolygonPrimitives(vertices) {
+          const count = vertices.length;
+          const corners = new Array(count);
+          for (let i = 0; i < count; i++) {
+            const prev = vertices[(i - 1 + count) % count];
+            const curr = vertices[i];
+            const next = vertices[(i + 1) % count];
+            const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+            const len1 = Math.hypot(v1x, v1y);
+            const u1x = v1x / len1, u1y = v1y / len1;
+            const v2x = next.x - curr.x, v2y = next.y - curr.y;
+            const len2 = Math.hypot(v2x, v2y);
+            const u2x = v2x / len2, u2y = v2y / len2;
+            const dot = Math.max(-1, Math.min(1, u1x * u2x + u1y * u2y));
+            const halfAlpha = Math.acos(dot) * 0.5;
+            const tanHalf = Math.tan(halfAlpha);
+            const sinHalf = Math.sin(halfAlpha);
+            const maxOffset = 0.49 * Math.min(len1, len2);
+            let distAlongEdge = tanHalf > 1e-6 ? curr.r / tanHalf : 0;
+            if (distAlongEdge > maxOffset) distAlongEdge = maxOffset;
+            const actualRadius = distAlongEdge * tanHalf;
+            const t1x = curr.x + u1x * distAlongEdge, t1y = curr.y + u1y * distAlongEdge;
+            const t2x = curr.x + u2x * distAlongEdge, t2y = curr.y + u2y * distAlongEdge;
+            let bx = u1x + u2x, by = u1y + u2y;
+            const bLen = Math.hypot(bx, by) || 1;
+            bx /= bLen; by /= bLen;
+            const distToCenter = sinHalf > 1e-6 ? actualRadius / sinHalf : 0;
+            const cx = curr.x + bx * distToCenter, cy = curr.y + by * distToCenter;
+            const a1 = Math.atan2(t1y - cy, t1x - cx);
+            const a2 = Math.atan2(t2y - cy, t2x - cx);
+            const cross = u1x * u2y - u1y * u2x;
+            let da = a2 - a1;
+            if (cross < 0) { while (da <= 0) da += TWO_PI; while (da > Math.PI + 1e-5) da -= TWO_PI; }
+            else { while (da >= 0) da -= TWO_PI; while (da < -Math.PI - 1e-5) da += TWO_PI; }
+            corners[i] = { t1x, t1y, t2x, t2y, cx, cy, radius: actualRadius, a1, da };
+          }
+          const segments = [], arcs = [];
+          for (let i = 0; i < count; i++) {
+            const c = corners[i], nextC = corners[(i + 1) % count];
+            if (c.radius > 1e-5) arcs.push(c);
+            segments.push({ ax: c.t2x, ay: c.t2y, bx: nextC.t1x, by: nextC.t1y });
+          }
+          return { segments, arcs };
+        }
+
+        function isAngleInArc(angle, a1, da) {
+          const eps = 1e-5;
+          if (da >= 0) {
+            let diff = (angle - a1) % TWO_PI;
+            if (diff < -eps) diff += TWO_PI;
+            return diff >= -eps && diff <= da + eps;
           } else {
-            while (da >= 0) da -= TWO_PI;
-            while (da < -Math.PI - 1e-5) da += TWO_PI;
-          }
-          corners[i] = { t1x, t1y, t2x, t2y, cx, cy, radius: actualRadius, a1, da };
-        }
-        const segments = [], arcs = [];
-        for (let i = 0; i < count; i++) {
-          const c = corners[i], nextC = corners[(i + 1) % count];
-          if (c.radius > 1e-5) arcs.push(c);
-          segments.push({ ax: c.t2x, ay: c.t2y, bx: nextC.t1x, by: nextC.t1y });
-        }
-        return { segments, arcs };
-      }
-
-      function isAngleInArc(angle, a1, da) {
-        const eps = 1e-5;
-        if (da >= 0) {
-          let diff = (angle - a1) % TWO_PI;
-          if (diff < -eps) diff += TWO_PI;
-          return diff >= -eps && diff <= da + eps;
-        } else {
-          let diff = (angle - a1) % TWO_PI;
-          if (diff > eps) diff -= TWO_PI;
-          return diff <= eps && diff >= da - eps;
-        }
-      }
-
-      function raycastRoundedPolygon(primitives, theta) {
-        const dx = Math.cos(theta), dy = Math.sin(theta);
-        let minT = Infinity;
-        for (let i = 0; i < primitives.segments.length; i++) {
-          const seg = primitives.segments[i];
-          const ex = seg.bx - seg.ax, ey = seg.by - seg.ay;
-          const denom = dx * ey - dy * ex;
-          if (Math.abs(denom) > 1e-10) {
-            const t = (seg.ax * ey - seg.ay * ex) / denom;
-            const u = (seg.ax * dy - seg.ay * dx) / denom;
-            if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6 && t < minT) minT = t;
+            let diff = (angle - a1) % TWO_PI;
+            if (diff > eps) diff -= TWO_PI;
+            return diff <= eps && diff >= da - eps;
           }
         }
-        for (let i = 0; i < primitives.arcs.length; i++) {
-          const arc = primitives.arcs[i];
-          const b = arc.cx * dx + arc.cy * dy;
-          const c = arc.cx * arc.cx + arc.cy * arc.cy - arc.radius * arc.radius;
-          const disc = b * b - c;
-          if (disc >= 0) {
-            const sq = Math.sqrt(disc);
-            const t1 = b - sq, t2 = b + sq;
-            if (t1 > 0 && t1 < minT && isAngleInArc(Math.atan2(t1 * dy - arc.cy, t1 * dx - arc.cx), arc.a1, arc.da)) minT = t1;
-            if (t2 > 0 && t2 < minT && isAngleInArc(Math.atan2(t2 * dy - arc.cy, t2 * dx - arc.cx), arc.a1, arc.da)) minT = t2;
+
+        function raycastRoundedPolygon(primitives, theta) {
+          const dx = Math.cos(theta), dy = Math.sin(theta);
+          let minT = Infinity;
+          for (let i = 0; i < primitives.segments.length; i++) {
+            const seg = primitives.segments[i];
+            const ex = seg.bx - seg.ax, ey = seg.by - seg.ay;
+            const denom = dx * ey - dy * ex;
+            if (Math.abs(denom) > 1e-10) {
+              const t = (seg.ax * ey - seg.ay * ex) / denom;
+              const u = (seg.ax * dy - seg.ay * dx) / denom;
+              if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6 && t < minT) minT = t;
+            }
           }
+          for (let i = 0; i < primitives.arcs.length; i++) {
+            const arc = primitives.arcs[i];
+            const b = arc.cx * dx + arc.cy * dy;
+            const c = arc.cx * arc.cx + arc.cy * arc.cy - arc.radius * arc.radius;
+            const disc = b * b - c;
+            if (disc >= 0) {
+              const sq = Math.sqrt(disc);
+              const t1 = b - sq, t2 = b + sq;
+              if (t1 > 0 && t1 < minT && isAngleInArc(Math.atan2(t1 * dy - arc.cy, t1 * dx - arc.cx), arc.a1, arc.da)) minT = t1;
+              if (t2 > 0 && t2 < minT && isAngleInArc(Math.atan2(t2 * dy - arc.cy, t2 * dx - arc.cx), arc.a1, arc.da)) minT = t2;
+            }
+          }
+          return Number.isFinite(minT) ? minT : 42;
         }
-        return Number.isFinite(minT) ? minT : 42;
-      }
 
-      function samplePolygonTable(vertices) {
-        const primitives = buildRoundedPolygonPrimitives(vertices);
-        const table = new Float64Array(NUM_SAMPLES);
-        for (let i = 0; i < NUM_SAMPLES; i++) {
-          table[i] = raycastRoundedPolygon(primitives, (i * TWO_PI) / NUM_SAMPLES);
+        function samplePolygonTable(vertices) {
+          const primitives = buildRoundedPolygonPrimitives(vertices);
+          const table = new Float64Array(NUM_SAMPLES);
+          for (let i = 0; i < NUM_SAMPLES; i++) table[i] = raycastRoundedPolygon(primitives, (i * TWO_PI) / NUM_SAMPLES);
+          return table;
         }
-        return table;
-      }
 
-      function createStarTable(lobes, innerRatio, outerRound, innerRound, smoothPasses, startInner) {
-        const total = lobes * 2;
-        const verts = [];
-        for (let k = 0; k < total; k++) {
-          const angle = (-90 + k * (360 / total)) * DEG_TO_RAD;
-          const isInner = startInner ? (k % 2 === 0) : (k % 2 !== 0);
-          const r = isInner ? OUTER_RADIUS * innerRatio : OUTER_RADIUS;
-          verts.push({ x: Math.cos(angle) * r, y: Math.sin(angle) * r, r: OUTER_RADIUS * (isInner ? innerRound : outerRound) });
+        function createStarTable(lobes, innerRatio, outerRound, innerRound, smoothPasses, startInner) {
+          const total = lobes * 2;
+          const verts = [];
+          for (let k = 0; k < total; k++) {
+            const angle = (-90 + k * (360 / total)) * DEG_TO_RAD;
+            const isInner = startInner ? (k % 2 === 0) : (k % 2 !== 0);
+            const r = isInner ? OUTER_RADIUS * innerRatio : OUTER_RADIUS;
+            verts.push({ x: Math.cos(angle) * r, y: Math.sin(angle) * r, r: OUTER_RADIUS * (isInner ? innerRound : outerRound) });
+          }
+          return smoothPolarTable(samplePolygonTable(verts), smoothPasses, true);
         }
-        return smoothPolarTable(samplePolygonTable(verts), smoothPasses, true);
-      }
+        function createOvalTable() {
+          const rx = OUTER_RADIUS * 0.74, ry = OUTER_RADIUS * 0.99;
+          const table = new Float64Array(NUM_SAMPLES);
+          for (let i = 0; i < NUM_SAMPLES; i++) {
+            const theta = (i * TWO_PI) / NUM_SAMPLES;
+            table[i] = (rx * ry) / Math.hypot(ry * Math.cos(theta), rx * Math.sin(theta));
+          }
+          return table;
+        }
+        function createPentagonTable() {
+          const verts = [];
+          for (let k = 0; k < 5; k++) {
+            const angle = (-90 + k * 72) * DEG_TO_RAD;
+            verts.push({ x: Math.cos(angle) * OUTER_RADIUS, y: Math.sin(angle) * OUTER_RADIUS, r: OUTER_RADIUS * 0.34 });
+          }
+          return smoothPolarTable(samplePolygonTable(verts), 2, true);
+        }
+        function createPillTable() {
+          const hw = OUTER_RADIUS * 0.96, hh = OUTER_RADIUS * 0.76;
+          return smoothPolarTable(samplePolygonTable([
+            { x: -hw, y: -hh, r: hh }, { x: hw, y: -hh, r: hh },
+            { x: hw, y: hh, r: hh }, { x: -hw, y: hh, r: hh }
+          ]), 2, true);
+        }
+        function createCircleTable(r) {
+          const table = new Float64Array(NUM_SAMPLES);
+          table.fill(r);
+          return table;
+        }
 
-      function createOvalTable() {
-        const rx = OUTER_RADIUS * 0.74, ry = OUTER_RADIUS * 0.99;
-        const table = new Float64Array(NUM_SAMPLES);
+        const CIRCLE_TABLE = createCircleTable(OUTER_RADIUS * 0.72);
+        const SHAPES = [
+          createStarTable(10, 0.71, 0.16, 0.14, 1, true),
+          createStarTable(9, 0.80, 0.48, 0.18, 2, false),
+          createPentagonTable(),
+          createPillTable(),
+          createOvalTable(),
+          createStarTable(4, 0.69, 0.48, 0.36, 4, false),
+          createStarTable(8, 0.80, 0.48, 0.18, 2, true)
+        ];
+
+        const COS_TABLE = new Float64Array(NUM_SAMPLES);
+        const SIN_TABLE = new Float64Array(NUM_SAMPLES);
         for (let i = 0; i < NUM_SAMPLES; i++) {
           const theta = (i * TWO_PI) / NUM_SAMPLES;
-          table[i] = (rx * ry) / Math.hypot(ry * Math.cos(theta), rx * Math.sin(theta));
+          COS_TABLE[i] = Math.cos(theta);
+          SIN_TABLE[i] = Math.sin(theta);
         }
-        return table;
-      }
+        const px = new Float64Array(NUM_SAMPLES);
+        const py = new Float64Array(NUM_SAMPLES);
 
-      function createPentagonTable() {
-        const verts = [];
-        for (let k = 0; k < 5; k++) {
-          const angle = (-90 + k * 72) * DEG_TO_RAD;
-          verts.push({ x: Math.cos(angle) * OUTER_RADIUS, y: Math.sin(angle) * OUTER_RADIUS, r: OUTER_RADIUS * 0.34 });
+        function samplePolarContinuous(table, indexFloat) {
+          let wrapped = indexFloat % NUM_SAMPLES;
+          if (wrapped < 0) wrapped += NUM_SAMPLES;
+          const i0 = wrapped | 0;
+          const i1 = (i0 + 1) % NUM_SAMPLES;
+          return table[i0] + (table[i1] - table[i0]) * (wrapped - i0);
         }
-        return smoothPolarTable(samplePolygonTable(verts), 2, true);
-      }
-
-      function createPillTable() {
-        const hw = OUTER_RADIUS * 0.96, hh = OUTER_RADIUS * 0.76;
-        return smoothPolarTable(samplePolygonTable([
-          { x: -hw, y: -hh, r: hh }, { x: hw, y: -hh, r: hh },
-          { x: hw, y: hh, r: hh }, { x: -hw, y: hh, r: hh }
-        ]), 2, true);
-      }
-
-      function createCircleTable(r) {
-        const table = new Float64Array(NUM_SAMPLES);
-        table.fill(r);
-        return table;
-      }
-
-      const CIRCLE_TABLE = createCircleTable(OUTER_RADIUS * 0.72);
-
-      // Authentic 7-shape Material 3 Expressive LoadingIndicator sequence (matched to official video)
-      // Order: SoftBurst -> Cookie9Sided -> Pentagon -> Pill -> Oval -> Cookie4Sided -> Sunny
-      const SHAPES = [
-        createStarTable(10, 0.71, 0.16, 0.14, 1, true),   // 0: SoftBurst (reached at full pull)
-        createStarTable(9, 0.80, 0.48, 0.18, 2, false),   // 1: Cookie9Sided
-        createPentagonTable(),                             // 2: Pentagon
-        createPillTable(),                                 // 3: Pill
-        createOvalTable(),                                 // 4: Oval
-        createStarTable(4, 0.69, 0.48, 0.36, 4, false),   // 5: Cookie4Sided
-        createStarTable(8, 0.80, 0.48, 0.18, 2, true)     // 6: Sunny
-      ];
-
-      const COS_TABLE = new Float64Array(NUM_SAMPLES);
-      const SIN_TABLE = new Float64Array(NUM_SAMPLES);
-      for (let i = 0; i < NUM_SAMPLES; i++) {
-        const theta = (i * TWO_PI) / NUM_SAMPLES;
-        COS_TABLE[i] = Math.cos(theta);
-        SIN_TABLE[i] = Math.sin(theta);
-      }
-      const px = new Float64Array(NUM_SAMPLES);
-      const py = new Float64Array(NUM_SAMPLES);
-
-      function samplePolarContinuous(table, indexFloat) {
-        let wrapped = indexFloat % NUM_SAMPLES;
-        if (wrapped < 0) wrapped += NUM_SAMPLES;
-        const i0 = wrapped | 0;
-        const i1 = (i0 + 1) % NUM_SAMPLES;
-        return table[i0] + (table[i1] - table[i0]) * (wrapped - i0);
-      }
-
-      function buildSmoothClosedSvgPath() {
-        const n = NUM_SAMPLES;
-        const parts = new Array(n + 2);
-        parts[0] = `M${px[0].toFixed(2)} ${py[0].toFixed(2)}`;
-        for (let i = 0; i < n; i++) {
-          const iPrev = (i - 1 + n) % n;
-          const iNext = (i + 1) % n;
-          const iNext2 = (i + 2) % n;
-          const p1x = px[i], p1y = py[i], p2x = px[iNext], p2y = py[iNext];
-          const cp1x = p1x + (p2x - px[iPrev]) / 6;
-          const cp1y = p1y + (p2y - py[iPrev]) / 6;
-          const cp2x = p2x - (px[iNext2] - p1x) / 6;
-          const cp2y = p2y - (py[iNext2] - p1y) / 6;
-          parts[i + 1] = `C${cp1x.toFixed(2)} ${cp1y.toFixed(2)},${cp2x.toFixed(2)} ${cp2y.toFixed(2)},${p2x.toFixed(2)} ${p2y.toFixed(2)}`;
+        function buildSmoothClosedSvgPath() {
+          const n = NUM_SAMPLES;
+          const parts = new Array(n + 2);
+          parts[0] = `M${px[0].toFixed(2)} ${py[0].toFixed(2)}`;
+          for (let i = 0; i < n; i++) {
+            const iPrev = (i - 1 + n) % n, iNext = (i + 1) % n, iNext2 = (i + 2) % n;
+            const p1x = px[i], p1y = py[i], p2x = px[iNext], p2y = py[iNext];
+            const cp1x = p1x + (p2x - px[iPrev]) / 6, cp1y = p1y + (p2y - py[iPrev]) / 6;
+            const cp2x = p2x - (px[iNext2] - p1x) / 6, cp2y = p2y - (py[iNext2] - p1y) / 6;
+            parts[i + 1] = `C${cp1x.toFixed(2)} ${cp1y.toFixed(2)},${cp2x.toFixed(2)} ${cp2y.toFixed(2)},${p2x.toFixed(2)} ${p2y.toFixed(2)}`;
+          }
+          parts[n + 1] = 'Z';
+          return parts.join('');
         }
-        parts[n + 1] = 'Z';
-        return parts.join('');
-      }
 
-      // Stateful viscoelastic spring simulation
-      let currentShapeIndex = 0;
-      let fromTable = new Float64Array(SHAPES[0]);
-      let targetTable = SHAPES[0];
-      const currentMorphedTable = new Float64Array(SHAPES[0]);
-      const morphSpring = { value: 1, velocity: 0, target: 1 };
-      const turnSpring = { value: 0, velocity: 0, target: 0 };
-      let simTimeMs = 0;
-      let nextStageTriggerMs = STAGE_DURATION_MS;
-      let lastFrameNowMs = null;
-      let lastPullRotDeg = 0;
-      let windupEnergy = 1;
+        let currentShapeIndex = 0;
+        let fromTable = new Float64Array(SHAPES[0]);
+        let targetTable = SHAPES[0];
+        const currentMorphedTable = new Float64Array(SHAPES[0]);
+        const morphSpring = { value: 1, velocity: 0, target: 1 };
+        const turnSpring = { value: 0, velocity: 0, target: 0 };
+        let simTimeMs = 0, nextStageTriggerMs = STAGE_DURATION_MS, lastFrameNowMs = null, lastPullRotDeg = 0, windupEnergy = 1;
 
-      // Rubber-band wind-up preview: keeps rotating proportionally to pull distance even past threshold
-      function renderPullPreview(progress, distPx) {
-        const p = Math.max(0, Math.min(1, progress));
-        const eased = p * p * (3 - 2 * p);
-        // Continuous rubber-band wind-up rotation proportional to distance from top
-        const rawDist = typeof distPx === 'number' ? distPx : p * 76;
-        lastPullRotDeg = rawDist * 2.35;
-        windupEnergy = Math.max(0.8, Math.min(1.8, rawDist / 76));
-
-        // Slight elastic stretch past threshold
-        const overPull = Math.max(0, (rawDist - 76) / 60);
-        const tensionScale = 1 + overPull * 0.055;
-        const sampleShift = lastPullRotDeg * (NUM_SAMPLES / 360);
-
-        for (let i = 0; i < NUM_SAMPLES; i++) {
-          const shiftedIdx = i - sampleShift;
-          const rA = CIRCLE_TABLE[i];
-          const rB = samplePolarContinuous(SHAPES[0], shiftedIdx);
-          const r = (rA + (rB - rA) * eased) * tensionScale;
-          px[i] = SVG_CENTER + r * COS_TABLE[i];
-          py[i] = SVG_CENTER + r * SIN_TABLE[i];
+        function renderPullPreview(progress, distPx) {
+          const p = Math.max(0, Math.min(1, progress));
+          const eased = p * p * (3 - 2 * p);
+          const rawDist = typeof distPx === 'number' ? distPx : p * 76;
+          lastPullRotDeg = rawDist * 2.35;
+          windupEnergy = Math.max(0.8, Math.min(1.8, rawDist / 76));
+          const overPull = Math.max(0, (rawDist - 76) / 60);
+          const tensionScale = 1 + overPull * 0.055;
+          const sampleShift = lastPullRotDeg * (NUM_SAMPLES / 360);
+          for (let i = 0; i < NUM_SAMPLES; i++) {
+            const r = (CIRCLE_TABLE[i] + (samplePolarContinuous(SHAPES[0], i - sampleShift) - CIRCLE_TABLE[i]) * eased) * tensionScale;
+            px[i] = SVG_CENTER + r * COS_TABLE[i];
+            py[i] = SVG_CENTER + r * SIN_TABLE[i];
+          }
+          pathEl.setAttribute('d', buildSmoothClosedSvgPath());
         }
-        pathEl.setAttribute('d', buildSmoothClosedSvgPath());
-      }
-
-      function handoffToSpringLoop() {
-        // Release stored rubber-band tension as initial angular + morph velocity into the first beat!
-        currentShapeIndex = 1; // Cookie9Sided -> Pentagon -> Pill -> Oval -> Cookie4Sided -> Sunny -> SoftBurst
-        fromTable.set(SHAPES[0]);
-        targetTable = SHAPES[1];
-        morphSpring.value = 0;
-        morphSpring.velocity = 0.0046 * windupEnergy;
-        morphSpring.target = 1;
-        turnSpring.value = lastPullRotDeg;
-        turnSpring.velocity = 0.34 * windupEnergy;
-        turnSpring.target = lastPullRotDeg + 115;
-        simTimeMs = 0;
-        nextStageTriggerMs = STAGE_DURATION_MS;
-        lastFrameNowMs = null;
-      }
-
-      function stepSimulation(deltaMs) {
-        let remaining = deltaMs;
-        while (remaining > 1e-6) {
-          const step = remaining > 1 ? 1 : remaining;
-          simTimeMs += step;
-          remaining -= step;
-          if (simTimeMs >= nextStageTriggerMs - 1e-6) {
-            nextStageTriggerMs += STAGE_DURATION_MS;
-            const uSnap = morphSpring.value, oneMinusU = 1 - uSnap;
-            for (let i = 0; i < NUM_SAMPLES; i++) {
-              currentMorphedTable[i] = oneMinusU * fromTable[i] + uSnap * targetTable[i];
+        function handoffToSpringLoop() {
+          currentShapeIndex = 1;
+          fromTable.set(SHAPES[0]);
+          targetTable = SHAPES[1];
+          morphSpring.value = 0; morphSpring.velocity = 0.0046 * windupEnergy; morphSpring.target = 1;
+          turnSpring.value = lastPullRotDeg; turnSpring.velocity = 0.34 * windupEnergy; turnSpring.target = lastPullRotDeg + 115;
+          simTimeMs = 0; nextStageTriggerMs = STAGE_DURATION_MS; lastFrameNowMs = null;
+        }
+        function stepSimulation(deltaMs) {
+          let remaining = deltaMs;
+          while (remaining > 1e-6) {
+            const step = remaining > 1 ? 1 : remaining;
+            simTimeMs += step; remaining -= step;
+            if (simTimeMs >= nextStageTriggerMs - 1e-6) {
+              nextStageTriggerMs += STAGE_DURATION_MS;
+              const uSnap = morphSpring.value, oneMinusU = 1 - uSnap;
+              for (let i = 0; i < NUM_SAMPLES; i++) currentMorphedTable[i] = oneMinusU * fromTable[i] + uSnap * targetTable[i];
+              fromTable.set(currentMorphedTable);
+              currentShapeIndex = (currentShapeIndex + 1) % NUM_SHAPES;
+              targetTable = SHAPES[currentShapeIndex];
+              morphSpring.value = 0; morphSpring.velocity *= 0.18; turnSpring.target += 90;
             }
-            fromTable.set(currentMorphedTable);
-            currentShapeIndex = (currentShapeIndex + 1) % NUM_SHAPES;
-            targetTable = SHAPES[currentShapeIndex];
-            morphSpring.value = 0;
-            morphSpring.velocity *= 0.18;
-            turnSpring.target += 90;
+            const mAcc = STIFFNESS_MS2 * (morphSpring.target - morphSpring.value) - DAMPING_MS * morphSpring.velocity;
+            morphSpring.velocity += mAcc * step; morphSpring.value += morphSpring.velocity * step;
+            const tAcc = STIFFNESS_MS2 * (turnSpring.target - turnSpring.value) - DAMPING_MS * turnSpring.velocity;
+            turnSpring.velocity += tAcc * step; turnSpring.value += turnSpring.velocity * step;
           }
-          const mAcc = STIFFNESS_MS2 * (morphSpring.target - morphSpring.value) - DAMPING_MS * morphSpring.velocity;
-          morphSpring.velocity += mAcc * step;
-          morphSpring.value += morphSpring.velocity * step;
-          const tAcc = STIFFNESS_MS2 * (turnSpring.target - turnSpring.value) - DAMPING_MS * turnSpring.velocity;
-          turnSpring.velocity += tAcc * step;
-          turnSpring.value += turnSpring.velocity * step;
         }
-      }
-
-      function renderSimulationState() {
-        const u = morphSpring.value, oneMinusU = 1 - u;
-        const speedNorm = Math.min(1, Math.abs(morphSpring.velocity) * 145);
-        const totalRotationDeg = simTimeMs * GLOBAL_SPIN_DEG_PER_MS + turnSpring.value;
-        const sampleShift = totalRotationDeg * (NUM_SAMPLES / 360);
-        const volumeFactor = 1 + 0.02 * speedNorm;
-        for (let i = 0; i < NUM_SAMPLES; i++) {
-          const swirlDeg = 2.6 * speedNorm * Math.sin((i * 2 * TWO_PI) / NUM_SAMPLES);
-          const shiftedIdx = i - sampleShift + swirlDeg;
-          const rPrev = samplePolarContinuous(fromTable, shiftedIdx);
-          const rCurr = samplePolarContinuous(targetTable, shiftedIdx);
-          const r = (oneMinusU * rPrev + u * rCurr) * volumeFactor;
-          px[i] = SVG_CENTER + r * COS_TABLE[i];
-          py[i] = SVG_CENTER + r * SIN_TABLE[i];
+        function renderSimulationState() {
+          const u = morphSpring.value, oneMinusU = 1 - u;
+          const speedNorm = Math.min(1, Math.abs(morphSpring.velocity) * 145);
+          const totalRotationDeg = simTimeMs * GLOBAL_SPIN_DEG_PER_MS + turnSpring.value;
+          const sampleShift = totalRotationDeg * (NUM_SAMPLES / 360);
+          const volumeFactor = 1 + 0.02 * speedNorm;
+          for (let i = 0; i < NUM_SAMPLES; i++) {
+            const shiftedIdx = i - sampleShift + 2.6 * speedNorm * Math.sin((i * 2 * TWO_PI) / NUM_SAMPLES);
+            const r = (oneMinusU * samplePolarContinuous(fromTable, shiftedIdx) + u * samplePolarContinuous(targetTable, shiftedIdx)) * volumeFactor;
+            px[i] = SVG_CENTER + r * COS_TABLE[i];
+            py[i] = SVG_CENTER + r * SIN_TABLE[i];
+          }
+          pathEl.setAttribute('d', buildSmoothClosedSvgPath());
         }
-        pathEl.setAttribute('d', buildSmoothClosedSvgPath());
-      }
+        renderPullPreview(0, 0);
 
-      renderPullPreview(0, 0);
+        const mainEl = document.querySelector('main');
+        const THRESHOLD = 74, HIDDEN_Y = -76;
+        let startY = 0, startX = 0, pulling = false, pullDist = 0, armed = false, refreshing = false;
+        let morphRaf = null, releaseSpringRaf = null;
+        const posSpring = { y: HIDDEN_Y, vy: 0, targetY: HIDDEN_Y, scale: 0.86, vs: 0, targetScale: 0.86, mainY: 0, vMainY: 0, targetMainY: 0 };
+        const POS_STIFF = 260, POS_DAMP = 2 * 0.44 * Math.sqrt(POS_STIFF);
+        const RETRACT_STIFF = 340, RETRACT_DAMP = 2 * 1.0 * Math.sqrt(RETRACT_STIFF);
 
-      const mainEl = document.querySelector('main');
-      const THRESHOLD = 74;
-      let startY = 0, startX = 0, pulling = false, pullDist = 0, armed = false, refreshing = false;
-      let morphRaf = null;
-      let releaseSpringRaf = null;
-
-      // Live vertical spring state: tucked completely above the very top edge of the screen (-76px)
-      const HIDDEN_Y = -76;
-      const posSpring = { y: HIDDEN_Y, vy: 0, targetY: HIDDEN_Y, scale: 0.86, vs: 0, targetScale: 0.86, mainY: 0, vMainY: 0, targetMainY: 0 };
-      const POS_STIFF = 260;
-      const POS_DAMP = 2 * 0.44 * Math.sqrt(POS_STIFF); // bouncy M3E spatial spring for landing
-      const RETRACT_STIFF = 340;
-      const RETRACT_DAMP = 2 * 1.0 * Math.sqrt(RETRACT_STIFF); // critically damped retract (never bounces back into view)
-
-      function stopReleaseSpring() {
-        if (releaseSpringRaf) { cancelAnimationFrame(releaseSpringRaf); releaseSpringRaf = null; }
-      }
-
-      function runReleaseSpring(hideWhenSettled) {
-        stopReleaseSpring();
-        container.classList.remove('is-animating');
-        if (mainEl) mainEl.classList.remove('ptr-animating');
-        let lastT = performance.now();
-
-        function step(now) {
-          const dt = Math.min(0.032, Math.max(0.002, (now - lastT) / 1000));
-          lastT = now;
-
-          // Use critically damped spring on retract so pill never bounces back into view
-          const stiff = hideWhenSettled ? RETRACT_STIFF : POS_STIFF;
-          const damp = hideWhenSettled ? RETRACT_DAMP : POS_DAMP;
-          const subDt = dt / 4;
-          for (let k = 0; k < 4; k++) {
-            const ay = stiff * (posSpring.targetY - posSpring.y) - damp * posSpring.vy;
-            posSpring.vy += ay * subDt;
-            posSpring.y += posSpring.vy * subDt;
-
-            const as = stiff * (posSpring.targetScale - posSpring.scale) - damp * posSpring.vs;
-            posSpring.vs += as * subDt;
-            posSpring.scale += posSpring.vs * subDt;
-
-            const am = stiff * (posSpring.targetMainY - posSpring.mainY) - damp * posSpring.vMainY;
-            posSpring.vMainY += am * subDt;
-            posSpring.mainY += posSpring.vMainY * subDt;
-          }
-
-          const clampedScale = Math.max(0.05, posSpring.scale);
-          container.style.transform = `translate3d(-50%, ${posSpring.y.toFixed(2)}px, 0) scale(${clampedScale.toFixed(3)})`;
-          if (hideWhenSettled) {
-            const fade = Math.max(0, Math.min(1, (posSpring.y + 62) / 22));
-            container.style.opacity = fade.toFixed(3);
-          } else {
-            container.style.opacity = '1';
-          }
-          if (mainEl) {
-            mainEl.style.transform = `translate3d(0, ${posSpring.mainY.toFixed(2)}px, 0)`;
-          }
-
-          const settled =
-            Math.abs(posSpring.targetY - posSpring.y) < 0.35 && Math.abs(posSpring.vy) < 2.0 &&
-            Math.abs(posSpring.targetMainY - posSpring.mainY) < 0.35 && Math.abs(posSpring.vMainY) < 2.0;
-
-          if (settled) {
-            releaseSpringRaf = null;
-            if (hideWhenSettled) {
-              posSpring.y = HIDDEN_Y;
-              posSpring.vy = 0;
-              posSpring.mainY = 0;
-              posSpring.vMainY = 0;
-              container.style.transform = `translate3d(-50%, ${HIDDEN_Y}px, 0) scale(0.86)`;
-              container.style.opacity = '0';
-              if (mainEl) mainEl.style.transform = '';
+        function stopReleaseSpring() { if (releaseSpringRaf) { cancelAnimationFrame(releaseSpringRaf); releaseSpringRaf = null; } }
+        function runReleaseSpring(hideWhenSettled) {
+          stopReleaseSpring();
+          container.classList.remove('is-animating');
+          if (mainEl) mainEl.classList.remove('ptr-animating');
+          let lastT = performance.now();
+          function step(now) {
+            const dt = Math.min(0.032, Math.max(0.002, (now - lastT) / 1000));
+            lastT = now;
+            const stiff = hideWhenSettled ? RETRACT_STIFF : POS_STIFF;
+            const damp = hideWhenSettled ? RETRACT_DAMP : POS_DAMP;
+            const subDt = dt / 4;
+            for (let k = 0; k < 4; k++) {
+              posSpring.vy += (stiff * (posSpring.targetY - posSpring.y) - damp * posSpring.vy) * subDt;
+              posSpring.y += posSpring.vy * subDt;
+              posSpring.vs += (stiff * (posSpring.targetScale - posSpring.scale) - damp * posSpring.vs) * subDt;
+              posSpring.scale += posSpring.vs * subDt;
+              posSpring.vMainY += (stiff * (posSpring.targetMainY - posSpring.mainY) - damp * posSpring.vMainY) * subDt;
+              posSpring.mainY += posSpring.vMainY * subDt;
             }
-          } else {
-            releaseSpringRaf = requestAnimationFrame(step);
+            container.style.transform = `translate3d(-50%, ${posSpring.y.toFixed(2)}px, 0) scale(${Math.max(0.05, posSpring.scale).toFixed(3)})`;
+            container.style.opacity = hideWhenSettled ? Math.max(0, Math.min(1, (posSpring.y + 62) / 22)).toFixed(3) : '1';
+            if (mainEl) mainEl.style.transform = `translate3d(0, ${posSpring.mainY.toFixed(2)}px, 0)`;
+            const settled = Math.abs(posSpring.targetY - posSpring.y) < 0.35 && Math.abs(posSpring.vy) < 2.0 &&
+                            Math.abs(posSpring.targetMainY - posSpring.mainY) < 0.35 && Math.abs(posSpring.vMainY) < 2.0;
+            if (settled) {
+              releaseSpringRaf = null;
+              if (hideWhenSettled) {
+                posSpring.y = HIDDEN_Y; posSpring.vy = 0; posSpring.mainY = 0; posSpring.vMainY = 0;
+                container.style.transform = `translate3d(-50%, ${HIDDEN_Y}px, 0) scale(0.86)`;
+                container.style.opacity = '0';
+                if (mainEl) mainEl.style.transform = '';
+              }
+            } else releaseSpringRaf = requestAnimationFrame(step);
           }
+          releaseSpringRaf = requestAnimationFrame(step);
         }
-        releaseSpringRaf = requestAnimationFrame(step);
-      }
-
-      function startMorphLoop() {
-        if (morphRaf) cancelAnimationFrame(morphRaf);
-        handoffToSpringLoop();
-        function loop(nowMs) {
-          if (!refreshing) return;
-          if (lastFrameNowMs === null) lastFrameNowMs = nowMs;
-          const dt = Math.min(50, Math.max(0, nowMs - lastFrameNowMs));
-          lastFrameNowMs = nowMs;
-          stepSimulation(dt);
-          renderSimulationState();
+        function startMorphLoop() {
+          if (morphRaf) cancelAnimationFrame(morphRaf);
+          handoffToSpringLoop();
+          function loop(nowMs) {
+            if (!refreshing) return;
+            if (lastFrameNowMs === null) lastFrameNowMs = nowMs;
+            const dt = Math.min(50, Math.max(0, nowMs - lastFrameNowMs));
+            lastFrameNowMs = nowMs;
+            stepSimulation(dt);
+            renderSimulationState();
+            morphRaf = requestAnimationFrame(loop);
+          }
           morphRaf = requestAnimationFrame(loop);
         }
-        morphRaf = requestAnimationFrame(loop);
-      }
-
-      function stopMorphLoop() {
-        if (morphRaf) { cancelAnimationFrame(morphRaf); morphRaf = null; }
-      }
-
-      function resetIndicator() {
-        container.classList.remove('is-armed', 'is-refreshing');
-        posSpring.targetY = HIDDEN_Y;
-        posSpring.targetScale = 0.86;
-        posSpring.targetMainY = 0;
-        // Slight upward snap impulse back past the very top edge
-        posSpring.vy -= 180;
-        runReleaseSpring(true);
-        armed = false;
-        pullDist = 0;
-      }
-
-      function triggerRefresh() {
-        refreshing = true;
-        container.classList.add('is-refreshing');
-        container.classList.remove('is-armed');
-
-        // Spring-bounce indicator into resting slot (with overshoot!)
-        posSpring.targetY = 72;
-        posSpring.targetScale = 1.0;
-        posSpring.targetMainY = 52;
-        posSpring.vy -= 180 * Math.min(1.6, windupEnergy);
-        posSpring.vs += 1.6; // juicy scale pop on release
-        runReleaseSpring(false);
-
-        startMorphLoop();
-
-        const isRealHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-        const waitMs = isRealHttp ? 2200 : 4700;
-        setTimeout(() => {
-          Promise.resolve(loadRepo(currentRepoKey, true)).then(() => {
-            showToast(t('refreshed'));
-          }).finally(() => {
+        function stopMorphLoop() { if (morphRaf) { cancelAnimationFrame(morphRaf); morphRaf = null; } }
+        function resetIndicator() {
+          container.classList.remove('is-armed', 'is-refreshing');
+          posSpring.targetY = HIDDEN_Y; posSpring.targetScale = 0.86; posSpring.targetMainY = 0;
+          posSpring.vy -= 180;
+          runReleaseSpring(true);
+          armed = false; pullDist = 0;
+        }
+        function triggerRefresh() {
+          refreshing = true;
+          container.classList.add('is-refreshing');
+          container.classList.remove('is-armed');
+          posSpring.targetY = 72; posSpring.targetScale = 1.0; posSpring.targetMainY = 52;
+          posSpring.vy -= 180 * Math.min(1.6, windupEnergy);
+          posSpring.vs += 1.6;
+          runReleaseSpring(false);
+          startMorphLoop();
+          Promise.all([
+            loadRepo(currentRepoKey, true, currentBranch),
+            new Promise((r) => setTimeout(r, 900))
+          ]).then(() => showToast(t('refreshed'))).finally(() => {
             refreshing = false;
             stopMorphLoop();
             resetIndicator();
           });
-        }, waitMs);
-      }
-
-      window.addEventListener('touchstart', e => {
-        if (refreshing || e.touches.length !== 1) return;
-        if (window.scrollY > 2) return;
-        if (e.target && e.target.closest('.tabs-bar, .breadcrumbs')) return;
-        startY = e.touches[0].clientY;
-        startX = e.touches[0].clientX;
-        pulling = true;
-        pullDist = 0;
-        armed = false;
-      }, { passive: true });
-
-      window.addEventListener('touchmove', e => {
-        if (!pulling || refreshing) return;
-        const dy = e.touches[0].clientY - startY;
-        const dx = Math.abs(e.touches[0].clientX - startX);
-        if (dy <= 0 || window.scrollY > 2) {
+        }
+        window.addEventListener('touchstart', (e) => {
+          if (refreshing || e.touches.length !== 1 || window.scrollY > 2) return;
+          if (e.target && e.target.closest('.tabs-bar, .code-scroll, select, input')) return;
+          startY = e.touches[0].clientY; startX = e.touches[0].clientX;
+          pulling = true; pullDist = 0; armed = false;
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (!pulling || refreshing) return;
+          const dy = e.touches[0].clientY - startY;
+          const dx = Math.abs(e.touches[0].clientX - startX);
+          if (dy <= 0 || window.scrollY > 2 || (dx > dy && pullDist < 10)) {
+            pulling = false;
+            if (pullDist > 0 || posSpring.y > HIDDEN_Y + 0.5) resetIndicator();
+            return;
+          }
+          if (pullDist === 0) {
+            stopReleaseSpring();
+            container.classList.remove('is-animating');
+            if (mainEl) mainEl.classList.remove('ptr-animating');
+          }
+          if (e.cancelable) e.preventDefault();
+          pullDist = 56 * Math.log1p(dy / 42);
+          const progress = Math.min(1, pullDist / THRESHOLD);
+          const yPos = -56 + pullDist * 1.78;
+          const scale = 0.86 + progress * 0.14 + Math.max(0, (pullDist - THRESHOLD) * 0.0018);
+          const mainShift = pullDist * 0.64;
+          posSpring.y = yPos; posSpring.scale = scale; posSpring.mainY = mainShift;
+          container.style.transform = `translate3d(-50%, ${yPos.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          container.style.opacity = String(Math.max(0, Math.min(1, (yPos + 54) / 18)));
+          if (mainEl) mainEl.style.transform = `translate3d(0, ${mainShift.toFixed(2)}px, 0)`;
+          renderPullPreview(progress, pullDist);
+          const nowArmed = pullDist >= THRESHOLD;
+          if (nowArmed !== armed) {
+            armed = nowArmed;
+            container.classList.toggle('is-armed', armed);
+            if (armed && navigator.vibrate) navigator.vibrate(14);
+          }
+        }, { passive: false });
+        function onTouchEnd() {
+          if (!pulling || refreshing) return;
           pulling = false;
-          if (pullDist > 0 || posSpring.y > HIDDEN_Y + 0.5) resetIndicator();
-          return;
+          if (pullDist >= THRESHOLD) triggerRefresh();
+          else resetIndicator();
         }
-        if (dx > dy && pullDist < 10) {
-          pulling = false;
-          if (pullDist > 0 || posSpring.y > HIDDEN_Y + 0.5) resetIndicator();
-          return;
-        }
-        if (pullDist === 0) {
-          stopReleaseSpring();
-          container.classList.remove('is-animating');
-          if (mainEl) mainEl.classList.remove('ptr-animating');
-        }
-        if (e.cancelable) e.preventDefault();
+        window.addEventListener('touchend', onTouchEnd, { passive: true });
+        window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+      })();
 
-        // Infinite asymptotic rubber-band resistance: emerges from the very top edge of the screen over the top bar
-        pullDist = 56 * Math.log1p(dy / 42);
-        const progress = Math.min(1, pullDist / THRESHOLD);
-        const yPos = -56 + pullDist * 1.78;
-        const scale = 0.86 + progress * 0.14 + Math.max(0, (pullDist - THRESHOLD) * 0.0018);
-        const mainShift = pullDist * 0.64;
-
-        posSpring.y = yPos;
-        posSpring.scale = scale;
-        posSpring.mainY = mainShift;
-
-        container.style.transform = `translate3d(-50%, ${yPos.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        container.style.opacity = String(Math.max(0, Math.min(1, (yPos + 54) / 18)));
-        if (mainEl) {
-          mainEl.style.transform = `translate3d(0, ${mainShift.toFixed(1)}px, 0)`;
-        }
-        // Rotation also follows the same asymptotic pullDist — winds fast at first, tighter and slower the further you stretch!
-        renderPullPreview(progress, pullDist);
-
-        const nowArmed = pullDist >= THRESHOLD;
-        if (nowArmed !== armed) {
-          armed = nowArmed;
-          container.classList.toggle('is-armed', armed);
-          if (armed && navigator.vibrate) navigator.vibrate(14);
-        }
-      }, { passive: false });
-
-      function onTouchEnd() {
-        if (!pulling || refreshing) return;
-        pulling = false;
-        if (pullDist >= THRESHOLD) triggerRefresh();
-        else resetIndicator();
-      }
-
-      window.addEventListener('touchend', onTouchEnd, { passive: true });
-      window.addEventListener('touchcancel', onTouchEnd, { passive: true });
-      window.addEventListener('scroll', () => {
-        if (!refreshing && !pulling && window.scrollY > 4 && (posSpring.y > HIDDEN_Y + 0.5 || container.style.opacity !== '0')) {
-          stopReleaseSpring();
-          posSpring.y = HIDDEN_Y;
-          posSpring.vy = 0;
-          posSpring.mainY = 0;
-          posSpring.vMainY = 0;
-          container.style.transform = `translate3d(-50%, ${HIDDEN_Y}px, 0) scale(0.86)`;
-          container.style.opacity = '0';
-          if (mainEl) mainEl.style.transform = '';
-        }
-      }, { passive: true });
-    })();
-
-      // Authentic MD3 Expressive Animated Wavy Divider
+      // Animated Wavy Divider
       (function initWavyDivider() {
         const wrap = document.getElementById('m3WavyDivider');
         const pathEl = document.getElementById('m3WavyDividerPath');
         if (!wrap || !pathEl) return;
         const svgEl = wrap.querySelector('svg');
         const wavelength = 40, amp = 3, midY = 7, pad = 2.5, step = 3;
-        const TWO_PI = Math.PI * 2;
-        const SPEED = TWO_PI / 2.2;
+        const TWO_PI = Math.PI * 2, SPEED = TWO_PI / 2.2;
         let width = Math.max(80, Math.round(wrap.clientWidth || 680));
         let phase = 0, isVisible = true, rafId = 0, lastT = null;
         const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
         function render(ph) {
           const span = width - pad * 2;
           let d = '';
           for (let x = 0; x <= span; x += step) {
-            const px = pad + x;
-            const py = midY - amp * Math.sin((x / wavelength) * TWO_PI - ph);
+            const px = pad + x, py = midY - amp * Math.sin((x / wavelength) * TWO_PI - ph);
             d += (x === 0 ? `M ${px.toFixed(1)} ${py.toFixed(2)}` : ` L ${px.toFixed(1)} ${py.toFixed(2)}`);
           }
-          const finalY = midY - amp * Math.sin((span / wavelength) * TWO_PI - ph);
-          d += ` L ${(width - pad).toFixed(1)} ${finalY.toFixed(2)}`;
+          d += ` L ${(width - pad).toFixed(1)} ${(midY - amp * Math.sin((span / wavelength) * TWO_PI - ph)).toFixed(2)}`;
           pathEl.setAttribute('d', d);
         }
         function syncWidth() {
@@ -2634,18 +3707,13 @@
         function tick(now) {
           rafId = 0;
           if (!isVisible || document.hidden || prefersReduced) { lastT = null; return; }
-          if (lastT !== null) {
-            phase = (phase + Math.min(0.05, Math.max(0, (now - lastT) / 1000)) * SPEED) % TWO_PI;
-          }
+          if (lastT !== null) phase = (phase + Math.min(0.05, Math.max(0, (now - lastT) / 1000)) * SPEED) % TWO_PI;
           lastT = now;
           render(phase);
           rafId = requestAnimationFrame(tick);
         }
         function ensure() {
-          if (!prefersReduced && isVisible && !document.hidden && !rafId) {
-            lastT = null;
-            rafId = requestAnimationFrame(tick);
-          }
+          if (!prefersReduced && isVisible && !document.hidden && !rafId) { lastT = null; rafId = requestAnimationFrame(tick); }
         }
         syncWidth();
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncWidth).observe(wrap);
@@ -2661,8 +3729,9 @@
         ensure();
       })();
 
-      // Initial load
-      loadRepo(currentRepoKey, false);
+      // Initialize active tab & load
+      switchTab(currentTab);
+      loadRepo(currentRepoKey, false, currentBranch || undefined);
     })();
   </script>
 </body>
